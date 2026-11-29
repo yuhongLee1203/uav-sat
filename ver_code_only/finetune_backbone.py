@@ -1,4 +1,4 @@
-"""Optional shared-backbone adaptation used by the 6.33m numerical profile.
+"""目前固定流程的共享 backbone 與視覺投影訓練。
 
 Train pairs only; existing MobileNet blocks are unfrozen without changing the
 network structure. Re-run prepare.py with the output checkpoint afterwards.
@@ -6,6 +6,7 @@ network structure. Re-run prepare.py with the output checkpoint afterwards.
 from pathlib import Path
 import argparse
 import copy
+import json
 import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
@@ -22,12 +23,9 @@ def main():
     parser.add_argument('--manifest', required=True)
     parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--epochs', type=int, default=2)
-    parser.add_argument('--batch-size', type=int, default=32)
-    parser.add_argument('--learning-rate', type=float, default=1e-5)
-    parser.add_argument('--first-trainable-block', type=int, default=9)
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     args = parser.parse_args()
+    cfg = json.loads((Path(__file__).parent / 'config.json').read_text())
     torch.set_num_threads(1)
     torch.manual_seed(2701)
     manifest = load_manifest(args.manifest)
@@ -35,7 +33,7 @@ def main():
     source = torch.load(args.checkpoint, map_location='cpu')
     net = FrozenBackbone(args.checkpoint).to(args.device)
     teacher_net = copy.deepcopy(net).requires_grad_(False)
-    for block in list(net.network.features)[args.first_trainable_block:]:
+    for block in list(net.network.features)[cfg['backbone_first_trainable_block']:]:
         block.requires_grad_(True)
     net.eval()  # Preserve all BN running statistics.
     original = state_dict(net.network)
@@ -47,16 +45,13 @@ def main():
         teachers[city] = copy.deepcopy(visual).eval().requires_grad_(False)
         galleries[city] = GalleryImages(manifest['maps'][city])
         entries[city] = {}
-    for route in manifest['routes']:
-        if route['split'] == 'train':
-            city = route['name'].split('/')[0]
-            for row in route['observations']:
-                entries[city][row['image']] = row
-    groups = [dict(params=[p for p in net.parameters() if p.requires_grad], lr=args.learning_rate),
-              dict(params=[p for v in visuals.values() for p in v.parameters()], lr=args.learning_rate)]
+    for row in manifest['visual_train']:
+        entries[row['city']][row['image']] = row
+    groups = [dict(params=[p for p in net.parameters() if p.requires_grad], lr=cfg['backbone_lr']),
+              dict(params=[p for v in visuals.values() for p in v.parameters()], lr=cfg['visual_lr'])]
     optimizer = torch.optim.AdamW(groups, weight_decay=.001)
     history = []
-    for epoch in range(args.epochs):
+    for epoch in range(cfg['backbone_epochs']):
         losses = []
         for city, records in entries.items():
             records = list(records.values())
@@ -74,7 +69,7 @@ def main():
                     return query, crops[int(nearest[index])], torch.tensor(records[index]['xy']).float()
 
             visuals[city].train()
-            for query, sat, xy in DataLoader(Pairs(), batch_size=args.batch_size, shuffle=True):
+            for query, sat, xy in DataLoader(Pairs(), batch_size=cfg['backbone_batch'], shuffle=True):
                 query, sat, xy = query.to(args.device), sat.to(args.device), xy.to(args.device)
                 images = F.interpolate(torch.cat([query, sat]), size=(224, 224), mode='bilinear',
                                        align_corners=False)
@@ -109,7 +104,7 @@ def main():
     torch.save(payload, args.output)
     save_json(str(args.output) + '.json', dict(history=history, BN_statistics_unchanged=True,
                                              Test_used_for_training=False,
-                                             first_trainable_block=args.first_trainable_block))
+                                             first_trainable_block=cfg['backbone_first_trainable_block']))
 
 
 if __name__ == '__main__':

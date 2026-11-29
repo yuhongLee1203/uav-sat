@@ -18,8 +18,7 @@ def encode(network, dataset, device, batch_size, workers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', required=True)
-    parser.add_argument('--backbone-weights', required=True,
-                        help='External ImageNet .pth or compatible trained checkpoint; never bundled')
+    parser.add_argument('--checkpoint', required=True, help='共享 backbone 微調後的完整 checkpoint')
     parser.add_argument('--output', required=True)
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     parser.add_argument('--batch-size', type=int, default=64)
@@ -30,7 +29,7 @@ def main():
     audit = audit_splits(manifest)
     destination = Path(args.output)
     destination.mkdir(parents=True, exist_ok=True)
-    network = FrozenBackbone(args.backbone_weights).to(args.device)
+    network = FrozenBackbone(args.checkpoint).to(args.device)
     for city, spec in manifest['maps'].items():
         crops = GalleryImages(spec)
         features = encode(network, crops, args.device, args.batch_size, args.workers)
@@ -49,6 +48,10 @@ def main():
                       frame_ids=torch.tensor([x.get('frame_id', i) for i, x in enumerate(observations)]),
                       image_paths=[x['image'] for x in observations],
                       features=torch.stack([features[lookup[x['image']]] for x in observations]))
+        if 'path_reference_points' in route:
+            record['path_reference_points'] = torch.tensor(route['path_reference_points']).float()
+        if 'geometry_key' in route:
+            record['geometry_key'] = route['geometry_key']
         if 'score_mask' in route:
             record['score_mask'] = torch.tensor(route['score_mask'], dtype=torch.bool)
         splits[route['split']].append(record)

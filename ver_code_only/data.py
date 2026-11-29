@@ -1,6 +1,6 @@
 """Manifest schema, metric map coordinates, image preprocessing and split auditing.
 
-Manifest: {maps: {city: {image, mpp, pixel_origin_xy, centers_pixels?}},
+Manifest: {maps: {city: {image, mpp, pixel_origin_xy, centers_pixels, centers_xy}},
  routes: [{name:'city/train_01', split:'train', known_start:[x,y],
            waypoints:[[x,y],...], observations:[{image,xy:[x,y],frame_id}]}]}.
 pixel_origin_xy is the East/North position of the upper-left pixel in meters.
@@ -41,6 +41,8 @@ def load_manifest(path):
             item['image'] = resolve(item['image'])
         if len(route['waypoints']) < 2:
             raise ValueError('A route needs at least two supplied waypoints')
+    for item in manifest['visual_train']:
+        item['image'] = resolve(item['image'])
     return manifest
 
 
@@ -59,6 +61,11 @@ def audit_splits(manifest):
                 cache[image] = file_hash(image)
             identities[split].add(cache[image])
             counts[split] += 1
+    for row in manifest.get('visual_train', []):
+        image = row['image']
+        if image not in cache:
+            cache[image] = file_hash(image)
+        identities['train'].add(cache[image])
     overlaps = {a + '_' + b: len(identities[a] & identities[b])
                 for a, b in [('train', 'val'), ('train', 'test'), ('val', 'test')]}
     if any(overlaps.values()):
@@ -83,21 +90,15 @@ def gallery_geometry(spec):
     mpp = float(spec['mpp'])
     if mpp <= 0:
         raise ValueError('mpp must be positive')
-    pixels = spec.get('centers_pixels')
-    if pixels is None:
-        margin = int(spec.get('grid_margin_px', 128))
-        stride = int(spec.get('stride_px', 18))
-        pixels = [[x, y] for y in range(margin, image.height - margin + 1, stride)
-                  for x in range(margin, image.width - margin + 1, stride)]
+    pixels = spec['centers_pixels']
     pixels = np.asarray(pixels, dtype=np.float32)
     origin = np.asarray(spec['pixel_origin_xy'], dtype=np.float32)
     xy = np.column_stack([origin[0] + pixels[:, 0] * mpp,
                           origin[1] - pixels[:, 1] * mpp])
-    if 'centers_xy' in spec:
-        exact = np.asarray(spec['centers_xy'], dtype=np.float32)
-        if exact.shape != xy.shape or float(np.max(np.abs(exact - xy))) > .01:
-            raise ValueError('Explicit metric gallery centers disagree with map georeferencing')
-        xy = exact
+    exact = np.asarray(spec['centers_xy'], dtype=np.float32)
+    if exact.shape != xy.shape or float(np.max(np.abs(exact - xy))) > .01:
+        raise ValueError('Explicit metric gallery centers disagree with map georeferencing')
+    xy = exact
     order = np.lexsort((xy[:, 0], xy[:, 1]))
     return image, pixels[order], torch.from_numpy(xy[order].copy())
 
@@ -105,7 +106,7 @@ def gallery_geometry(spec):
 class GalleryImages(Dataset):
     def __init__(self, spec):
         self.image, self.pixels, self.xy = gallery_geometry(spec)
-        self.crop_px = int(spec.get('crop_px', 256))
+        self.crop_px = 256
 
     def __len__(self):
         return len(self.xy)

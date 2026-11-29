@@ -1,74 +1,70 @@
 # TriScope 程式碼
 
-模型使用共享的 MobileNetV3-Small 提取 576 維特徵，再經過空拍與衛星影像各自的 576→512→512 MLP。六個投影分支各輸出 128 維特徵，串接後輸入 GRUCell(768,256)。四個預測分支的輸出維度分別為 2、2、4、1，對應位置修正、量測變異數、運動及航向；前一步的運動與航向共同形成 5 維 previous information。
+本資料夾只保留目前核對的約 6.33 m 版本流程，設定統一放在 `config.json`。包含資料處理、視覺訓練、時序訓練、驗證與測試；資料集及權重另外準備。
 
-定位流程包含第一次 Mean Shift、GRU 修正、依共變異數計算增益的 Kalman Filter，以及以 Kalman 後驗位置為中心的第二次匹配與 Mean Shift。第二次匹配使用完整 5×5 鄰域，共 25 個衛星候選；最終位置用於下一步的 18 個前向候選搜尋。Kalman 共變異數採 Joseph 形式更新。
+模型使用共享 MobileNetV3-Small 提取 576 維特徵，再經空拍與衛星影像各自的 576→512→512 MLP。六個投影分支各輸出 128 維，串接後輸入 GRUCell(768,256)。位置修正、量測變異數、運動及航向四個預測分支分別輸出 2、2、4、1 維；前一步的運動與航向組成 5 維 previous information。
 
-座標統一使用東向、北向的公尺座標。推論時不輸入當前或未來影格的 GT 座標，但會使用已知起點與提供的靜態 waypoint 參考路線。
+每步依序執行第一次 Mean Shift、GRU 修正、Kalman 更新，以及以 Kalman 後驗位置為中心的第二次匹配與 Mean Shift。第一次從 6×6 網格取 18 個前向候選，第二次使用完整 5×5 網格的 25 個候選。GRU、Kalman 與第二次 Mean Shift 都參與最終定位，最終位置傳至下一步搜尋。推論使用已知起點與提供的靜態 waypoint 路線，當前及未來影格的 GT 只在推論完成後計算誤差。
 
-此資料夾只包含程式碼與設定，資料集及權重需另外準備。已測試環境為 Python 3.8.10、PyTorch 1.13.1+cu117、torchvision 0.14.1+cu117。
+## 環境
 
-## 安裝與執行
-
-以下 `/external/` 路徑為範例，請替換成實際資料與權重的位置。
+已檢查環境為 Python 3.8.10、PyTorch 1.13.1+cu117、torchvision 0.14.1+cu117。
 
 ```bash
 cd ver_code_only
 python -m pip install -r requirements.txt
-
-# 檢查模型維度、各預測分支的梯度、Mean Shift 與 Kalman 更新。
-python verify.py
-
-# 將路徑 CSV 整理成論文使用的訓練／驗證切分，並保留 guard gap。
-# CSV 欄位格式可透過 python reconstruct_routes.py --help 查看。
-python reconstruct_routes.py --csv routes.csv --maps maps.json --output manifest.json
-
-# 也可以從既有的有序路徑快取匯出資料清單，不匯出特徵或權重。
-python export_manifest.py --data-dir /external/prepared --maps maps.json --output manifest.json
-
-# 使用同一個共享 backbone，離線建立空拍與衛星影像特徵快取。
-python prepare.py --manifest manifest.json --backbone-weights /external/backbone.pth --output /external/cache
-
-# 訓練。
-python train.py --data-dir /external/cache --output /external/run --config configs/paper.json
-
-# 驗證。
-python validate.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/val
-
-# 測試。
-python test.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/test
-
-# 選用：微調既有共享 backbone，維持相同架構與影像前處理。
-python finetune_backbone.py --manifest manifest.json --checkpoint /external/run/best.pt --output /external/adapted.pt
-
-# Backbone 權重變更後，必須重新建立兩種影像的特徵快取。
-python prepare.py --manifest manifest.json --backbone-weights /external/adapted.pt --output /external/adapted_cache
-python train.py --data-dir /external/adapted_cache --resume /external/adapted.pt --output /external/continued --config configs/numeric_633.json
-
-# 選用：只用驗證集進行數值校準，保留完整推論流程。
-python calibrate.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/calibrated.pt
 ```
 
-## 設定檔
+## 固定執行流程
 
-`configs/paper.json` 對應投稿論文的公式與訓練設定：
+以下 `/external/` 請替換成自己的資料位置。`initial.pt` 為目前流程使用的初始完整 checkpoint，包含共享 backbone、各城市的視覺投影與時序模組權重。
 
-- 對 cosine 分數直接執行 softmax，不額外縮放。
-- 視覺訓練使用交叉熵（label smoothing 為 0.05）及座標損失。
-- 時序訓練使用位置、Gaussian NLL 及位移監督；位置與 NLL 監督只套用於第一次候選範圍涵蓋 GT 的觀測。
-- 依 A–D 城市順序進行兩輪訓練，每次包含 5 個視覺 epoch 與最多 12 個時序 epoch。
-- 視覺／時序學習率分別為 3e-4／8e-5，視覺 batch size 為 64，時序 TBPTT 長度為 32。
+`maps.json` 按城市記錄衛星原圖、每像素公尺數，以及左上角的東向／北向公尺座標，例如：
 
-`configs/numeric_633.json` 保留核對過的約 6.33 m 版本之數值設定，包括 temperature、變異數縮放及輔助損失。兩份設定使用相同模型架構，但訓練與數值設定不同；選用設定檔不代表從頭訓練就能保證重現特定 MLE。
+```json
+{
+  "citya": {
+    "image": "/external/maps/citya.png",
+    "mpp": 0.25,
+    "pixel_origin_xy": [0.0, 256.0]
+  }
+}
+```
 
-本資料夾不包含歷史結果數值、資料集、任務權重或將 Test 加入訓練的診斷實驗。評估程式會根據實際提供的 checkpoint 計算結果。
+上面的座標與解析度僅示範格式，請填入實際地圖資訊；四個城市各需一筆。
 
-## 資料處理
+```bash
+# 1. 匯出既有 Train／Val／Test 順序、候選中心與視覺訓練影像清單。
+python export_manifest.py --data-dir /external/current_data --visual-pool-dir /external/visual_pool --maps maps.json --output /external/manifest.json
 
-`data.py` 說明資料清單格式。衛星地圖需提供正值的地面解析度 `mpp`（公尺／像素），以及左上角像素對應的東向、北向公尺座標。
+# 2. 訓練共享 backbone 尾端與視覺投影；保留原本網路結構。
+python finetune_backbone.py --manifest /external/manifest.json --checkpoint /external/initial.pt --output /external/visual.pt
 
-若要精確重建既有候選網格，需保留 `centers_pixels`。`export_manifest.py --legacy-gallery` 可轉換舊版衛星候選的像素與座標表，不匯入其特徵。
+# 3. 用上述共享 backbone 離線建立空拍與衛星特徵快取。
+python prepare.py --manifest /external/manifest.json --checkpoint /external/visual.pt --output /external/cache
 
-`bearing_metadata.py` 依 Bearing-UAV 官方標籤定義，以 128 像素作為正規化偏移量的換算尺度；區塊步距則為 256 像素。
+# 4. 接續訓練完整時序模型，以 Val 選擇 checkpoint。
+python train.py --data-dir /external/cache --checkpoint /external/visual.pt --output /external/run
 
-由標註建立的靜態 waypoint 路線屬於提供給模型的外部參考資訊，使用時應清楚交代，不能將其描述為完全不依賴外部位置參考的自主定位。
+# 5. 驗證。
+python validate.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/val
+
+# 6. 測試，輸出整體指標與逐幀預測。
+python test.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/test
+```
+
+`current_data` 包含 `train.pt`、`val.pt`、`test.pt` 與各城市的 `citya_gallery.pt` 等候選資料；`visual_pool` 包含各城市的 `citya.pt` 等視覺訓練清單，其中使用 `image_paths` 與 `gt_xy`。匯出時保留既有切分及影格順序，不重新分割資料。
+
+## 候選座標與影像處理
+
+`centers_pixels` 是每張衛星候選在原始地圖上的中心像素位置，`centers_xy` 是同一批中心對應的公尺座標。兩者描述的是同一批候選，不是兩種方法。匯出程式自動寫入清單，使用者不需另選轉換模式。
+
+固定沿用既有候選中心，裁切 256×256 衛星影像；空拍影像讀取原檔。共享 backbone 將影像轉為 224×224、套用 ImageNet 正規化後提取特徵。兩類影像的特徵在訓練前離線建立，時序訓練與測試直接讀取相同快取。
+
+## 訓練與檢查
+
+視覺訓練固定 2 個 epoch、batch size 32、學習率 1e-5；共享 backbone 從第 9 個 block 開始微調，保留 BN 統計。時序訓練固定視覺權重，最多 6 個 epoch、學習率 1e-6、TBPTT 長度 32。時序監督包含量測位置、Gaussian NLL、Kalman 後驗位置、最終 Mean Shift、位移、運動與航向損失，各權重及匹配數值設定以唯一的 `config.json` 為準。
+
+每條路徑各自初始化時序狀態，依影格順序執行；只依 Val 選擇模型。程式檢查 Train 與被評分 Val／Test 影像的內容交集，以及 checkpoint 與特徵快取的 backbone 是否相符。
+
+可執行 `python verify.py` 檢查模型維度、分支梯度、Mean Shift 與 Kalman 更新。正式結果由實際提供的資料和 checkpoint 計算，程式內不填入歷史成績。

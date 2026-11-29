@@ -68,7 +68,6 @@ def predict_route(memory, visual, gallery, route, cfg, device, limit=None):
 def load_models(checkpoint, data_dir, device):
     payload = torch.load(checkpoint, map_location='cpu')
     cfg = dict(payload['cfg'])
-    cfg['joint_visual_training'] = False
     memory = PaperMemory(cfg['initial_speed']).to(device)
     memory.load_state_dict(payload['memory'])
     memory.eval()
