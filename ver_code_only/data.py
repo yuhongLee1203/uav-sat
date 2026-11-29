@@ -116,7 +116,7 @@ class GalleryImages(Dataset):
         half = self.crop_px // 2
         patch = self.image.crop((x - half, y - half,
                                  x - half + self.crop_px, y - half + self.crop_px))
-        # The 6.33m source uses a 256px crop then a 224px backbone input.
+        # Satellite crops use 256px; the shared backbone receives 224px inputs.
         patch = patch.resize((256, 256), Image.Resampling.BILINEAR)
         return image_tensor(patch)
 
