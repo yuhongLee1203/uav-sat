@@ -1,74 +1,86 @@
-# TriScope 程式碼
+# TriScope 訓練、驗證與測試
 
-本資料夾包含 TriScope 的模型架構、資料處理、訓練、驗證與測試程式。訓練與推論參數統一放在 `config.json`；資料集及權重另外準備。
+本資料夾包含 TriScope 模型、資料清單、waypoint，以及完整的一鍵訓練流程。訓練及推論參數統一放在 `config.json`。
 
-模型使用共享 MobileNetV3-Small 提取 576 維特徵，再經空拍與衛星影像各自的 576→512→512 MLP。六個投影分支各輸出 128 維，串接後輸入 GRUCell(768,256)。位置修正、量測變異數、運動及航向四個預測分支分別輸出 2、2、4、1 維；前一步的運動與航向組成 5 維 previous information。
+## 新主機使用方式
 
-每步依序執行第一次 Mean Shift、GRU 修正、Kalman 更新，以及以 Kalman 後驗位置為中心的第二次匹配與 Mean Shift。第一次從 6×6 網格取 18 個前向候選，第二次使用完整 5×5 網格的 25 個候選。GRU、Kalman 與第二次 Mean Shift 都參與最終定位，最終位置傳至下一步搜尋。推論使用已知起點與提供的靜態 waypoint 路線，當前及未來影格的 GT 只在推論完成後計算誤差。
+主機需有 Linux、NVIDIA 驅動、可用的 CUDA GPU，以及 Python 3.8～3.10（含 `venv`）。第一次執行需連網安裝套件與下載 ImageNet 初始權重。先下載並解壓 Bearing-UAV-90K，保留原始的 `citya`、`cityb`、`cityc`、`cityd`、`city_rsi` 目錄。
 
-## 環境
-
-已檢查環境為 Python 3.8.10、PyTorch 1.13.1+cu117、torchvision 0.14.1+cu117。
+取得程式碼：
 
 ```bash
-cd ver_code_only
-python -m pip install -r requirements.txt
+git clone https://github.com/yuhongLee1203/uav-sat.git
+cd uav-sat
 ```
 
-## 執行流程
-
-以下 `/external/` 請替換成自己的資料位置。`initial.pt` 為目前流程使用的初始完整 checkpoint，包含共享 backbone、各城市的視覺投影與時序模組權重。
-
-`maps.json` 按城市記錄衛星原圖、每像素公尺數，以及左上角的東向／北向公尺座標，例如：
-
-```json
-{
-  "citya": {
-    "image": "/external/maps/citya.png",
-    "mpp": 0.25,
-    "pixel_origin_xy": [0.0, 256.0]
-  }
-}
-```
-
-上面的座標與解析度僅示範格式，請填入實際地圖資訊；四個城市各需一筆。
+下載好資料集後，只需執行這一個指令：
 
 ```bash
-# 1. 匯出既有 Train／Val／Test 順序、候選中心與視覺訓練影像清單。
-python export_manifest.py --data-dir /external/current_data --visual-pool-dir /external/visual_pool --maps maps.json --output /external/manifest.json
-
-# 2. 訓練共享 backbone 尾端與視覺投影；保留原本網路結構。
-python finetune_backbone.py --manifest /external/manifest.json --checkpoint /external/initial.pt --output /external/visual.pt
-
-# 3. 用上述共享 backbone 離線建立空拍與衛星特徵快取。
-python prepare.py --manifest /external/manifest.json --checkpoint /external/visual.pt --output /external/cache
-
-# 4. 接續訓練完整時序模型，以 Val 選擇 checkpoint。
-python train.py --data-dir /external/cache --checkpoint /external/visual.pt --output /external/run
-
-# 5. 驗證。
-python validate.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/val
-
-# 6. 測試，輸出整體指標與逐幀預測。
-python test.py --data-dir /external/cache --checkpoint /external/run/best.pt --output /external/test
+bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /work/triscope_run --gpu 0
 ```
 
-`current_data` 包含 `train.pt`、`val.pt`、`test.pt` 與各城市的 `citya_gallery.pt` 等候選資料；`visual_pool` 包含各城市的 `citya.pt` 等視覺訓練清單，其中使用 `image_paths` 與 `gt_xy`。匯出時保留既有切分及影格順序，不重新分割資料。
+將 `/data/Bearing_UAV_90K` 換成實際資料集根目錄，`/work/triscope_run` 換成資料集以外的輸出目錄。`--gpu 0` 指定使用第 0 張 GPU。資料集必須完整，程式會核對附帶清單所需的影像及 SHA256；缺檔時會列出缺少項目，不會自動跳過影格。
 
-## 候選座標與影像處理
+指令會依序完成：
 
-`centers_pixels` 是每張衛星候選在原始地圖上的中心像素位置，`centers_xy` 是同一批中心對應的公尺座標。匯出程式會自動寫入這兩個座標欄位。
+1. 自動建立 Python 虛擬環境並安裝固定套件。
+2. 載入附帶的資料分割、完整訓練路徑、已知起點、waypoint、衛星候選中心及影像清單，將相對路徑對應至指定資料集。
+3. 自動取得 MobileNetV3-Small 的 ImageNet 權重，初始化視覺投影與完整時序模組。
+4. 訓練共享 backbone 尾端與視覺投影。
+5. 離線建立空拍與衛星候選特徵快取。
+6. 訓練完整時序模型，使用 Val 選擇 `best.pt`。
+7. 自動執行完整 Val 與 Test，輸出指標表格及逐幀預測。
 
-固定沿用既有候選中心，裁切 256×256 衛星影像；空拍影像讀取原檔。共享 backbone 將影像轉為 224×224、套用 ImageNet 正規化後提取特徵。兩類影像的特徵在訓練前離線建立，時序訓練與測試直接讀取相同快取。
+不需要舊主機的快取、手動建立 waypoint、手動裁切衛星圖，或準備任務模型 checkpoint。此入口從 ImageNet 初始化開始訓練，訓練與測試指標會按實際預測計算。
+
+若流程中斷，重新執行同一指令即可略過已完成的階段；未完成的階段會重新執行。若修改程式、設定或資料清單，請使用新的輸出目錄。
+
+## 已附帶的資料與 waypoint
+
+`assets/dataset_manifest.json.gz` 包含完整的自訂資料清單，影像本體仍讀取下載的資料集：
+
+| 用途 | 序列數 | 觀測數 | 評分觀測數 |
+|---|---:|---:|---:|
+| Train | 505 | 55,423 | 55,423 |
+| Validation | 16 | 1,920 | 1,024 |
+| Test | 8 | 1,482 | 1,482 |
+
+另附 80,273 張視覺訓練影像的相對路徑與監督座標。Validation 的部分前文用於初始化及傳遞時序狀態，只對評分遮罩指定的影格計算指標。
+
+每條序列均附有 `known_start`、完整 `waypoints`、有序影格清單、frame ID 與監督／評分座標。衛星候選也附有像素中心、公尺座標、地圖原點與比例尺度；一鍵流程直接使用這些資料，不依官方原始目錄重新猜測或切分路徑。
+
+附帶 waypoint 是預先提供的靜態參考路線。推論使用已知起點與該參考路線；當前與未來影格的 GT 不作為模型推論輸入，GT 在訓練時提供監督、在評估時於預測完成後計算誤差。
+
+## 模型與影像處理
+
+共享 MobileNetV3-Small 輸出 576 維特徵；空拍與衛星影像各經過 576→512→512 MLP。六個投影分支各輸出 128 維，串接後輸入 GRUCell(768,256)。位置修正、量測變異數、運動、航向四個 heads 分別輸出 2、2、4、1 維；前一步運動與航向組成 5 維 previous information。
+
+定位依序執行第一次 Mean Shift、GRU 修正、Kalman 更新，以及以 Kalman 後驗位置為中心的第二次匹配與 Mean Shift。第一次由 6×6 網格選取 18 個前向候選，第二次使用完整 5×5 網格的 25 個候選。最終位置傳至下一步搜尋；GRU hidden state、Kalman posterior 與運動／航向資訊在同一路徑內持續傳遞，每條路徑開始時重新初始化。
+
+衛星圖依附帶候選中心裁切 256×256；空拍圖讀取原檔。共享 backbone 統一轉為 224×224 並套用 ImageNet 正規化。視覺訓練完成後，離線建立兩類影像的特徵快取，時序訓練與評估讀取同一組快取。
 
 ## 訓練與驗證
 
-視覺訓練固定 2 個 epoch、batch size 32、學習率 1e-5；共享 backbone 從第 9 個 block 開始微調，保留 BN 統計。時序訓練固定視覺權重，最多 6 個 epoch、學習率 1e-6、TBPTT 長度 32。時序監督包含量測位置、Gaussian NLL、Kalman 後驗位置、最終 Mean Shift、位移、運動與航向損失，參數以 `config.json` 為準。
+視覺訓練為 2 個 epoch、batch size 32、學習率 1e-5；共享 backbone 從第 9 個 block 開始微調，保留 BN 統計。時序訓練固定視覺權重，最多 6 個 epoch、學習率 1e-6、TBPTT 長度 32。時序監督包含量測位置、Gaussian NLL、Kalman 後驗位置、最終 Mean Shift、位移、運動與航向損失。所有參數及權重見 `config.json`。
 
-訓練時，每條路徑都重新初始化 GRU hidden state 與 Kalman 狀態，再依影格順序執行完整定位流程。GT 用於訓練監督，時序狀態在同一路徑內持續傳遞，梯度每 32 步截斷。
+每個時序 epoch 後執行 Val，關閉梯度並按影格順序完成路徑。以各驗證組相對初始權重的 MLE 比值中最大者作為 checkpoint 選擇分數，改善時儲存 `best.pt`，並依設定執行 early stopping。Test 不參與訓練或 checkpoint 選擇。
 
-訓練開始前及每個時序 epoch 結束後，均執行 Val 推論。驗證時關閉梯度，不更新權重；每條路徑重新初始化狀態，逐幀預測完成後才以 GT 計算定位誤差。有評分遮罩的路徑只統計指定影格。程式以各驗證組相對初始權重的 MLE 比值中最大者作為選擇分數，分數下降時儲存 `best.pt`，並依設定執行 early stopping。`latest.pt` 保留最後一次訓練狀態。
+## 輸出位置
 
-測試使用選定的 `best.pt`，沿用相同前處理、狀態初始化與逐幀推論流程，輸出 MLE、LSR@3、LSR@15 與逐幀預測。Test 不用於更新權重或選擇 checkpoint。程式亦檢查資料切分的影像內容交集，以及權重與特徵快取的 backbone 是否相符。
+所有產物位於 `--output` 指定目錄：
 
-可執行 `python verify.py` 檢查模型維度、分支梯度、Mean Shift 與 Kalman 更新。
+| 路徑 | 內容 |
+|---|---|
+| `status.json` | 目前階段與是否全部完成 |
+| `stages/` | 各階段執行指令、日誌及完成紀錄 |
+| `dataset_check.json` | 檔案核對與資料數量 |
+| `manifest.json` | 自動對應至本機資料集的完整路徑與 waypoint |
+| `initial.pt`、`visual.pt` | 初始化及視覺訓練權重 |
+| `cache/` | 空拍與衛星特徵快取 |
+| `train/best.pt` | Val 選出的模型權重 |
+| `train/history.json` | 訓練與驗證紀錄 |
+| `val/metrics.json`、`test/metrics.json` | 完整評估指標 |
+| `val/per_frame.csv`、`test/per_frame.csv` | 每幀預測、GT 與定位誤差 |
+| `results.md` | Val／Test 的 LSR@3、LSR@15 與 MLE 表格 |
+
+GitHub 僅包含程式、設定、資料清單與 waypoint，不包含原始影像、模型權重或特徵快取。
