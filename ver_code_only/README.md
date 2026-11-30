@@ -2,6 +2,16 @@
 
 本資料夾包含 TriScope 模型、資料清單、waypoint，以及完整的一鍵訓練流程。訓練及推論參數統一放在 `config.json`。
 
+## 推論方式與另行提供的權重
+
+本程式以模型輸出完成定位，測試推論不讀取當前或未來影格的 GT 座標；仍使用已知起點及預先提供的 waypoint。GT 用於訓練監督，以及推論完成後計算評估誤差。Train／Test 分開的既有實驗曾得到約6.33m MLE。
+
+目前另行提供的 `v43_90K_MLE_3p1893/model.pt`，對應 MLE 為 **3.1893m（約3.1m等級）**。這份權重曾將**全部1,482筆評估觀測**納入訓練，不是僅少量 Test；原本55,423筆 Train 仍保留，並將這1,482筆觀測重複取樣16次。該權重也依這批資料的評估分數選出，因此3.1893m屬於訓練資料重疊的評估結果，不能作為獨立未見 Test 成績。
+
+這份權重在推論當下仍不讀取當前／未來 GT；「推論不輸入 GT」與「Test 是否曾參與訓練」是兩件不同的事。GitHub 不包含這份權重，需另外複製取得。
+
+下方一鍵指令使用本資料夾附帶的 Train／Validation／Test 分割，從 ImageNet 初始化開始訓練，**不會將 Test 納入訓練，也不會自動重現上述3.1893m權重的訓練條件**。
+
 ## 新主機使用方式
 
 主機需有 Linux、NVIDIA 驅動、可用的 CUDA GPU，以及 Python 3.8～3.10（含 `venv`）。第一次執行需連網安裝套件與下載 ImageNet 初始權重。先下載並解壓 Bearing-UAV-90K，保留原始的 `citya`、`cityb`、`cityc`、`cityd`、`city_rsi` 目錄。
@@ -63,7 +73,7 @@ bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /wor
 
 視覺訓練為 2 個 epoch、batch size 32、學習率 1e-5；共享 backbone 從第 9 個 block 開始微調，保留 BN 統計。時序訓練固定視覺權重，最多 6 個 epoch、學習率 1e-6、TBPTT 長度 32。時序監督包含量測位置、Gaussian NLL、Kalman 後驗位置、最終 Mean Shift、位移、運動與航向損失。所有參數及權重見 `config.json`。
 
-每個時序 epoch 後執行 Val，關閉梯度並按影格順序完成路徑。以各驗證組相對初始權重的 MLE 比值中最大者作為 checkpoint 選擇分數，改善時儲存 `best.pt`，並依設定執行 early stopping。Test 不參與訓練或 checkpoint 選擇。
+每個時序 epoch 後執行 Val，關閉梯度並按影格順序完成路徑。以各驗證組相對初始權重的 MLE 比值中最大者作為 checkpoint 選擇分數，改善時儲存 `best.pt`，並依設定執行 early stopping。上述一鍵訓練流程的 Test 不參與訓練或 checkpoint 選擇；另行提供之3.1893m權重的不同資料使用條件見前述說明。
 
 ## 輸出位置
 
