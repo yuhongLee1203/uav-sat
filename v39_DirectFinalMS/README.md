@@ -1,0 +1,50 @@
+# 嘉義完整定位模型
+
+本資料夾只保留原資料夾目前選定的完整模型：MobileNetV3-Small → 5×5網格選取前向15候選 → 第一次 Soft Mean Shift → 三幀 GRU → Constant Velocity → Fixed-R Kalman → 第二次5×5 Soft Mean Shift。第二次 Mean Shift bandwidth 為7m。不提供其他架構或消融選項。
+
+`data.py`、`visual_model.py`、`visual_localizer.py`、`robust_tracker.py` 直接取自已保存的完整模型 runtime。`settings/main.json` 固定全部模型參數；waypoint 已附在 `route_waypoints/`。
+
+## 環境
+
+Linux、NVIDIA 驅動、Python 3.8～3.10；在虛擬環境內安裝：
+
+```bash
+python -m pip install -r v39_DirectFinalMS/requirements.txt
+```
+
+## 訓練及測試
+
+嘉義資料根目錄結構如下，衛星影像與空拍影像不放進 GitHub：
+
+```text
+chiayi_data/
+  routes/route_A/vi/ 或 images/
+  routes/route_A/sensor_with_yaw.json 或 sensor.json
+  routes/route_B/...
+  routes/route_C/...
+  satellite/sim_map_competition_roi_crop.png
+  satellite/sim_map_competition_roi_crop_worldfile_epsg3826.json
+```
+
+```bash
+python v39_DirectFinalMS/run.py \
+  --dataset-root /data/chiayi_data \
+  --output /work/chiayi_run --gpu 0
+```
+
+使用 Route A 訓練，按原程式的訓練／驗證切分選擇 checkpoint，完成後評估 Route B、Route C。視覺訓練30 epochs，時序最多60 epochs；其餘設定見 `settings/main.json`。
+
+## 使用已保存的權重測試
+
+GitHub 不包含權重。權重目錄必須包含 `visual_retrieval_A_only.pt` 與 `controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt`：
+
+```bash
+python v39_DirectFinalMS/run.py \
+  --dataset-root /data/chiayi_data \
+  --weights-root /models/v39_DirectFinalMS_Chiayi_current \
+  --output /work/chiayi_eval --mode eval --gpu 0
+```
+
+此版本保留歷史 `controlled_gt_jitter` 參考與運動限制。`SOURCE.json` 記錄實際保留的來源；不能只因架構相同便將其他實驗的數據指定給這份權重。
+
+`--mode check` 檢查資料與時序權重相容性。結果輸出為 `robust_tracker_summary.json` 與逐幀 CSV。

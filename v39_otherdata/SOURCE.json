@@ -1,0 +1,10 @@
+{
+  "source_runtime": "/yh/study/uav-sat/v39_otherdata/output/abcd_shared_20260922_121010/citya/variants/full/runtime",
+  "files": {
+    "data.py": "67ccd7c21d3999d7446db79aa67314ebec5a6d0fb5f7d759c0aad3b701cc7032",
+    "robust_tracker.py": "70d8ad2fff6da89e9cfec03f831314c13d9e86a2ae28dbb2cefdbb1b023e1317",
+    "visual_localizer.py": "8f74d4a2aba2793ef4350c4c37af2d61e5aea50fec767c00e99cf3d4714a5650",
+    "visual_model.py": "a1901f42f3dbfdba0944ab2150574b9c95279d1d2df2b5838ae6d317b6281ea5"
+  },
+  "fixed_complete_model": true
+}
