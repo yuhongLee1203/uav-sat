@@ -12,7 +12,7 @@ def main():
  for path in [config.CHECKPOINT_DIR,config.FEATURE_CACHE_DIR]:path.mkdir(parents=True,exist_ok=True)
  if a.weights_root:
   weights=Path(a.weights_root).resolve()
-  for name in ['visual_retrieval_A_only.pt','controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt']:
+  for name in ['Chiayi_TrainA_TestBC_visual.pt','Chiayi_TrainA_TestBC_temporal.pt']:
    src=weights/name;dst=config.CHECKPOINT_DIR/name
    if not src.is_file():raise FileNotFoundError(src)
    if src!=dst:shutil.copy2(src,dst)

@@ -18,7 +18,7 @@ for _k,_v in _settings.items():
 os.environ.update(_settings.get('__environment__',{}))
 DEVICE=os.environ.get('SELECTED_DEVICE','cuda:0')
 OUTPUT_DIR=Path(_tokens['@OUTPUT@']);CHECKPOINT_DIR=OUTPUT_DIR/'checkpoints'
-VISUAL_CHECKPOINT=CHECKPOINT_DIR/'visual_retrieval_A_only.pt'
-TEMPORAL_CHECKPOINT=CHECKPOINT_DIR/'controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt'
-LATEST_TEMPORAL_CHECKPOINT=CHECKPOINT_DIR/'controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only_latest.pt'
+VISUAL_CHECKPOINT=CHECKPOINT_DIR/'Chiayi_TrainA_TestBC_visual.pt'
+TEMPORAL_CHECKPOINT=CHECKPOINT_DIR/'Chiayi_TrainA_TestBC_temporal.pt'
+LATEST_TEMPORAL_CHECKPOINT=CHECKPOINT_DIR/'Chiayi_TrainA_TestBC_temporal_latest.pt'
 FEATURE_CACHE_DIR=OUTPUT_DIR/'feature_cache'

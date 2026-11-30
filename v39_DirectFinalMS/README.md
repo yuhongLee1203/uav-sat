@@ -36,12 +36,12 @@ python v39_DirectFinalMS/run.py \
 
 ## 使用已保存的權重測試
 
-GitHub 不包含權重。權重目錄必須包含 `visual_retrieval_A_only.pt` 與 `controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt`：
+GitHub 不包含權重。權重目錄必須包含 `Chiayi_TrainA_TestBC_visual.pt` 與 `Chiayi_TrainA_TestBC_temporal.pt`：
 
 ```bash
 python v39_DirectFinalMS/run.py \
   --dataset-root /data/chiayi_data \
-  --weights-root /models/v39_DirectFinalMS_Chiayi_best_MLE_1p6873 \
+  --weights-root /models/Chiayi_TrainA_TestBC_MLE_1p6873 \
   --output /work/chiayi_eval --mode eval --gpu 0
 ```
 

@@ -33,13 +33,13 @@
     "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints"
   },
   "VISUAL_CHECKPOINT": {
-    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/visual_retrieval_A_only.pt"
+    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/Chiayi_TrainA_TestBC_visual.pt"
   },
   "TEMPORAL_CHECKPOINT": {
-    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt"
+    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/Chiayi_TrainA_TestBC_temporal.pt"
   },
   "LATEST_TEMPORAL_CHECKPOINT": {
-    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only_latest.pt"
+    "__path__": "@PACKAGE@/outputs/v36_v34protocol_compact_gru_softms_mode_variance_forward3x6_polynomial_kalman/checkpoints/Chiayi_TrainA_TestBC_temporal_latest.pt"
   },
   "DEPLOY_DATA_ROOT": {
     "__path__": "@DATASET@"
