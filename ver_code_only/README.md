@@ -1,5 +1,7 @@
 # TriScope 純模型預測版本
 
+模型權重：[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。下載並解壓後，依下方權重路徑設定使用。
+
 本資料夾包含 TriScope 模型、資料清單、waypoint，以及完整的一鍵訓練流程。訓練及推論參數統一放在 `config.json`。
 
 ## 純模型預測流程

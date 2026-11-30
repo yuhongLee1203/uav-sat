@@ -1,5 +1,7 @@
 # Bearing-UAV-90K 完整模型
 
+模型權重：[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。下載並解壓後，依下方權重路徑設定使用。
+
 本資料夾只保留一套完整模型：MobileNetV3-Small → 前向18候選第一次 Mean Shift → 三幀 GRU → Kalman → 第二次5×5 Mean Shift。模型、影像處理與追蹤程式取自歷史論文實驗的實際 runtime；四個城市共用同一套程式，各自的資料尺度與校準參數放在 `settings/`。不提供其他架構或消融選項。
 
 ## 環境

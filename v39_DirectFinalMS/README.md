@@ -1,5 +1,7 @@
 # 嘉義完整定位模型
 
+模型權重：[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。下載並解壓後，依下方權重路徑設定使用。
+
 本資料夾只保留原資料夾目前選定的完整模型：MobileNetV3-Small → 6×6網格選取前向18候選 → 第一次 Soft Mean Shift → 三幀 GRU → Constant Velocity → Fixed-R Kalman → 第二次7×7 Soft Mean Shift。第二次 Mean Shift bandwidth 為6m。不提供其他架構或消融選項。
 
 `data.py`、`visual_model.py`、`visual_localizer.py`、`robust_tracker.py` 直接取自已保存的完整模型 runtime。`settings/main.json` 固定全部模型參數；waypoint 已附在 `route_waypoints/`。
