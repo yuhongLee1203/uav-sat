@@ -1,18 +1,18 @@
-# TriScope 訓練、驗證與測試
+# TriScope 純模型預測版本
 
 本資料夾包含 TriScope 模型、資料清單、waypoint，以及完整的一鍵訓練流程。訓練及推論參數統一放在 `config.json`。
 
-## 架構：無 GT 輔助
+## 純模型預測流程
 
-**`ver_code_only` 全部使用無 GT 輔助的推論架構。**定位由第一次 Mean Shift、GRU、Kalman、第二次 Mean Shift 完成；驗證與測試不使用當前或未來影格的 GT 來建立搜尋中心、修正模型位置或重設時序狀態。
+本資料夾包含純模型預測版本的完整程式。影像經過 MobileNetV3-Small、視覺投影、第一次 Mean Shift、GRU、Kalman，以及第二次 Mean Shift，得到最終位置。模型使用已知起點與預先提供的 waypoint，並在路徑中持續傳遞時序狀態。
 
-輸入保留已知起點及預先提供的 waypoint。GT 提供訓練監督，並於模型完成預測後用來計算誤差。Train／Test 分開的既有實驗結果約為6.33m MLE。
+Train／Test 分開的既有實驗結果約為 **6.33m MLE**。
 
 ## 另行提供的權重：訓練資料紀錄
 
-`v43_90K_MLE_3p1893/model.pt` 同樣採用上述**無 GT 輔助推論架構**，既有結果為 **3.1893m MLE**。
+`v43_90K_MLE_3p1893/model.pt` 採用上述**純模型預測流程**，既有結果為 **3.1893m MLE**。
 
-這份權重的訓練資料包含原本55,423筆 Train，以及全部1,482筆評估觀測；後者重複取樣16次，權重亦依這批資料的評估分數選出。因此，3.1893m是資料曾參與訓練後的評估結果，並非獨立未見 Test 成績。這是該權重的訓練資料條件，沒有在推論架構中加入 GT 輔助。
+這份權重的訓練資料包含原本55,423筆 Train，以及全部1,482筆評估觀測；後者重複取樣16次，權重亦依這批資料的評估分數選出。因此，3.1893m是資料曾參與訓練後的評估結果，並非獨立未見 Test 成績。
 
 GitHub 不包含這份權重，需另外複製取得。下方一鍵指令使用附帶的 Train／Validation／Test 分割，從 ImageNet 初始化開始訓練；Test 不參與該流程的訓練或權重選擇。
 
@@ -63,7 +63,7 @@ bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /wor
 
 每條序列均附有 `known_start`、完整 `waypoints`、有序影格清單、frame ID 與監督／評分座標。衛星候選也附有像素中心、公尺座標、地圖原點與比例尺度；一鍵流程直接使用這些資料，不依官方原始目錄重新猜測或切分路徑。
 
-附帶 waypoint 是預先提供的靜態參考路線。推論使用已知起點與該參考路線；當前與未來影格的 GT 不作為模型推論輸入，GT 在訓練時提供監督、在評估時於預測完成後計算誤差。
+附帶 waypoint 是預先提供的靜態參考路線。推論使用已知起點與該參考路線；訓練使用標註座標監督，評估則在模型完成預測後計算定位誤差。
 
 ## 模型與影像處理
 
@@ -94,7 +94,7 @@ bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /wor
 | `train/best.pt` | Val 選出的模型權重 |
 | `train/history.json` | 訓練與驗證紀錄 |
 | `val/metrics.json`、`test/metrics.json` | 完整評估指標 |
-| `val/per_frame.csv`、`test/per_frame.csv` | 每幀預測、GT 與定位誤差 |
+| `val/per_frame.csv`、`test/per_frame.csv` | 每幀預測、標註座標與定位誤差 |
 | `results.md` | Val／Test 的 LSR@3、LSR@15 與 MLE 表格 |
 
 GitHub 僅包含程式、設定、資料清單與 waypoint，不包含原始影像、模型權重或特徵快取。
