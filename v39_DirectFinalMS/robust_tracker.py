@@ -903,7 +903,7 @@ def local_search_reference_se(cache, route, gt_state, index, predicted_se=None):
 
 
 def visual_confidence_from_observation(observation):
-    """Confidence from the actual forward-15 local posterior, never hypothesis count."""
+    """Confidence from the actual 6x6 local posterior, never hypothesis count."""
     p = observation.posterior.detach().float().clamp_min(float(config.ACQ_POSTERIOR_EPS))
     entropy = float(
         (-(p * p.log()).sum(dim=1) / max(math.log(max(2, p.shape[1])), 1e-6))[0].item()
@@ -1169,28 +1169,20 @@ def _hypothesis_center_se(route, center_se, radius_m):
     return np.asarray([[s_m, float(center[1])] for s_m in values], dtype=np.float64)
 
 
-def forward_3x6_candidate_batch(visual, uav_clip, center_xy, heading_rad, grid_size=5):
-    """Score the heading-forward 15 candidates from a 5x5 local geometry.
+def forward_3x6_candidate_batch(visual, uav_clip, center_xy, heading_rad, grid_size=6):
+    """Score only the causal-heading forward half of the original 6x6 grid.
 
-    The full 5x5 geometry is used only to rank locations by projection onto the
-    causal heading.  Exactly the top 3x5=15 candidates are then encoded/scored;
-    rear candidates are excluded from UAV-SAT similarity and front SoftMS.
-    The legacy function name is retained for checkpoint/source compatibility.
+    The full 6x6 geometry is used only to decide which 18 centers are forward.
+    Satellite embeddings, cosine logits, posterior probabilities, Top-1, and
+    SoftMS is computed only for the selected 18 candidates.  When heading is
+    aligned with a gallery axis this is exactly the front 3 rows x 6 columns.
     """
     grid_size = int(grid_size)
-    expected_grid = int(config.ACQ_LOCAL_GRID_SIZE)
-    if grid_size != expected_grid:
-        raise ValueError(
-            f"forward local search expects base grid_size={expected_grid}, got {grid_size}"
-        )
+    if grid_size != 6:
+        raise ValueError("forward_3x6_candidate_batch expects base grid_size=6")
     keep_count = int(config.FORWARD_SEARCH_CANDIDATE_COUNT)
-    expected_keep = int(config.FORWARD_SEARCH_ROWS) * int(config.FORWARD_SEARCH_COLS)
-    if keep_count != expected_keep or keep_count != 15:
-        raise ValueError(
-            f"forward search must keep exactly 3x5=15 candidates, got {keep_count}"
-        )
-    if grid_size != 5:
-        raise ValueError(f"selected V39 method requires 5x5 geometry, got {grid_size}x{grid_size}")
+    if keep_count != 18:
+        raise ValueError("forward search must keep exactly 3x6=18 candidates")
 
     headings = torch.as_tensor(
         heading_rad, dtype=center_xy.dtype, device=center_xy.device
@@ -1457,7 +1449,7 @@ def visual_observation(
     # A local posterior is normalised *inside* each window, so its entropy or
     # margin alone cannot tell whether window A matches the UAV better than
     # window B.  For route-only acquisition, directly compare the best raw
-    # UAV-SAT similarity of every forward-15 local window. This needs no GT at inference.
+    # UAV-SAT similarity of every 3x6 window. This needs no GT at inference.
     if bool(getattr(config, "ROUTE_REFERENCE_ONLY", False)) and hypothesis_count > 1:
         raw_peak = candidate.raw_logits.max(dim=1).values
         normalised_peak = (raw_peak - raw_peak.mean()) / raw_peak.std(
@@ -1629,7 +1621,7 @@ def model_forward(
     leg_fraction = torch.tensor(
         [[frame.leg_progress_fraction]], dtype=torch.float32, device=device
     )
-    return model.forward_step(
+    raw = model.forward_step(
         z_uav=observation.candidate.z_uav,
         previous_z_uav=previous_z_uav,
         previous2_z_uav=previous2_z_uav,
@@ -1650,6 +1642,67 @@ def model_forward(
         top1_distance_m=observation.top1_distance_m.reshape(-1, 1),
         softms_support=observation.candidate.softms_support,
         hidden=hidden,
+    )
+
+    # Route-A-validation calibrated split residual gates.
+    # Keep the GRU active, but independently control (a) visual-position
+    # correction and (b) temporal motion/heading.  This avoids one scalar gain
+    # forcing the position and motion branches to have the same strength.
+    # No position innovation is introduced here: measurement starts from the
+    # current Forward18 SoftMS visual anchor and only adds the GRU correction.
+    env = __import__("os").environ
+    correction_gain = float(env.get("UAVSAT_GRU_CORRECTION_GAIN", "1.0"))
+    motion_gain = float(env.get("UAVSAT_GRU_MOTION_GAIN", "1.0"))
+    variance_gain = float(env.get("UAVSAT_GRU_VARIANCE_GAIN", "1.0"))
+    correction_gain = max(0.0, min(1.0, correction_gain))
+    motion_gain = max(0.0, min(1.0, motion_gain))
+    variance_gain = max(0.0, min(1.0, variance_gain))
+
+    correction = correction_gain * raw.correction_se
+    measurement = observation.anchor_se + correction
+
+    velocity = previous_velocity_se + motion_gain * (
+        raw.velocity_se - previous_velocity_se
+    )
+    acceleration = previous_acceleration_se + motion_gain * (
+        raw.acceleration_se - previous_acceleration_se
+    )
+    next_step = previous_polynomial_step_se + motion_gain * (
+        raw.next_step_se - previous_polynomial_step_se
+    )
+    heading = previous_heading_state[:, 0:1] + motion_gain * (
+        raw.heading_residual_rad - previous_heading_state[:, 0:1]
+    )
+    turn = previous_heading_state[:, 1:2] + motion_gain * (
+        raw.turn_rate_rad - previous_heading_state[:, 1:2]
+    )
+
+    base_variance = observation.response_variance_se.clamp(
+        min=float(config.KALMAN_R_MIN_VAR),
+        max=float(config.KALMAN_R_MAX_VAR),
+    )
+    variance = base_variance + variance_gain * (
+        raw.measurement_variance_se - base_variance
+    )
+    variance = variance.clamp(
+        min=float(config.KALMAN_R_MIN_VAR),
+        max=float(config.KALMAN_R_MAX_VAR),
+    )
+
+    state = torch.cat(
+        [velocity, acceleration, heading, turn, correction, variance], dim=1
+    )
+    return RouteProgressGRUOutput(
+        measurement_se=measurement,
+        correction_se=correction,
+        measurement_variance_se=variance,
+        velocity_se=velocity,
+        acceleration_se=acceleration,
+        next_step_se=next_step,
+        heading_residual_rad=heading,
+        turn_rate_rad=turn,
+        hidden=raw.hidden,
+        state=state,
     )
 
 
@@ -1942,8 +1995,10 @@ def evaluate_closed_loop(model, visual, cache, route, gt_state, metric_range, de
     heading_mae_deg = float(np.mean(heading_errors)) if heading_errors else float("inf")
     capture_pct = float(np.mean(captures) * 100.0)
     bank_capture_pct = float(np.mean(bank_captures) * 100.0)
+    p90 = float(np.quantile(errors, 0.90))
     score = (
         mle
+        + 0.20 * p90
         + float(config.EARLY_SCORE_SPEED_WEIGHT) * speed_mae
         + float(config.EARLY_SCORE_PROGRESS_WEIGHT) * progress_mae
         + float(config.EARLY_SCORE_HEADING_WEIGHT) * heading_mae_deg
@@ -1951,7 +2006,7 @@ def evaluate_closed_loop(model, visual, cache, route, gt_state, metric_range, de
     )
     return {
         "mle": mle,
-        "p90": float(np.quantile(errors, 0.90)),
+        "p90": p90,
         "speed_mae": speed_mae,
         "progress_mae": progress_mae,
         "heading_mae_deg": heading_mae_deg,
@@ -2551,7 +2606,7 @@ def run_route_inference(route_name, visual, model, cache, route, device):
 
         # =============================================================
         # v39 selected chain:
-        # Forward 15-of-5x5 SoftMS -> GRU -> Kalman -> ONE final 5x5 MS -> Final
+        # Forward 3x6 SoftMS -> GRU -> Kalman -> ONE final 6x6 MS -> Final
         # =============================================================
         kalman_se = np.asarray(final_se, dtype=np.float64).copy()
         kalman_xy = route.xy_from_se(kalman_se[0], kalman_se[1])
@@ -2977,7 +3032,7 @@ def run_route_inference(route_name, visual, model, cache, route, device):
     summary["Kalman_MAE_m"] = float(np.mean(kalman_errors)) if kalman_errors else 0.0
     summary["MS_MeanShiftFromKalman_m"] = float(np.mean(ms_shifts_from_kalman)) if ms_shifts_from_kalman else 0.0
     summary["MS_MaxShiftFromKalman_m"] = float(np.max(ms_shifts_from_kalman)) if ms_shifts_from_kalman else 0.0
-    summary["VisualObservationDecoder"] = "forward 15-of-5x5 soft mean shift"
+    summary["VisualObservationDecoder"] = "forward 3x6 soft mean shift"
     summary["VisualObservationUncertainty"] = "SoftMS converged-mode spatial variance projected to route parallel/cross coordinates"
     summary["MS_Enabled"] = bool(str(__import__("os").environ.get("MS_ENABLED", "1")).strip().lower() not in {"0", "false", "no", "off"})
     summary["MS_GridSize"] = int(__import__("os").environ.get("MS_GRID_SIZE", "6"))
@@ -3153,7 +3208,13 @@ def eval_pipeline(device):
             "after an over-prediction while forward velocity remains non-negative"
         ),
     }
-    for route_name in ["route_B", "route_C"]:
+    _route_env = __import__("os").environ.get("UAVSAT_EVAL_ROUTES", "route_B,route_C")
+    _eval_routes = [x.strip() for x in _route_env.split(",") if x.strip()]
+    for _name in _eval_routes:
+        if _name not in config.ROUTE_NAMES:
+            raise ValueError("Unknown UAVSAT_EVAL_ROUTES entry: %s" % _name)
+    all_summary["eval_routes"] = list(_eval_routes)
+    for route_name in _eval_routes:
         route_index = config.ROUTE_NAMES.index(route_name)
         cache = build_route_cache(
             route_name, config.ROUTE_ROOTS[route_index], visual, device
@@ -3226,7 +3287,7 @@ def main():
     print(protocol_message, flush=True)
     print(
         "3-frame recurrent state -> v/a + heading/turn-rate -> heading-aware second-order inertial polynomial -> "
-        "Forward 15-of-5x5 Soft MeanShift visual observation -> GRU -> robust constrained route-coordinate Kalman -> one final 5x5 MeanShift -> final XY.",
+        "Forward-3x6 Soft MeanShift visual observation -> GRU -> robust constrained route-coordinate Kalman -> one final 6x6 MeanShift -> final XY.",
         flush=True,
     )
     print(

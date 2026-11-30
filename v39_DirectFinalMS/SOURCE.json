@@ -1,10 +1,11 @@
 {
-  "source_runtime": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/runtime_full_model",
+  "source_runtime": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/runtime",
+  "source_result": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_7x7",
+  "fixed_complete_model": true,
   "files": {
     "data.py": "5b95b6f127077f97115f3973e227e01149e9b02ff3b13d9c3cfb5e0260651b45",
-    "robust_tracker.py": "6cd325f29f2395020f668e6c16c9f617e6f7e4262fbbde5f0ce9dd8ed5f685d6",
+    "visual_model.py": "3902bcf6ae23420a69463b94a95d98a9b71320838ec14e81f31ea955c6cc9386",
     "visual_localizer.py": "8f74d4a2aba2793ef4350c4c37af2d61e5aea50fec767c00e99cf3d4714a5650",
-    "visual_model.py": "96b72d6301611e24c0684898cf1c9ba264fa9721be0aeb9504f4dd47711a49e9"
-  },
-  "fixed_complete_model": true
+    "robust_tracker.py": "4a085f42860ed10f321e4f685200ea065cf1e9140806265b6397cb273fc793c0"
+  }
 }

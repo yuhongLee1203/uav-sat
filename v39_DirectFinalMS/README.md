@@ -1,6 +1,6 @@
 # 嘉義完整定位模型
 
-本資料夾只保留原資料夾目前選定的完整模型：MobileNetV3-Small → 5×5網格選取前向15候選 → 第一次 Soft Mean Shift → 三幀 GRU → Constant Velocity → Fixed-R Kalman → 第二次5×5 Soft Mean Shift。第二次 Mean Shift bandwidth 為7m。不提供其他架構或消融選項。
+本資料夾只保留原資料夾目前選定的完整模型：MobileNetV3-Small → 6×6網格選取前向18候選 → 第一次 Soft Mean Shift → 三幀 GRU → Constant Velocity → Fixed-R Kalman → 第二次7×7 Soft Mean Shift。第二次 Mean Shift bandwidth 為6m。不提供其他架構或消融選項。
 
 `data.py`、`visual_model.py`、`visual_localizer.py`、`robust_tracker.py` 直接取自已保存的完整模型 runtime。`settings/main.json` 固定全部模型參數；waypoint 已附在 `route_waypoints/`。
 
@@ -41,10 +41,12 @@ GitHub 不包含權重。權重目錄必須包含 `visual_retrieval_A_only.pt` �
 ```bash
 python v39_DirectFinalMS/run.py \
   --dataset-root /data/chiayi_data \
-  --weights-root /models/v39_DirectFinalMS_Chiayi_current \
+  --weights-root /models/v39_DirectFinalMS_Chiayi_best_MLE_1p6873 \
   --output /work/chiayi_eval --mode eval --gpu 0
 ```
 
 此版本保留歷史 `controlled_gt_jitter` 參考與運動限制。`SOURCE.json` 記錄實際保留的來源；不能只因架構相同便將其他實驗的數據指定給這份權重。
 
 `--mode check` 檢查資料與時序權重相容性。結果輸出為 `robust_tracker_summary.json` 與逐幀 CSV。
+
+GRU 使用六個分支：三幀平均、一階差分、二階差分、衛星摘要、第一次MS位置及 previous state。歷史推論校準固定 correction gain=0.05、motion gain=0.15、variance gain=0；Kalman 使用 Fixed-R，因此不使用預測變異數。這些數值保留在固定設定中。

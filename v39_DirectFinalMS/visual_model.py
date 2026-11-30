@@ -174,6 +174,7 @@ class ThreeFrameRouteStateGRU(nn.Module):
         self.delta_recent_projection = projection(config.EMBED_DIM)
         self.delta_accel_projection = projection(config.EMBED_DIM)
         self.sat_projection = projection(config.EMBED_DIM)
+        self.visual_position_projection = projection(2)
         self.previous_state_projection = nn.Sequential(
             nn.Linear(int(config.RNN_PREVIOUS_STATE_DIM), feature_dim),
             nn.GELU(),
@@ -182,7 +183,7 @@ class ThreeFrameRouteStateGRU(nn.Module):
             nn.LayerNorm(feature_dim),
         )
 
-        self.gru = nn.GRUCell(feature_dim * 4, hidden_dim)
+        self.gru = nn.GRUCell(feature_dim * 6, hidden_dim)
         self.dropout = nn.Dropout(dropout)
 
         def head(out_dim):
@@ -368,11 +369,22 @@ class ThreeFrameRouteStateGRU(nn.Module):
                 % (int(previous_state.shape[1]), int(config.RNN_PREVIOUS_STATE_DIM))
             )
 
+        # Current Forward18 SoftMS visual position is a direct observation
+        # input to the GRU. It is NOT converted to a position innovation.
+        visual_position = torch.cat(
+            [
+                visual_anchor_se[:, 0:1] / float(config.ROUTE_PROGRESS_SCALE_M),
+                visual_anchor_se[:, 1:2] / float(config.ROUTE_CROSS_TRACK_SCALE_M),
+            ],
+            dim=1,
+        )
         recurrent_input = torch.cat(
             [
                 self.clip_mean_projection(clip_mean),
                 self.delta_recent_projection(delta_recent),
                 self.delta_accel_projection(delta_accel),
+                self.sat_projection(sat_context),
+                self.visual_position_projection(visual_position),
                 self.previous_state_projection(previous_state),
             ],
             dim=1,
