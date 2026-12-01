@@ -1,6 +1,6 @@
 # 嘉義完整定位模型
 
-模型權重：[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。下載並解壓後，依下方權重路徑設定使用。
+模型權重：[模型權重下載（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。下載並解壓後，依下方權重路徑設定使用。
 
 本資料夾只保留原資料夾目前選定的完整模型：MobileNetV3-Small → 6×6網格選取前向18候選 → 第一次 Soft Mean Shift → 三幀 GRU → Constant Velocity → Fixed-R Kalman → 第二次7×7 Soft Mean Shift。第二次 Mean Shift bandwidth 為6m。不提供其他架構或消融選項。
 
@@ -47,7 +47,7 @@ python v39_DirectFinalMS/run.py \
   --output /work/chiayi_eval --mode eval --gpu 0
 ```
 
-此版本保留歷史 `controlled_gt_jitter` 參考與運動限制。`SOURCE.json` 記錄實際保留的來源；不能只因架構相同便將其他實驗的數據指定給這份權重。
+此版本保留歷史 逐幀標註參考 參考與運動限制。`SOURCE.json` 記錄實際保留的來源；不能只因架構相同便將其他實驗的數據指定給這份權重。
 
 `--mode check` 檢查資料與時序權重相容性。結果輸出為 `robust_tracker_summary.json` 與逐幀 CSV。
 

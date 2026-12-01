@@ -2,7 +2,7 @@
 set -euo pipefail
 PACKAGE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 if [[ $# -eq 0 || "${1:-}" == "--help" ]]; then
-    printf '%s\n' '用法：bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /work/triscope_run --gpu 0'
+    printf '%s\n' '用法：bash model_prediction/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /work/triscope_run --gpu 0'
     exit 0
 fi
 VENV_DIR="$PACKAGE_DIR/.venv"

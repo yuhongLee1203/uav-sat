@@ -1,6 +1,6 @@
 # Bearing-UAV-90K 完整模型
 
-模型權重：[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。下載並解壓後，依下方權重路徑設定使用。
+模型權重：[模型權重下載（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。下載並解壓後，依下方權重路徑設定使用。
 
 本資料夾只保留一套完整模型：MobileNetV3-Small → 前向18候選第一次 Mean Shift → 三幀 GRU → Kalman → 第二次5×5 Mean Shift。模型、影像處理與追蹤程式取自歷史論文實驗的實際 runtime；四個城市共用同一套程式，各自的資料尺度與校準參數放在 `settings/`。不提供其他架構或消融選項。
 
@@ -39,6 +39,6 @@ python v39_otherdata/run.py \
 
 每個城市的權重目錄包含視覺和時序兩個 `.pt`。四城衛星候選綁定不同，必須保留完整四城檔案。
 
-此版本保留歷史 `controlled_gt_jitter` 評估條件：測試時目前GT衍生的參考位置參與候選搜尋，並保留當時的運動限制。它與只提供起點和靜態waypoint的定位流程不同。
+此版本保留歷史 逐幀標註參考 評估條件：測試時目前GT衍生的參考位置參與候選搜尋，並保留當時的運動限制。它與只提供起點和靜態waypoint的定位流程不同。
 
 `run.py --mode check` 可先檢查資料路徑及時序權重相容性；不執行訓練。結果位於指定輸出目錄下各城市的 `robust_tracker_summary.json` 與逐幀 CSV。`SOURCE.json` 保存原始程式來源及雜湊。

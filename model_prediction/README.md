@@ -1,4 +1,6 @@
-# 從下載到訓練、測試的使用手冊
+# model_prediction：模型預測使用手冊
+
+本資料夾包含由模型輸出定位結果的訓練、驗證與測試程式。預測使用影像、已知起點和固定waypoint；逐幀標註座標在輸出後用來計算誤差。權重是否使用過Test訓練，依下方表格分別說明。
 
 第一次使用請先決定你要做什麼，再照對應步驟操作。以下指令都在 `uav-sat` 專案根目錄執行。
 
@@ -22,7 +24,7 @@
 | `/models/` | 解壓後的FieldAnchor權重資料夾 | 你下載權重；只重訓新模型時不需要先有任務權重 |
 | `/work/` | 快取、訓練紀錄、新權重、測試結果 | 你指定位置，程式建立子目錄；需有寫入權限及足夠空間 |
 
-每次新實驗用新的輸出資料夾，例如 `/work/train_lr5e7`。資料集放原處，不需要為每個實驗再複製一份。換一個終端機後，重新執行 `cd uav-sat`、`PY=ver_code_only/.venv/bin/python`；要手動指定GPU時也重新設定 `CUDA_VISIBLE_DEVICES`。
+每次新實驗用新的輸出資料夾，例如 `/work/train_lr5e7`。資料集放原處，不需要為每個實驗再複製一份。換一個終端機後，重新執行 `cd uav-sat`、`PY=model_prediction/.venv/bin/python`；要手動指定GPU時也重新設定 `CUDA_VISIBLE_DEVICES`。
 
 這裡使用同一套模型程式；兩份保存權重的訓練資料條件如下。
 
@@ -31,7 +33,7 @@
 | `v43_90K_clean_MLE_6p2837` | Test 沒有參與訓練 | 6.28m | 21.46% | 95.34% |
 | `v43_90K_MLE_3p1893` | Test 曾參與訓練 | 3.19m | 58.77% | 99.53% |
 
-3.19m 這份權重後來已用過全部 1,482 筆 Test，不是只有少部分。推論時兩份權重都只讀影像、已知起點和靜態 waypoint；當前 GT 座標只在預測完成後算分數。
+3.19m 這份權重後來已用過全部 1,482 筆 Test，不是只有少部分。推論時兩份權重都只讀影像、已知起點和靜態 waypoint；當前 標註座標 座標只在預測完成後算分數。
 
 <a id="setup"></a>
 ## 1. 新主機：下載、準備環境
@@ -40,10 +42,10 @@
 git clone https://github.com/yuhongLee1203/uav-sat.git
 cd uav-sat
 
-python3.10 -m venv ver_code_only/.venv
-ver_code_only/.venv/bin/python -m pip install -r ver_code_only/requirements.txt
+python3.10 -m venv model_prediction/.venv
+model_prediction/.venv/bin/python -m pip install -r model_prediction/requirements.txt
 export CUDA_VISIBLE_DEVICES=0
-PY=ver_code_only/.venv/bin/python
+PY=model_prediction/.venv/bin/python
 ```
 
 需要 Linux、NVIDIA 驅動及 Python 3.8～3.10。實測為 RTX3090、PyTorch1.13.1、torchvision0.14.1、CUDA11.7。`CUDA_VISIBLE_DEVICES=0` 可改為你要使用的實體卡號；下方手動執行指令中的 `--device cuda` 就會用那張卡。一個程序使用一張卡；這份手冊沒有要求你使用多卡。
@@ -67,7 +69,7 @@ $PY -c 'import torch; print("PyTorch:", torch.__version__); print("CUDA可用:",
   city_rsi/
 ```
 
-權重下載：[Dropbox](https://reurl.cc/nxQKNe)。權重放在專案外，例如 `/models/`：
+權重下載：[Dropbox](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。權重放在專案外，例如 `/models/`：
 
 ```text
 /models/v43_90K_clean_MLE_6p2837/model.pt
@@ -78,13 +80,13 @@ $PY -c 'import torch; print("PyTorch:", torch.__version__); print("CUDA可用:",
 
 權重壓縮檔解壓後，先確認實際路徑能找到上面對應的檔案；只測試時使用 `model.pt`，不需要 `reproduction_start.pt`。缺少所需檔案時先補齊，不要用另一份權重頂替。
 
-`model.pt` 用來重現表中成績；`reproduction_start.pt` 用來重跑這份權重最後一次微調。後者及6.28m權重是後來新整理的檔案，舊Dropbox壓縮檔可能沒有，需取得本機 `vAll_weight` 裡新增的檔案。不要用另一份權重替代。
+`model.pt` 用來重現表中成績；`reproduction_start.pt` 用來重跑這份權重最後一次微調。請依要執行的步驟，確認下載資料夾內包含對應檔案。
 
 <a id="data"></a>
 ## 2. 先準備資料清單，不用先跑完整訓練
 
 ```bash
-$PY ver_code_only/manifest.py resolve \
+$PY model_prediction/manifest.py resolve \
   --dataset-root /data/Bearing_UAV_90K \
   --output /work/triscope_data
 ```
@@ -112,12 +114,12 @@ $PY ver_code_only/manifest.py resolve \
 ### `v43_90K_clean_MLE_6p2837`
 
 ```bash
-$PY ver_code_only/prepare.py \
+$PY model_prediction/prepare.py \
   --manifest /work/triscope_data/manifest.json \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/model.pt \
   --output /work/eval_6p28/cache --device cuda
 
-$PY ver_code_only/test.py \
+$PY model_prediction/test.py \
   --data-dir /work/eval_6p28/cache \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/model.pt \
   --output /work/eval_6p28/test --device cuda
@@ -126,12 +128,12 @@ $PY ver_code_only/test.py \
 ### `v43_90K_MLE_3p1893`
 
 ```bash
-$PY ver_code_only/prepare.py \
+$PY model_prediction/prepare.py \
   --manifest /work/triscope_data/manifest.json \
   --checkpoint /models/v43_90K_MLE_3p1893/model.pt \
   --output /work/eval_3p19/cache --device cuda
 
-$PY ver_code_only/test.py \
+$PY model_prediction/test.py \
   --data-dir /work/eval_3p19/cache \
   --checkpoint /models/v43_90K_MLE_3p1893/model.pt \
   --output /work/eval_3p19/test --device cuda
@@ -151,7 +153,7 @@ $PY ver_code_only/test.py \
 先確認 `/work` 是你有權限寫入的位置，再執行：
 
 ```bash
-bash ver_code_only/run_all.sh \
+bash model_prediction/run_all.sh \
   --dataset-root /data/Bearing_UAV_90K \
   --output /work/train_from_imagenet --gpu 0
 ```
@@ -162,7 +164,7 @@ bash ver_code_only/run_all.sh \
 
 ```bash
 mkdir -p /work
-nohup bash ver_code_only/run_all.sh \
+nohup bash model_prediction/run_all.sh \
   --dataset-root /data/Bearing_UAV_90K \
   --output /work/train_from_imagenet --gpu 0 \
   > /work/train_from_imagenet.log 2>&1 &
@@ -185,7 +187,7 @@ tail -f /work/train_from_imagenet.log
 要重測自己訓練出的模型，使用**該次訓練的cache與best.pt**：
 
 ```bash
-$PY ver_code_only/test.py \
+$PY model_prediction/test.py \
   --data-dir /work/train_from_imagenet/cache \
   --checkpoint /work/train_from_imagenet/train/best.pt \
   --output /work/train_from_imagenet/test_again --device cuda
@@ -200,7 +202,7 @@ $PY ver_code_only/test.py \
 
 | 你正在執行的指令 | 設定來源 | 不要改錯的地方 |
 |---|---|---|
-| `run_all.sh`／`train.py` | `ver_code_only/config.json` | 修改後用新output重新訓練 |
+| `run_all.sh`／`train.py` | `model_prediction/config.json` | 修改後用新output重新訓練 |
 | `train_recorded.py` | 保存的訓練紀錄；可用 `--settings` 覆寫 | 這個入口不讀全域config.json |
 | `test.py` | 載入checkpoint內的 `cfg` 和 `temperatures` | 改config.json不會改掉已保存權重的測試設定 |
 | 改輸入影像、路徑或waypoint | 資料清單，見第7節 | 改清單後重新prepare；不要沿用舊route快取 |
@@ -249,12 +251,12 @@ $PY ver_code_only/test.py \
 先用該份 `reproduction_start.pt` 執行prepare，再訓練。以下以6.28m條件為例：
 
 ```bash
-$PY ver_code_only/prepare.py \
+$PY model_prediction/prepare.py \
   --manifest /work/triscope_data/manifest.json \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/reproduction_start.pt \
   --output /work/retrain_6p28/cache --device cuda
 
-$PY ver_code_only/train_recorded.py \
+$PY model_prediction/train_recorded.py \
   --version clean \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/reproduction_start.pt \
   --data-dir /work/retrain_6p28/cache \
@@ -276,7 +278,7 @@ $PY ver_code_only/train_recorded.py \
 ```
 
 ```bash
-$PY ver_code_only/train_recorded.py \
+$PY model_prediction/train_recorded.py \
   --version clean \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/reproduction_start.pt \
   --data-dir /work/retrain_6p28/cache \
@@ -296,7 +298,7 @@ $PY ver_code_only/train_recorded.py \
 ### 匯出可編輯清單
 
 ```bash
-$PY ver_code_only/manifest.py export --output /work/my_manifest.json
+$PY model_prediction/manifest.py export --output /work/my_manifest.json
 ```
 
 不要直接修改 `.pt` 特徵檔。修改這份JSON或用下方指令加入路徑，完成後重新prepare。
@@ -317,7 +319,7 @@ citya/new_route/000002.jpg,13.0,21.0,1
 - 另外準備 `/work/new_waypoints.json`，內容為按順序行經的固定點，例如 `[[10,20],[25,30],[40,25]]`；轉彎點應保留。
 
 ```bash
-$PY ver_code_only/manifest.py add-train \
+$PY model_prediction/manifest.py add-train \
   --input /work/my_manifest.json --output /work/my_manifest_added.json \
   --dataset-root /data/Bearing_UAV_90K \
   --city citya --name citya/new_train_route \
@@ -329,7 +331,7 @@ $PY ver_code_only/manifest.py add-train \
 使用新增資料從頭訓練：
 
 ```bash
-bash ver_code_only/run_all.sh \
+bash model_prediction/run_all.sh \
   --dataset-root /data/Bearing_UAV_90K \
   --manifest-file /work/my_manifest_added.json \
   --output /work/train_added_route --gpu 0
@@ -383,7 +385,7 @@ bash ver_code_only/run_all.sh \
 以**沒有Test訓練歷史的6.28m模型**作新起點，先用其 `model.pt` 執行prepare，再跑：
 
 ```bash
-$PY ver_code_only/train_recorded.py \
+$PY model_prediction/train_recorded.py \
   --version test-trained \
   --checkpoint /models/v43_90K_clean_MLE_6p2837/model.pt \
   --data-dir /work/eval_6p28/cache \
@@ -428,7 +430,7 @@ $PY ver_code_only/train_recorded.py \
 | output已有不同設定 | 換新output，不混用舊階段完成紀錄 |
 | 顯存不足 | 視覺訓練降batch；時序訓練降TBPTT；prepare可降`--batch-size` |
 | 資料清單說缺檔 | `--dataset-root`應直接包含citya～cityd與city_rsi；再檢查missing_dataset_files.json，不要跳過缺失檔 |
-| 新終端機出現找不到$PY或用錯環境 | 先cd到uav-sat，重新設定`PY=ver_code_only/.venv/bin/python` |
+| 新終端機出現找不到$PY或用錯環境 | 先cd到uav-sat，重新設定`PY=model_prediction/.venv/bin/python` |
 | 初始化下載失敗 | 先確認網路與DNS；從頭訓練會抓MobileNet預訓練權重，使用保存checkpoint測試則不用另外下載它 |
 | 中斷後想接著跑 | 從頭訓練重跑同命令可略過完整階段；未完成階段會重做。最後微調入口沒有自動batch續訓，另開output並明確選checkpoint |
 | 只想先驗證能不能跑 | 第6節訓練命令加`--smoke`並用獨立output；不作正式成績 |
