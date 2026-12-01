@@ -37,4 +37,8 @@ def refresh():
   add(12,table(['相機輸入','100m MLE (m) ↓','300m MLE (m) ↓','600m MLE (m) ↓'],kr)+'\n\n重用已完成的KoSim模型與Path5預測，不重新訓練；本輪從預測座標及GPS標註重新計算WGS84距離，12組共14,228筆。Train=Path1、2、4，Validation=Path3，Test=Path5。此為原表各組歷史設定的整理：100／600m沿用各組既有設定，300m沿用共用流程，並非僅改高度的單因素消融；每組設定與來源詳見原始紀錄。此表兩份報告共用。')
   lines+=['','## 原始數據與執行方式','','- [本輪新增推論結果與逐幀CSV](%s/)。'%('訓練測試分開' if label=='clean' else '測試資料參與訓練'),'- [嘉義與KoSim原始座標、誤差及來源](共用資料集結果/)。','- [實驗對應與執行指令](實驗對應與執行方式.md)。','- Table1的其他方法是論文引用成績；Table2／4／5／6／9重用前輪同權重已驗證結果；Table3／7／8為本輪新增推論；Table10／11／12由現有逐幀預測重新統計。']
   (O/filename).write_text('\n'.join(lines)+'\n')
-if __name__=='__main__':refresh()
+if __name__=='__main__':
+ refresh()
+ if (O/'final_audit/clean/FINISHED.json').exists() and (O/'final_audit/test_trained/FINISHED.json').exists():
+  from final_audit.finalize_reports import apply
+  apply()

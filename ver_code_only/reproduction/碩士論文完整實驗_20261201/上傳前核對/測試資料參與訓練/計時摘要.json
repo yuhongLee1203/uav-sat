@@ -1,0 +1,128 @@
+{
+  "full": {
+    "IT_ms": 11.1450682023256,
+    "final_IT_ms": 0.9157305101911395,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {}
+  },
+  "no_gru": {
+    "IT_ms": 11.084127326701152,
+    "final_IT_ms": 0.9696546002780482,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_gru": false
+    }
+  },
+  "no_kalman": {
+    "IT_ms": 11.378629918415415,
+    "final_IT_ms": 0.9638457835288876,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_kalman": false
+    }
+  },
+  "no_refine": {
+    "IT_ms": 10.842728499575692,
+    "final_IT_ms": 0.0,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_refine": false
+    }
+  },
+  "baseline": {
+    "IT_ms": 9.171287517331667,
+    "final_IT_ms": 0.0,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_gru": false,
+      "use_kalman": false,
+      "use_refine": false
+    }
+  },
+  "gru_only": {
+    "IT_ms": 9.820861505123519,
+    "final_IT_ms": 0.0,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_gru": true,
+      "use_kalman": false,
+      "use_refine": false
+    }
+  },
+  "kalman_only": {
+    "IT_ms": 9.41257013828825,
+    "final_IT_ms": 0.0,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_gru": false,
+      "use_kalman": true,
+      "use_refine": false
+    }
+  },
+  "refine_only": {
+    "IT_ms": 9.958411598483385,
+    "final_IT_ms": 0.9102963534641569,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "use_gru": false,
+      "use_kalman": false,
+      "use_refine": true
+    }
+  },
+  "grid4": {
+    "IT_ms": 11.12571968381309,
+    "final_IT_ms": 0.913610212283872,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "final_grid": 4
+    }
+  },
+  "grid6": {
+    "IT_ms": 11.003497636766504,
+    "final_IT_ms": 0.9070942059980106,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "final_grid": 6
+    }
+  },
+  "grid7": {
+    "IT_ms": 11.13095728017516,
+    "final_IT_ms": 0.9148981919417442,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "final_grid": 7
+    }
+  },
+  "grid8": {
+    "IT_ms": 11.146391769555413,
+    "final_IT_ms": 0.9189161306278686,
+    "timing_N": 472,
+    "hardware": "RTX3090",
+    "protocol": "GPU image to backbone to XY; synchronized wall time; prebuilt satellite descriptors; first5 per route warmup",
+    "configuration": {
+      "final_grid": 8
+    }
+  }
+}

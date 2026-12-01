@@ -1,0 +1,2675 @@
+[
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.380901104908616,
+    "P90_m": 8.03077065504646,
+    "LSR10_pct": 98.02284710017575,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.6989713746964186,
+    "P90_m": 7.000564663725447,
+    "LSR10_pct": 95.54848966613673,
+    "LSR15_pct": 98.96661367249602,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8092397517080276,
+    "P90_m": 3.323042658403628,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4970693500498822,
+    "P90_m": 3.425009494694456,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.301197816038757,
+    "P90_m": 4.115344037593156,
+    "LSR10_pct": 99.91212653778558,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8910546418195224,
+    "P90_m": 3.6827350712068037,
+    "LSR10_pct": 99.68203497615262,
+    "LSR15_pct": 99.92050874403816,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g035_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.357069787791832,
+    "P90_m": 2.4953020045963052,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g050_b6/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3950639961168818,
+    "P90_m": 2.5527363352760384,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g050_b6_r3/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3288281611520447,
+    "P90_m": 2.4127256877542314,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g050_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.378897611750596,
+    "P90_m": 2.531921043981134,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g075_b6/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.4406605486283675,
+    "P90_m": 2.6373257653432995,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g075_b6_r3/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3660998480554296,
+    "P90_m": 2.474851396574295,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g075_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.4250675359242326,
+    "P90_m": 2.605060654444962,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/cal_g100_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.481035465745758,
+    "P90_m": 2.692095988269667,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8553738574469902,
+    "P90_m": 3.3755526603841863,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5367684897546432,
+    "P90_m": 3.3178911743404433,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.009547015272343,
+    "P90_m": 3.8209075918334605,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7040588266734562,
+    "P90_m": 3.7979318902088903,
+    "LSR10_pct": 99.4435612082671,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8547854839177944,
+    "P90_m": 3.3756361855966395,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5355792656725644,
+    "P90_m": 3.317048768044272,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8553511048453102,
+    "P90_m": 3.3770065539162823,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5366675262119562,
+    "P90_m": 3.31834647645937,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8536671043051247,
+    "P90_m": 3.371878569394783,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.53325758181915,
+    "P90_m": 3.3162913493422366,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.854330099385546,
+    "P90_m": 3.3744583257785568,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5342642982149028,
+    "P90_m": 3.3175702203963646,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.853224133985351,
+    "P90_m": 3.3843737444206905,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.536349834867607,
+    "P90_m": 3.3196585373899725,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8529878154951969,
+    "P90_m": 3.384205823478071,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.536133647728265,
+    "P90_m": 3.3195849995000195,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8553511048453102,
+    "P90_m": 3.3770065539162823,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/calibrated_forward18_gru_final6_eval_20260919_125922/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5366675262119562,
+    "P90_m": 3.31834647645937,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.628872643870497,
+    "P90_m": 8.305648294430743,
+    "LSR10_pct": 97.23198594024605,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.974519462593405,
+    "P90_m": 7.925920374795522,
+    "LSR10_pct": 95.54848966613673,
+    "LSR15_pct": 99.12559618441972,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.870381542119601,
+    "P90_m": 8.879982257352763,
+    "LSR10_pct": 94.4639718804921,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.7296813507198796,
+    "P90_m": 7.533972490192346,
+    "LSR10_pct": 94.0381558028617,
+    "LSR15_pct": 98.5691573926868,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 6.303122062274579,
+    "P90_m": 11.053083193976239,
+    "LSR10_pct": 84.75395430579965,
+    "LSR15_pct": 98.63796133567662,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 5.102822977547084,
+    "P90_m": 9.076081208933212,
+    "LSR10_pct": 92.36883942766295,
+    "LSR15_pct": 98.41017488076311,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.205219428802775,
+    "P90_m": 9.316906092173912,
+    "LSR10_pct": 92.66256590509666,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.059947802519719,
+    "P90_m": 7.615731954953087,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.215166165984914,
+    "P90_m": 9.292802295091477,
+    "LSR10_pct": 92.9261862917399,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.08110930343364,
+    "P90_m": 7.693533751994825,
+    "LSR10_pct": 94.5945945945946,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.205516725068989,
+    "P90_m": 9.325265344291843,
+    "LSR10_pct": 92.66256590509666,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.059688124876217,
+    "P90_m": 7.622690758364182,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.2111683837068385,
+    "P90_m": 9.323307799940995,
+    "LSR10_pct": 92.75043936731107,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.065412403273569,
+    "P90_m": 7.6391958081823494,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.2056771286970625,
+    "P90_m": 9.325439131513157,
+    "LSR10_pct": 92.61862917398945,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.059547290587757,
+    "P90_m": 7.6215556321472535,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.210494224100738,
+    "P90_m": 9.325261480465795,
+    "LSR10_pct": 92.70650263620387,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.064828026231857,
+    "P90_m": 7.637403701142635,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.1723112659320245,
+    "P90_m": 9.25421532877921,
+    "LSR10_pct": 92.9261862917399,
+    "LSR15_pct": 99.91212653778558,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.033391020710329,
+    "P90_m": 7.578001744593534,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.208774339010357,
+    "P90_m": 9.283221584425187,
+    "LSR10_pct": 92.79437609841827,
+    "LSR15_pct": 99.86818980667839,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.060934605908798,
+    "P90_m": 7.649943842777185,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.205516725068989,
+    "P90_m": 9.325265344291843,
+    "LSR10_pct": 92.66256590509666,
+    "LSR15_pct": 99.82425307557118,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.059688124876217,
+    "P90_m": 7.622690758364182,
+    "LSR10_pct": 94.4356120826709,
+    "LSR15_pct": 98.80763116057234,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.628872643870497,
+    "P90_m": 8.305648294430743,
+    "LSR10_pct": 97.23198594024605,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.974519462593405,
+    "P90_m": 7.925920374795522,
+    "LSR10_pct": 95.54848966613673,
+    "LSR15_pct": 99.12559618441972,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9760093996805208,
+    "P90_m": 3.615077769292012,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5926305429527567,
+    "P90_m": 3.7117346836338285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.612817921328286,
+    "P90_m": 4.561957028642266,
+    "LSR10_pct": 99.73637961335676,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 2.1789567084616355,
+    "P90_m": 4.2208378685691335,
+    "LSR10_pct": 99.52305246422894,
+    "LSR15_pct": 99.76152623211448,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1276525609672605,
+    "P90_m": 3.90457211495517,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.730903884253812,
+    "P90_m": 3.687082882748261,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.2792429816037276,
+    "P90_m": 4.325051973553746,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8835694042208828,
+    "P90_m": 4.019791360620338,
+    "LSR10_pct": 99.4435612082671,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127675261157714,
+    "P90_m": 3.906399370499746,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7307611378873458,
+    "P90_m": 3.6869279468593006,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127980733782723,
+    "P90_m": 3.9059252991203524,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7313014659564676,
+    "P90_m": 3.6881729711172797,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1263843782884404,
+    "P90_m": 3.906167507405132,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7289314716634363,
+    "P90_m": 3.68725688831071,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1268680594334226,
+    "P90_m": 3.9058429767413942,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7294452650996304,
+    "P90_m": 3.6884516196289416,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1164346585800695,
+    "P90_m": 3.905477878955936,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7222907969476435,
+    "P90_m": 3.6951349131388285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.126831590047061,
+    "P90_m": 3.926398308180635,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7303858946026387,
+    "P90_m": 3.6572105206110246,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127675261157714,
+    "P90_m": 3.906399370499746,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7307611378873458,
+    "P90_m": 3.6869279468593006,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.503739572506047,
+    "P90_m": 9.80279882941672,
+    "LSR10_pct": 91.87170474516697,
+    "LSR15_pct": 98.94551845342706,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.948620906995184,
+    "P90_m": 9.094937206324383,
+    "LSR10_pct": 93.79968203497614,
+    "LSR15_pct": 99.2845786963434,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_gru_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.484871146664896,
+    "P90_m": 8.168848761363321,
+    "LSR10_pct": 98.41827768014059,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_gru_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.965083656538945,
+    "P90_m": 7.785844481287888,
+    "LSR10_pct": 96.10492845786963,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_only/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.270653143304822,
+    "P90_m": 9.747930040533484,
+    "LSR10_pct": 92.2671353251318,
+    "LSR15_pct": 99.2091388400703,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_only/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.524776543699596,
+    "P90_m": 8.663768744686601,
+    "LSR10_pct": 93.879173290938,
+    "LSR15_pct": 99.68203497615262,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.058973546530809,
+    "P90_m": 3.7585235775042314,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7557607493217657,
+    "P90_m": 3.609867740041175,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0606659899062794,
+    "P90_m": 3.755246129126621,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7555100615805275,
+    "P90_m": 3.6144475366651823,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0668587151090563,
+    "P90_m": 3.7301378305193706,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/context_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7524127699513763,
+    "P90_m": 3.6105265598799283,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_final/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.484871146664896,
+    "P90_m": 8.168848761363321,
+    "LSR10_pct": 98.41827768014059,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_final/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.965083656538945,
+    "P90_m": 7.785844481287888,
+    "LSR10_pct": 96.10492845786963,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9349041424519182,
+    "P90_m": 3.4400777224928616,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5714075019165443,
+    "P90_m": 3.6166503053601398,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.4700711193537264,
+    "P90_m": 4.38620729397589,
+    "LSR10_pct": 99.82425307557118,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 2.1238926277350036,
+    "P90_m": 4.0107498305334035,
+    "LSR10_pct": 99.52305246422894,
+    "LSR15_pct": 99.76152623211448,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/runtime_e2e/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0667224177910204,
+    "P90_m": 3.7310940505225973,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/runtime_e2e/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7524740364161562,
+    "P90_m": 3.6082709163309703,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.190643980310527,
+    "P90_m": 4.134680212016123,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.879501151641174,
+    "P90_m": 4.19306481735479,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.066468651842394,
+    "P90_m": 3.7283503036380043,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7519420022806829,
+    "P90_m": 3.6075781542473924,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0668587151090563,
+    "P90_m": 3.7301378305193706,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7524127699513763,
+    "P90_m": 3.6105265598799283,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0654049389026663,
+    "P90_m": 3.728044257350019,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7512536269650727,
+    "P90_m": 3.6036358011110967,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.065938227036918,
+    "P90_m": 3.7298014886451325,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/sens_ms_grid8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7517005626094477,
+    "P90_m": 3.606425993586044,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0247860669323368,
+    "P90_m": 3.574159413221974,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7454649532764006,
+    "P90_m": 3.6248502835357166,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0446960140886454,
+    "P90_m": 3.696490476220034,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.75919114821934,
+    "P90_m": 3.605513687214888,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0668587151090563,
+    "P90_m": 3.7301378305193706,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7524127699513763,
+    "P90_m": 3.6105265598799283,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.528630310328435,
+    "P90_m": 9.805556591529244,
+    "LSR10_pct": 91.95957820738137,
+    "LSR15_pct": 98.81370826010544,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.977145961875333,
+    "P90_m": 9.096148102453395,
+    "LSR10_pct": 93.79968203497614,
+    "LSR15_pct": 99.2845786963434,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_gru_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.494628501061211,
+    "P90_m": 8.01734925484839,
+    "LSR10_pct": 98.28646748681898,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_gru_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.9718153220528882,
+    "P90_m": 7.92919608283259,
+    "LSR10_pct": 95.94594594594594,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_only/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.270653143304822,
+    "P90_m": 9.747930040533484,
+    "LSR10_pct": 92.2671353251318,
+    "LSR15_pct": 99.2091388400703,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_only/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.524776543699596,
+    "P90_m": 8.663768744686601,
+    "LSR10_pct": 93.879173290938,
+    "LSR15_pct": 99.68203497615262,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/runtime_e2e/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0714064004686814,
+    "P90_m": 3.7624049062769824,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/runtime_e2e/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7369075296963141,
+    "P90_m": 3.6246611135262676,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.205803494552673,
+    "P90_m": 4.169840003872347,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.872281970579735,
+    "P90_m": 4.103924797199964,
+    "LSR10_pct": 99.92050874403816,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.071039992266535,
+    "P90_m": 3.758934886277463,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7362946630617972,
+    "P90_m": 3.623390084864456,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.071423137666487,
+    "P90_m": 3.7619948659298394,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7367875282480454,
+    "P90_m": 3.624774052648285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.069850354403934,
+    "P90_m": 3.758289890214483,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7353603101463624,
+    "P90_m": 3.622195577594616,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.070381199740076,
+    "P90_m": 3.7614635735344937,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/sens_ms_grid8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7358278708725765,
+    "P90_m": 3.6234842004724386,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.024404572800971,
+    "P90_m": 3.695743555180721,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6992818351014143,
+    "P90_m": 3.5664488285535687,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0752371782103407,
+    "P90_m": 3.773212143041717,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7331109690543973,
+    "P90_m": 3.625489061595502,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.071423137666487,
+    "P90_m": 3.7619948659298394,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7367875282480454,
+    "P90_m": 3.624774052648285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.299904986949235,
+    "P90_m": 7.51407922583801,
+    "LSR10_pct": 97.75922671353251,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.712808420346197,
+    "P90_m": 6.847957038617219,
+    "LSR10_pct": 97.13831478537361,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.7885514313466966,
+    "P90_m": 3.324865935964593,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5579710664497006,
+    "P90_m": 3.512094773795215,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.2581540216097586,
+    "P90_m": 4.096304837065784,
+    "LSR10_pct": 99.82425307557118,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 2.0007707419151797,
+    "P90_m": 3.8607332855047978,
+    "LSR10_pct": 99.52305246422894,
+    "LSR15_pct": 99.92050874403816,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9675487124854825,
+    "P90_m": 3.53741883148386,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.728134907348452,
+    "P90_m": 3.3991338555106183,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0146658492975336,
+    "P90_m": 3.6264236819235736,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8044371727350845,
+    "P90_m": 3.578660665326342,
+    "LSR10_pct": 99.92050874403816,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9676450775438223,
+    "P90_m": 3.538294013637933,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7279538704055746,
+    "P90_m": 3.3987997513773927,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9672370950626472,
+    "P90_m": 3.5350523273318553,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7279716514102783,
+    "P90_m": 3.396983545404986,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9666018661707148,
+    "P90_m": 3.5378249006958837,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7274839727356057,
+    "P90_m": 3.398124575771384,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.966524426276645,
+    "P90_m": 3.5345618746744956,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.72754425515029,
+    "P90_m": 3.3963135261909,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.929488818871477,
+    "P90_m": 3.5620466837887963,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6734991141386184,
+    "P90_m": 3.5263715146622685,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9273589361775945,
+    "P90_m": 3.491923657904495,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6636885721796686,
+    "P90_m": 3.4039391541292177,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9676450775438223,
+    "P90_m": 3.538294013637933,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7279538704055746,
+    "P90_m": 3.3987997513773927,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.628872643870497,
+    "P90_m": 8.305648294430743,
+    "LSR10_pct": 97.23198594024605,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.974519462593405,
+    "P90_m": 7.925920374795522,
+    "LSR10_pct": 95.54848966613673,
+    "LSR15_pct": 99.12559618441972,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9760093996805208,
+    "P90_m": 3.615077769292012,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5926305429527567,
+    "P90_m": 3.7117346836338285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.612817921328286,
+    "P90_m": 4.561957028642266,
+    "LSR10_pct": 99.73637961335676,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 2.1789567084616355,
+    "P90_m": 4.2208378685691335,
+    "LSR10_pct": 99.52305246422894,
+    "LSR15_pct": 99.76152623211448,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1276525609672605,
+    "P90_m": 3.90457211495517,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.730903884253812,
+    "P90_m": 3.687082882748261,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.2792429816037276,
+    "P90_m": 4.325051973553746,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8835694042208828,
+    "P90_m": 4.019791360620338,
+    "LSR10_pct": 99.4435612082671,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127675261157714,
+    "P90_m": 3.906399370499746,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7307611378873458,
+    "P90_m": 3.6869279468593006,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127980733782723,
+    "P90_m": 3.9059252991203524,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7313014659564676,
+    "P90_m": 3.6881729711172797,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1263843782884404,
+    "P90_m": 3.906167507405132,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7289314716634363,
+    "P90_m": 3.68725688831071,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1268680594334226,
+    "P90_m": 3.9058429767413942,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7294452650996304,
+    "P90_m": 3.6884516196289416,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.1164346585800695,
+    "P90_m": 3.905477878955936,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7222907969476435,
+    "P90_m": 3.6951349131388285,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.126831590047061,
+    "P90_m": 3.926398308180635,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7303858946026387,
+    "P90_m": 3.6572105206110246,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.127675261157714,
+    "P90_m": 3.906399370499746,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7307611378873458,
+    "P90_m": 3.6869279468593006,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.284382875675618,
+    "P90_m": 9.781801504723528,
+    "LSR10_pct": 92.00351493848858,
+    "LSR15_pct": 99.2091388400703,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.531836658994764,
+    "P90_m": 8.694465217182161,
+    "LSR10_pct": 94.11764705882352,
+    "LSR15_pct": 99.60254372019078,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_gru_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.183474927477001,
+    "P90_m": 7.845934167574834,
+    "LSR10_pct": 98.50615114235501,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_gru_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.512673527720717,
+    "P90_m": 7.356131090382675,
+    "LSR10_pct": 96.42289348171701,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_only/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 5.270653143304822,
+    "P90_m": 9.747930040533484,
+    "LSR10_pct": 92.2671353251318,
+    "LSR15_pct": 99.2091388400703,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/abl_ms_only/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 4.524776543699596,
+    "P90_m": 8.663768744686601,
+    "LSR10_pct": 93.879173290938,
+    "LSR15_pct": 99.68203497615262,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9355250497382528,
+    "P90_m": 3.488773345527748,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6216916471533125,
+    "P90_m": 3.4720460062712144,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.941195546469238,
+    "P90_m": 3.497652025772943,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6205235657038681,
+    "P90_m": 3.471735237342653,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9422658925709488,
+    "P90_m": 3.4919871924614005,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/context_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6207029873345413,
+    "P90_m": 3.467133615623584,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_final/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.183474927477001,
+    "P90_m": 7.845934167574834,
+    "LSR10_pct": 98.50615114235501,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_final/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.512673527720717,
+    "P90_m": 7.356131090382675,
+    "LSR10_pct": 96.42289348171701,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9349041424519182,
+    "P90_m": 3.4400777224928616,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5714075019165443,
+    "P90_m": 3.6166503053601398,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.3692687729913278,
+    "P90_m": 4.340087552292518,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/removal_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.951734604302327,
+    "P90_m": 3.883019775097711,
+    "LSR10_pct": 99.76152623211448,
+    "LSR15_pct": 99.92050874403816,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/runtime_e2e/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9421812601606725,
+    "P90_m": 3.4912751006495686,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/runtime_e2e/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6207166694836066,
+    "P90_m": 3.467126747826444,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.0593016050904445,
+    "P90_m": 3.8647559634673465,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.7287812773640279,
+    "P90_m": 3.953076139787084,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.941908895147565,
+    "P90_m": 3.4916485431820217,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6200637680889733,
+    "P90_m": 3.4647215041671626,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9422658925709488,
+    "P90_m": 3.4919871924614005,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6207029873345413,
+    "P90_m": 3.467133615623584,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9412217831157903,
+    "P90_m": 3.4906951691135086,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6193957191688035,
+    "P90_m": 3.4624740314238625,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9417027173166383,
+    "P90_m": 3.4920653981055203,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/sens_ms_grid8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6199984508644278,
+    "P90_m": 3.463672115985655,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9106644772230974,
+    "P90_m": 3.457649798562847,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.591089473975184,
+    "P90_m": 3.511802054690002,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9391014860194862,
+    "P90_m": 3.5135120459170537,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.5807516285240601,
+    "P90_m": 3.6338255776005717,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9422658925709488,
+    "P90_m": 3.4919871924614005,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/main_ablation/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6207029873345413,
+    "P90_m": 3.467133615623584,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.263540234230155,
+    "P90_m": 7.997085978290542,
+    "LSR10_pct": 98.3743409490334,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.6116857549080295,
+    "P90_m": 7.057971145125771,
+    "LSR10_pct": 95.46899841017488,
+    "LSR15_pct": 98.88712241653418,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8092397517080276,
+    "P90_m": 3.323042658403628,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4970693500498822,
+    "P90_m": 3.425009494694456,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.2757449057955617,
+    "P90_m": 4.105391469045816,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8436766505158841,
+    "P90_m": 3.6201204259556774,
+    "LSR10_pct": 99.76152623211448,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g025_b6/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3439904115737293,
+    "P90_m": 2.4329230155135297,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g025_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.32684769682561,
+    "P90_m": 2.4066656035360725,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g035_b6/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3512200901168163,
+    "P90_m": 2.4555970022210802,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g035_b6_r3/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2928339077845064,
+    "P90_m": 2.314964043138039,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g035_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3341807458165251,
+    "P90_m": 2.4225021340868294,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g050_b6/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3592155953852774,
+    "P90_m": 2.4833123824203174,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g050_b6_r3/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.299408765041425,
+    "P90_m": 2.339951290250823,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g050_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.34238606159575,
+    "P90_m": 2.4489536760224673,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g075_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3622883382928512,
+    "P90_m": 2.5008704163082274,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/cal_g100_b7/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.3812066600522097,
+    "P90_m": 2.5274535487793623,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.814514827516539,
+    "P90_m": 3.303690609161694,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.499378782914136,
+    "P90_m": 3.37355558027207,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.961178798319899,
+    "P90_m": 3.7465027318489925,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6775276819384435,
+    "P90_m": 3.9289315656570056,
+    "LSR10_pct": 99.12559618441972,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8139368306987218,
+    "P90_m": 3.3032758625708363,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4982301510649414,
+    "P90_m": 3.3718814731133784,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.814472846207398,
+    "P90_m": 3.3045181558799595,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4993470038484085,
+    "P90_m": 3.3731148685420496,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8128816929376586,
+    "P90_m": 3.3023185034837352,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4951923298199894,
+    "P90_m": 3.3690146410327846,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8135084475659649,
+    "P90_m": 3.3039166958905786,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4962019512449911,
+    "P90_m": 3.3705669374947176,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.81701086242814,
+    "P90_m": 3.3096028621361517,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4956163739560024,
+    "P90_m": 3.3707956287102854,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8162674098631328,
+    "P90_m": 3.3114430310339347,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4957661430011777,
+    "P90_m": 3.3707950365009482,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.814472846207398,
+    "P90_m": 3.3045181558799595,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4993470038484085,
+    "P90_m": 3.3731148685420496,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_final_ms/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 4.224042325301457,
+    "P90_m": 7.974800030229993,
+    "LSR10_pct": 98.33040421792619,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_final_ms/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 3.577113956204454,
+    "P90_m": 7.086241458614248,
+    "LSR10_pct": 95.46899841017488,
+    "LSR15_pct": 98.88712241653418,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_gru/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8092397517080276,
+    "P90_m": 3.323042658403628,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_gru/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4970693500498822,
+    "P90_m": 3.425009494694456,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_kalman/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 2.2694757565458104,
+    "P90_m": 4.095394533062813,
+    "LSR10_pct": 99.95606326889279,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/abl_no_kalman/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.8334941356321637,
+    "P90_m": 3.5566788271498493,
+    "LSR10_pct": 99.76152623211448,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c05_m15_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2776449207515936,
+    "P90_m": 2.2664245391607705,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c05_m25_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2785336505815244,
+    "P90_m": 2.2693793257577144,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c05_m40_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.278936404509917,
+    "P90_m": 2.2709547992149615,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c10_m15_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2792297820408507,
+    "P90_m": 2.267348980348345,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c10_m25_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.28020938919333,
+    "P90_m": 2.2725915444874607,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c10_m25_v25/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.28020938919333,
+    "P90_m": 2.2725915444874607,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c10_m40_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2807675290299367,
+    "P90_m": 2.2725655446919406,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c15_m15_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2811746867462692,
+    "P90_m": 2.273099491980912,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c15_m25_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2820082014003824,
+    "P90_m": 2.2753509272518646,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c15_m25_v25/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2820082014003824,
+    "P90_m": 2.2753509272518646,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c15_m40_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2825730726085538,
+    "P90_m": 2.274804948564902,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c15_m40_v25/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2825730726085538,
+    "P90_m": 2.274804948564902,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c20_m25_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2843387542244908,
+    "P90_m": 2.2863226907794667,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c20_m40_v00/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2848937062788912,
+    "P90_m": 2.2857387479391784,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/cal_c20_m40_v25/route_A_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1732,
+    "MLE_m": 1.2848937062788912,
+    "P90_m": 2.2857387479391784,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/full_model/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8009096792334456,
+    "P90_m": 3.278804717153145,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/full_model/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4898101669161867,
+    "P90_m": 3.386649100355937,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_4x4/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.9450932615664258,
+    "P90_m": 3.739727517866336,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_4x4/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.6715641645712724,
+    "P90_m": 3.9256818706692527,
+    "LSR10_pct": 98.96661367249602,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_5x5/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8002100688581677,
+    "P90_m": 3.279037735153146,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_5x5/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4888914701181777,
+    "P90_m": 3.3857840209684613,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_6x6/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8007372361936462,
+    "P90_m": 3.2786526117684396,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_6x6/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4897724187449983,
+    "P90_m": 3.387319322744233,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_7x7/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.7991622204421518,
+    "P90_m": 3.2763488377321703,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_7x7/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4849827103194295,
+    "P90_m": 3.3846522515966337,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_8x8/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.7997811544516027,
+    "P90_m": 3.2769497075899876,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/ms_window_8x8/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4857820007120732,
+    "P90_m": 3.386216216677257,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_1frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8037935179319147,
+    "P90_m": 3.2955998454297655,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_1frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4862803894986478,
+    "P90_m": 3.393764172021634,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_2frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.80269481058458,
+    "P90_m": 3.294854116760977,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_2frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4864428080056153,
+    "P90_m": 3.3885982846061826,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_3frame/route_B_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 2276,
+    "MLE_m": 1.8007372361936462,
+    "P90_m": 3.2786526117684396,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/temporal_3frame/route_C_controlled_gtprior_forward3x6_continuous_waypoint_rnn_polynomial_kalman_frames.csv",
+    "N": 1258,
+    "MLE_m": 1.4897724187449983,
+    "P90_m": 3.387319322744233,
+    "LSR10_pct": 100.0,
+    "LSR15_pct": 100.0,
+    "all_four_round_to_paper": false
+  }
+]

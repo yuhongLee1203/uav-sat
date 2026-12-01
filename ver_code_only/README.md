@@ -356,3 +356,5 @@ $PY ver_code_only/train_recorded.py \
 | Test曾加入訓練，MLE 3.19m | [12張表，含所有消融](reproduction/碩士論文完整實驗_20261201/測試資料參與訓練_完整實驗表格.md) |
 
 [表格目錄、原始預測與執行指令](reproduction/碩士論文完整實驗_20261201/README.md)。
+
+[論文12張表的完成核對與原始數據](reproduction/碩士論文完整實驗_20261201/表格完成狀態.md)（含逐筆IT紀錄）。

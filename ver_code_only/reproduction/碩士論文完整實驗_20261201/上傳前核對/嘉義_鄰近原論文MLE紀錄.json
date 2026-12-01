@@ -1,0 +1,162 @@
+[
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms18_0913_all_20260919_190850/main_ablation/abl_ms_gru_kalman/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.9718153220528882
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_splitgate_eval_20260919_160413/experiment_summary.json",
+    "key": "/abl_no_final_ms/BC/MLE",
+    "value": 3.993754863976037
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/experiment_summary.json",
+    "key": "/abl_no_final_ms/route_C/MLE_m",
+    "value": 3.974519462593405
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/original18_final5_strict_eval_20260919_033949/abl_no_final_ms/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.974519462593405
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_5x5/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.059688124876217
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_1frame/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.033391020710329
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_3frame/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.059688124876217
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_4x4/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.081109303433639
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/temporal_2frame/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.060934605908798
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_6x6/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.065412403273569
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_8x8/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.064828026231857
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/ms_window_7x7/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.059547290587757
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/abl_no_final_ms/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.974519462593405
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/forward18_no_finalgt_eval_20260919_030227/full_model/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 4.059947802519719
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/paper_bundle/main/removal_no_final/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.965083656538945
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/removal_no_final/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.965083656538945
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/paper_ready_simplegru_20260919_211530/main_ablation/abl_ms_gru_kalman/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.965083656538945
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/experiment_summary.json",
+    "key": "/abl_no_final_ms/route_C/MLE_m",
+    "value": 3.974519462593405
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_forward18_final5x5_ablation_20260919_005429/abl_no_final_ms/robust_tracker_summary.json",
+    "key": "/route_C/MLE_m",
+    "value": 3.974519462593405
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/bearing_citya_check.json",
+    "key": "/test_01/MLE_m",
+    "value": 3.8264498513459517
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/bearing_citya_check.json",
+    "key": "/test_02/MLE_m",
+    "value": 4.000584573115267
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/bearing_citya_check.json",
+    "key": "/test_01/MLE_m",
+    "value": 3.8264498513459517
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/bearing_citya_check.json",
+    "key": "/test_02/MLE_m",
+    "value": 4.000584573115267
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/final_quality_audit.json",
+    "key": "/test_01/MLE_m",
+    "value": 3.826449851345951
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/final_quality_audit.json",
+    "key": "/test_02/MLE_m",
+    "value": 4.000584573115266
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/bearing_paper_metrics.json",
+    "key": "/routes/test_01/MLE_m",
+    "value": 3.8264498513459517
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/bearing_paper_metrics.json",
+    "key": "/routes/test_02/MLE_m",
+    "value": 4.000584573115267
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/bearing_paper_metrics.json",
+    "key": "/aggregate_two_routes/MLE_m",
+    "value": 3.9237185651408004
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/bearing_v39_summary.json",
+    "key": "/test_01/MLE_m",
+    "value": 3.8264498513459517
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/stable_simplegru_20260919_231724/github_bundle/bearing/citya/bearing_v39_summary.json",
+    "key": "/test_02/MLE_m",
+    "value": 4.000584573115267
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/softms_5x5_core_ablation_20260918_220846/experiment_summary.json",
+    "key": "/abl_no_final_ms/combined/MLE_m",
+    "value": 4.090915886556869
+  },
+  {
+    "file": "/yh/study/uav-sat/v39_DirectFinalMS/temporal_context_v3_noinnovation_20260919_135243/experiment_summary.json",
+    "key": "/abl_no_final_ms/BC/MLE",
+    "value": 4.031499222632183
+  }
+]
