@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-01",
+  "aggregation": "逐幀L2距離：MLE=mean(error)，LSR@r=100*mean(error<=r)；按影格加權，不先平均城市",
+  "results": [
+    {
+      "model": "v43：Train／Test 分開",
+      "dataset": "Bearing-UAV-90K",
+      "N": 1482,
+      "MLE_m": 6.283674329355251,
+      "LSR3_pct": 21.45748987854251,
+      "LSR15_pct": 95.34412955465586,
+      "training": "Test不參與訓練，影像內容交集0",
+      "inference_reference": "已知起點與靜態waypoint；不輸入逐幀GT",
+      "checkpoints": [
+        {
+          "file": "/yh/study/uav-sat/v43/experiments/clean_restart_20261130/SOURCE.pt",
+          "SHA256": "4bbc434b83d13f6c9f8130e9d570a609f0a3d263b034caaedf60634abd43bb40"
+        }
+      ]
+    },
+    {
+      "model": "v43：Test曾參與訓練",
+      "dataset": "Bearing-UAV-90K",
+      "N": 1482,
+      "MLE_m": 3.189277644893363,
+      "LSR3_pct": 58.77192982456141,
+      "LSR15_pct": 99.527665317139,
+      "training": "全部1482筆Test曾參與訓練，非獨立Test成績",
+      "inference_reference": "已知起點與靜態waypoint；不輸入逐幀GT",
+      "checkpoints": [
+        {
+          "file": "/yh/study/uav-sat/vAll_weight/v43_90K_MLE_3p1893/model.pt",
+          "SHA256": "c38e5774ccadcc63fc51edcd6dc3e6ac9ccaafb4619760a6d1383378d89d1e20"
+        }
+      ]
+    },
+    {
+      "model": "v39_otherdata",
+      "dataset": "Bearing-UAV-90K",
+      "N": 1482,
+      "MLE_m": 3.7625073199851,
+      "LSR3_pct": 41.902834008097166,
+      "LSR15_pct": 100.0,
+      "training": "沿用原權重與原評估設定",
+      "inference_reference": "逐幀GT衍生參考與歷史運動限制",
+      "checkpoints": [
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/citya/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt",
+          "SHA256": "34b42624eb359fc2f952a655874ba3a1cb2b9f0bb0737106ec6c74b8589b55f6"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/citya/checkpoints/visual_retrieval_A_only.pt",
+          "SHA256": "16af088d55cb93eee7f3d3d7126a89627e9545de27047fd6e363eeec85be9090"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityb/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt",
+          "SHA256": "34b42624eb359fc2f952a655874ba3a1cb2b9f0bb0737106ec6c74b8589b55f6"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityb/checkpoints/visual_retrieval_A_only.pt",
+          "SHA256": "ba51192db5b2a44b860ea5b765e8a96a8604955be380451c5379f97a79841ba3"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityc/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt",
+          "SHA256": "34b42624eb359fc2f952a655874ba3a1cb2b9f0bb0737106ec6c74b8589b55f6"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityc/checkpoints/visual_retrieval_A_only.pt",
+          "SHA256": "2fbb3f588553614d569bd06b9233ed76086e7bcf1a27ba52fb57fb756f1f90d1"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityd/checkpoints/controlled_gtprior_forward3x6_continuous_waypoint_state_gru_A_only.pt",
+          "SHA256": "34b42624eb359fc2f952a655874ba3a1cb2b9f0bb0737106ec6c74b8589b55f6"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata/cityd/checkpoints/visual_retrieval_A_only.pt",
+          "SHA256": "cfc7ba5f2d76ae7c7226b21f5ebecf7554a6f8572263d593f66f00911efd950c"
+        }
+      ]
+    },
+    {
+      "model": "v39_DirectFinalMS",
+      "dataset": "嘉義：Train A、Test B+C",
+      "N": 3534,
+      "MLE_m": 1.6873235606418167,
+      "LSR3_pct": 86.55913978494624,
+      "LSR15_pct": 100.0,
+      "training": "沿用原權重與原評估設定",
+      "inference_reference": "逐幀GT衍生參考與歷史運動限制",
+      "checkpoints": [
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_DirectFinalMS/checkpoints/Chiayi_TrainA_TestBC_temporal.pt",
+          "SHA256": "c475cd5c735ddde2c353656b56b49b7892e7e5448c1d9c8f58c66295657b98ae"
+        },
+        {
+          "file": "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_DirectFinalMS/checkpoints/Chiayi_TrainA_TestBC_visual.pt",
+          "SHA256": "8f464ac578d9eb6aecc644535ecc33e75cc03254b9df041a8adc550d63f9f361"
+        }
+      ]
+    }
+  ]
+}

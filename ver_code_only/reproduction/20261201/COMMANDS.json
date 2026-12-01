@@ -1,0 +1,46 @@
+{
+  "v43": {
+    "pid": 2005320,
+    "command": [
+      "/yh/study/uav-sat/v41_multicam/.venv/bin/python",
+      "-u",
+      "/yh/study/uav-sat/evaluation_reproduction_20261201/eval_v43.py"
+    ]
+  },
+  "v39_otherdata": {
+    "pid": 2005321,
+    "command": [
+      "/yh/study/uav-sat/v41_multicam/.venv/bin/python",
+      "-u",
+      "/tmp/uav-sat-code-publish.JpVTLoWS/v39_otherdata/run.py",
+      "--dataset-root",
+      "/yh/study/cvpr_data/Bearing_UAV_90K",
+      "--weights-root",
+      "/yh/study/uav-sat/vAll_weight/v39_otherdata_90K_paper",
+      "--output",
+      "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_otherdata",
+      "--mode",
+      "eval",
+      "--gpu",
+      "5"
+    ]
+  },
+  "v39_DirectFinalMS": {
+    "pid": 2005322,
+    "command": [
+      "/yh/study/uav-sat/v41_multicam/.venv/bin/python",
+      "-u",
+      "/tmp/uav-sat-code-publish.JpVTLoWS/v39_DirectFinalMS/run.py",
+      "--dataset-root",
+      "/yh/study/uav-sat/v36_GvsK/v36_training_data",
+      "--weights-root",
+      "/yh/study/uav-sat/vAll_weight/Chiayi_TrainA_TestBC_MLE_1p6873",
+      "--output",
+      "/yh/study/uav-sat/evaluation_reproduction_20261201/v39_DirectFinalMS",
+      "--mode",
+      "eval",
+      "--gpu",
+      "6"
+    ]
+  }
+}

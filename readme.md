@@ -17,3 +17,7 @@
 [模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)
 
 下載並解壓後，依各資料夾 README 的權重路徑設定使用。權重與程式分開提供，不放進 GitHub。
+
+## 最新測試成績
+
+[完整重測成績與復現紀錄](ver_code_only/reproduction/20261201/RESULTS.md)：包含 v43 的兩份權重、v39_otherdata 與嘉義版本的 MLE、LSR@3、LSR@15，以及逐幀結果與權重 SHA256。

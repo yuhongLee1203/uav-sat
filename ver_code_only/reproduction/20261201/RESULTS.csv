@@ -1,0 +1,5 @@
+model,dataset,N,MLE_m,LSR3_pct,LSR15_pct,training,inference_reference
+v43：Train／Test 分開,Bearing-UAV-90K,1482,6.283674329355251,21.45748987854251,95.34412955465586,Test不參與訓練，影像內容交集0,已知起點與靜態waypoint；不輸入逐幀GT
+v43：Test曾參與訓練,Bearing-UAV-90K,1482,3.189277644893363,58.77192982456141,99.527665317139,全部1482筆Test曾參與訓練，非獨立Test成績,已知起點與靜態waypoint；不輸入逐幀GT
+v39_otherdata,Bearing-UAV-90K,1482,3.7625073199851,41.902834008097166,100.0,沿用原權重與原評估設定,逐幀GT衍生參考與歷史運動限制
+v39_DirectFinalMS,嘉義：Train A、Test B+C,3534,1.6873235606418167,86.55913978494624,100.0,沿用原權重與原評估設定,逐幀GT衍生參考與歷史運動限制

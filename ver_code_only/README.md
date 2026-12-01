@@ -100,3 +100,7 @@ bash ver_code_only/run_all.sh --dataset-root /data/Bearing_UAV_90K --output /wor
 | `results.md` | Val／Test 的 LSR@3、LSR@15 與 MLE 表格 |
 
 GitHub 僅包含程式、設定、資料清單與 waypoint，不包含原始影像、模型權重或特徵快取。
+
+## 已保存權重的重測紀錄
+
+[2026-12-01 完整重測表格](reproduction/20261201/RESULTS.md)。Train／Test 分開的本次權重結果為6.2837m；另附3.1893m權重的實際資料使用條件。
