@@ -9,6 +9,18 @@
 | 看目前兩份模型的成績與所有消融 | **[模型成績與消融合併比較](model_prediction/reproduction/完整的實驗/模型成績與消融比較.md)** |
 | 查四組保存權重與原始測試結果 | [完整重測結果](model_prediction/reproduction/20261201/RESULTS.md) |
 
+<a id="results"></a>
+## 成績與完整實驗
+
+**固定入口：[github.com/yuhongLee1203/uav-sat#results](https://github.com/yuhongLee1203/uav-sat#results)。** 查表格或執行方式都從這裡進入。
+
+| 你要找什麼 | 連結 |
+|---|---|
+| 兩份模型的成績與消融合併比較 | [模型成績與消融比較](model_prediction/reproduction/完整的實驗/模型成績與消融比較.md) |
+| 各個實驗怎麼執行 | [實驗對應與執行方式](model_prediction/reproduction/完整的實驗/實驗對應與執行方式.md) |
+| 表格、來源與執行紀錄目錄 | [完整的實驗](model_prediction/reproduction/完整的實驗/README.md) |
+| 安裝、訓練、測試及調參 | [使用手冊](model_prediction/README.md) |
+
 ## 目前保存的模型成績
 
 | 訓練條件 | MLE (m) ↓ | LSR@3 (%) ↑ | LSR@15 (%) ↑ |

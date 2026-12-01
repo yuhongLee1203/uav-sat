@@ -404,6 +404,8 @@ $PY model_prediction/train_recorded.py \
 
 **[直接看兩份權重的成績與Ablation Study合併表](reproduction/完整的實驗/模型成績與消融比較.md)**。依論文Table1–11整理，兩份結果在同一份檔案中比較；可點選表號跳到對應實驗。
 
+[各個實驗的執行方式](reproduction/完整的實驗/實驗對應與執行方式.md) · [首頁固定結果入口](../readme.md#results)
+
 另外需要查原始資料時：
 
 - [四組保存權重的重測結果](reproduction/20261201/RESULTS.md)。
