@@ -1,0 +1,249 @@
+{
+  "blocks": 3908,
+  "conflicting_blocks": 588,
+  "supervised_blocks": 3796,
+  "first_blocks": [
+    {
+      "total_head_gradient_norm": 4.725113868713379,
+      "supervised_head_gradient_norm": 2.56122088432312,
+      "gradient_cosine": 0.5443393588066101,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 7.558726787567139,
+      "supervised_head_gradient_norm": 4.791780948638916,
+      "gradient_cosine": 0.8844397068023682,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 7.098074436187744,
+      "supervised_head_gradient_norm": 2.736659526824951,
+      "gradient_cosine": 0.6903591156005859,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 14.62117862701416,
+      "supervised_head_gradient_norm": 0.912068247795105,
+      "gradient_cosine": -0.10674832761287689,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 39.836181640625,
+      "supervised_head_gradient_norm": 10.466123580932617,
+      "gradient_cosine": 0.9995476007461548,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 10.67647933959961,
+      "supervised_head_gradient_norm": 11.037422180175781,
+      "gradient_cosine": 0.6201934814453125,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 27.224693298339844,
+      "supervised_head_gradient_norm": 10.284263610839844,
+      "gradient_cosine": 0.989800751209259,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 25.064672470092773,
+      "supervised_head_gradient_norm": 3.0193285942077637,
+      "gradient_cosine": 0.23849332332611084,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 9.375142097473145,
+      "supervised_head_gradient_norm": 2.058577537536621,
+      "gradient_cosine": 0.934786319732666,
+      "chunk_length": 16
+    },
+    {
+      "total_head_gradient_norm": 3.4686710834503174,
+      "supervised_head_gradient_norm": 3.81858229637146,
+      "gradient_cosine": 0.4053269028663635,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 2.4303927421569824,
+      "supervised_head_gradient_norm": 1.176512360572815,
+      "gradient_cosine": 0.6343982815742493,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 10.151384353637695,
+      "supervised_head_gradient_norm": 1.5287196636199951,
+      "gradient_cosine": 0.5893049240112305,
+      "chunk_length": 30
+    },
+    {
+      "total_head_gradient_norm": 14.816083908081055,
+      "supervised_head_gradient_norm": 1.7476118803024292,
+      "gradient_cosine": -0.9116508364677429,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 11.042213439941406,
+      "supervised_head_gradient_norm": 0.8198956847190857,
+      "gradient_cosine": 0.6905492544174194,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 33.785980224609375,
+      "supervised_head_gradient_norm": 12.157990455627441,
+      "gradient_cosine": 0.9878675937652588,
+      "chunk_length": 11
+    },
+    {
+      "total_head_gradient_norm": 15.722321510314941,
+      "supervised_head_gradient_norm": 5.907078742980957,
+      "gradient_cosine": 0.9305842518806458,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 23.824594497680664,
+      "supervised_head_gradient_norm": 1.9053586721420288,
+      "gradient_cosine": 0.8933911919593811,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 13.808669090270996,
+      "supervised_head_gradient_norm": 2.999582529067993,
+      "gradient_cosine": 0.46485963463783264,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 6.799400329589844,
+      "supervised_head_gradient_norm": 3.981924057006836,
+      "gradient_cosine": 0.8746899366378784,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 7.898342132568359,
+      "supervised_head_gradient_norm": 2.9031035900115967,
+      "gradient_cosine": 0.9425053596496582,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 6.4502997398376465,
+      "supervised_head_gradient_norm": 0.8809013366699219,
+      "gradient_cosine": -0.3908270299434662,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 6.2173919677734375,
+      "supervised_head_gradient_norm": 5.8736090660095215,
+      "gradient_cosine": 0.970213770866394,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 17.896451950073242,
+      "supervised_head_gradient_norm": 6.026260852813721,
+      "gradient_cosine": 0.9193366169929504,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 6.564062118530273,
+      "supervised_head_gradient_norm": 2.586582660675049,
+      "gradient_cosine": -0.7508951425552368,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 16.26141929626465,
+      "supervised_head_gradient_norm": 4.334120750427246,
+      "gradient_cosine": 0.9841079115867615,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 19.57503890991211,
+      "supervised_head_gradient_norm": 5.437403678894043,
+      "gradient_cosine": 0.9483118653297424,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 25.122005462646484,
+      "supervised_head_gradient_norm": 3.298414707183838,
+      "gradient_cosine": 0.9803006052970886,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 21.934850692749023,
+      "supervised_head_gradient_norm": 7.468966484069824,
+      "gradient_cosine": 0.8353453278541565,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 17.38831901550293,
+      "supervised_head_gradient_norm": 4.314999580383301,
+      "gradient_cosine": 0.3369060456752777,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 15.665112495422363,
+      "supervised_head_gradient_norm": 3.172297954559326,
+      "gradient_cosine": 0.9540762305259705,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 12.0101318359375,
+      "supervised_head_gradient_norm": 3.4990522861480713,
+      "gradient_cosine": 0.7823699712753296,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 16.998672485351562,
+      "supervised_head_gradient_norm": 9.289392471313477,
+      "gradient_cosine": 0.9943556785583496,
+      "chunk_length": 2
+    },
+    {
+      "total_head_gradient_norm": 14.248088836669922,
+      "supervised_head_gradient_norm": 4.0897722244262695,
+      "gradient_cosine": 0.9687703847885132,
+      "chunk_length": 25
+    },
+    {
+      "total_head_gradient_norm": 18.787900924682617,
+      "supervised_head_gradient_norm": 11.5243501663208,
+      "gradient_cosine": 0.9695844054222107,
+      "chunk_length": 22
+    },
+    {
+      "total_head_gradient_norm": 1.3731924295425415,
+      "supervised_head_gradient_norm": 0.995589554309845,
+      "gradient_cosine": 0.48667943477630615,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 13.858588218688965,
+      "supervised_head_gradient_norm": 6.3856611251831055,
+      "gradient_cosine": 0.7430176734924316,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 5.1809844970703125,
+      "supervised_head_gradient_norm": 1.7233598232269287,
+      "gradient_cosine": 0.882881760597229,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 20.94097328186035,
+      "supervised_head_gradient_norm": 3.4968440532684326,
+      "gradient_cosine": 0.9958336353302002,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 8.805367469787598,
+      "supervised_head_gradient_norm": 1.033447504043579,
+      "gradient_cosine": 0.5662847757339478,
+      "chunk_length": 32
+    },
+    {
+      "total_head_gradient_norm": 12.014559745788574,
+      "supervised_head_gradient_norm": 2.4090845584869385,
+      "gradient_cosine": 0.9723003506660461,
+      "chunk_length": 32
+    }
+  ],
+  "mode": "audit_only",
+  "inference_forward_unchanged": true
+}

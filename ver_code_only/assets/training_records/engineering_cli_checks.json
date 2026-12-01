@@ -1,0 +1,18 @@
+{
+  "all_python_parsed": true,
+  "manifest_export_and_add_train_passed": true,
+  "Train_observations_after_2_added": 55425,
+  "Test_observations_unchanged": 1482,
+  "full_image_SHA256_resolution_passed": true,
+  "reject_adding_Test_content_to_clean_Train_passed": true,
+  "custom_source_checkpoint_and_settings_smoke_passed": true,
+  "effective_epochs_read_back": 1,
+  "effective_LR_read_back": 5e-07,
+  "replay_routes_read_back": [
+    "citya/test_01"
+  ],
+  "base_Test_training_history_N": 0,
+  "smoke_new_Test_labels_N": 36,
+  "pipeline_custom_manifest_CLI_available": true,
+  "smoke_is_not_formal_metric": true
+}

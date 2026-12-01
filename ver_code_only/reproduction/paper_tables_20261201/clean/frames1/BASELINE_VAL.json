@@ -1,0 +1,21 @@
+{
+  "MLE_m": 11.627511331710139,
+  "components": {
+    "short": 6.189802190547918,
+    "context": 17.065220472872358,
+    "combined": 11.627511331710139,
+    "counts": {
+      "short": 512,
+      "context": 512
+    },
+    "stage_MLE_m": {
+      "first_MS": 12.552495372500376,
+      "corrected_measurement": 12.224426447466268,
+      "Kalman_posterior": 12.490482012182571,
+      "final_MS": 11.627511331710139
+    },
+    "above15_N": 218,
+    "selection_score": 1.0
+  },
+  "selection_score": 1.0
+}

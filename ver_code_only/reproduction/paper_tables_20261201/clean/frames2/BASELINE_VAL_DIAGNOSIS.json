@@ -1,0 +1,17 @@
+{
+  "short": 6.264024473763159,
+  "context": 16.648141340509937,
+  "combined": 11.456082907136548,
+  "counts": {
+    "short": 512,
+    "context": 512
+  },
+  "stage_MLE_m": {
+    "first_MS": 12.36026050631272,
+    "corrected_measurement": 12.060313363949609,
+    "Kalman_posterior": 12.239383949992696,
+    "final_MS": 11.456082907136548
+  },
+  "above15_N": 208,
+  "selection_score": 1.0
+}

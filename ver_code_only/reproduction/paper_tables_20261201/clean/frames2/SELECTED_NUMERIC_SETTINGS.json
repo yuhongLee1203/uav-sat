@@ -1,0 +1,59 @@
+{
+  "selection": "nonTest Val only",
+  "cfg": {
+    "bandwidth": 0.55,
+    "iterations": 3,
+    "F": "constant_velocity_4x4",
+    "Q": [
+      10,
+      10,
+      1,
+      1
+    ],
+    "P0": [
+      16,
+      9,
+      16,
+      16
+    ],
+    "initial_speed": 5.564773055964487,
+    "corridor_m": 60.0,
+    "nll_weight": 0.05,
+    "final_ms_loss_weight": 1.0,
+    "posterior_loss_weight": 3.0,
+    "block_mean_weight": 1.0,
+    "heading_loss_weight": 1.0,
+    "motion_head_loss_weight": 0.1,
+    "qscale": 1.0,
+    "tbptt": 32,
+    "belief_sigma_m": 0.0,
+    "route_lookahead_m": 12.0,
+    "final_bandwidth": 0.5,
+    "coordinate_origin_sigma_m": 0.0,
+    "final_temperature": 0.07,
+    "visual_batch": 32,
+    "teacher_state_probability": 0.0,
+    "teacher_retention_weight": 0.0,
+    "weight_retention": 0.0,
+    "paper_temporal_objective": false,
+    "variance_scale": 7.2044377771361425,
+    "motion_components_weight": 0.0,
+    "gradient_clip": 1.0,
+    "mask_final_support": true,
+    "aux_positive_ce_weight": 0.0,
+    "uncensored_nll": true,
+    "variance_gradient_mode": "all_losses",
+    "joint_visual_training": false,
+    "measurement_recovery_weight": 0.0,
+    "kinematic_gradient_mode": "audit_only",
+    "frame_window": 2
+  },
+  "temperatures": {
+    "citya": 0.05,
+    "cityb": 0.05,
+    "cityc": 0.1,
+    "cityd": 0.05
+  },
+  "source_included": true,
+  "best_score": 1.0
+}

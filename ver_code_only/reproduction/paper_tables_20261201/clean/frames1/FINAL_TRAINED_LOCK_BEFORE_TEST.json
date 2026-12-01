@@ -1,0 +1,5 @@
+{
+  "SHA256": "c27286c866213f0c4835f91060ba39abc707a256a096648fb8ab8d2ae3458826",
+  "selection": "Fixed final temporal epoch, diagnostic only; not used for checkpoint selection",
+  "epoch": 2
+}

@@ -1,0 +1,41 @@
+{
+  "mode": "none",
+  "gradient_max": {
+    "citya": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityb": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityc": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityd": {
+      "uav": 0.0,
+      "satellite": 0.0
+    }
+  },
+  "parameter_change_norm": {
+    "citya": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityb": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityc": {
+      "uav": 0.0,
+      "satellite": 0.0
+    },
+    "cityd": {
+      "uav": 0.0,
+      "satellite": 0.0
+    }
+  },
+  "all_layers_and_dimensions_unchanged": true,
+  "validation_gallery_reencoded": true
+}

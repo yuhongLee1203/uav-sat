@@ -18,10 +18,22 @@ def save(path, obj):
     tmp.replace(path)
 
 
-def build_manifest(dataset, output):
+def build_manifest(dataset, output, manifest_file=None):
     package = Path(__file__).resolve().parent
-    with gzip.open(package / 'assets/dataset_manifest.json.gz', 'rt', encoding='utf-8') as stream:
+    source = Path(manifest_file) if manifest_file else package / 'assets/dataset_manifest.json.gz'
+    opener = gzip.open if source.suffix == '.gz' else open
+    with opener(source, 'rt', encoding='utf-8') as stream:
         manifest = json.load(stream)
+    counts = {}
+    for split in ['train', 'val', 'test']:
+        routes = [r for r in manifest['routes'] if r['split'] == split]
+        for route in routes:
+            if 'score_mask' in route and len(route['score_mask']) != len(route['observations']):
+                raise ValueError('score_mask長度與影格數不同：' + route['name'])
+        counts[split] = dict(routes=len(routes), observations=sum(len(r['observations']) for r in routes),
+                             scored_observations=sum(sum(r.get('score_mask', [True] * len(r['observations']))) for r in routes))
+    manifest['counts'] = counts
+    manifest['visual_train_N'] = len(manifest['visual_train'])
     expected = manifest.pop('image_sha256')
     absent = [name for name in expected if not (dataset / name).is_file()]
     if absent:
@@ -65,6 +77,7 @@ def main():
     parser.add_argument('--dataset-root', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--gpu', type=int, default=0)
+    parser.add_argument('--manifest-file', help='自行編輯的可攜式資料清單JSON；預設使用附帶清單')
     args = parser.parse_args()
     os.environ['CUDA_VISIBLE_DEVICES'] = str(args.gpu)
     os.environ.setdefault('OMP_NUM_THREADS', '1')
@@ -87,6 +100,8 @@ def main():
     for path in sorted(package.glob('*.py')) + [package / 'config.json', package / 'requirements.txt', package / 'assets/dataset_manifest.json.gz']:
         signature.update(path.name.encode())
         signature.update(path.read_bytes())
+    if args.manifest_file:
+        signature.update(Path(args.manifest_file).read_bytes())
     identity = dict(code_and_data_SHA256=signature.hexdigest(), dataset_root=str(dataset))
     contract = output / 'pipeline_contract.json'
     if contract.exists() and json.loads(contract.read_text()) != identity:
@@ -116,7 +131,7 @@ def main():
         save(output / 'status.json', dict(stage=name, complete=False, elapsed_s=time.time() - started))
         print('開始：' + name, flush=True)
         if script is None:
-            build_manifest(dataset, output)
+            build_manifest(dataset, output, args.manifest_file)
         else:
             command = [sys.executable, '-u', str(package / script)] + arguments
             save(stages / (name + '_command.json'), dict(command=command))

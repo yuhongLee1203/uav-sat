@@ -1,0 +1,46 @@
+[
+  {
+    "phase": "temporal",
+    "epoch": 1,
+    "N": 55423,
+    "loss": 21.542259879516862,
+    "Val_MLE_m": 11.526640458076326,
+    "Val_selection_score": 1.016827314589431,
+    "Val_short_MLE_m": 6.293959939254618,
+    "Val_context_MLE_m": 16.75932097689803,
+    "seconds": 986.1741778850555,
+    "first_support_pct": 73.44604225682478,
+    "final_support_pct": 75.98109088284647,
+    "loss_components": {
+      "posterior": 8.771813369653172,
+      "final_MS": 7.561428507399709,
+      "motion": 2.524697117403159,
+      "heading": 0.49915436327015417,
+      "nll_supervised": 1.0,
+      "variance_mean": 106.25698998332176,
+      "recovery": 6.678673184327961
+    }
+  },
+  {
+    "phase": "temporal",
+    "epoch": 2,
+    "N": 55423,
+    "loss": 21.482543415057364,
+    "Val_MLE_m": 11.301126329456581,
+    "Val_selection_score": 0.9791725403103998,
+    "Val_short_MLE_m": 6.060884334937683,
+    "Val_context_MLE_m": 16.54136832397548,
+    "seconds": 942.9985938072205,
+    "first_support_pct": 73.40995615538675,
+    "final_support_pct": 76.09295779730436,
+    "loss_components": {
+      "posterior": 8.74539313343979,
+      "final_MS": 7.543528675785241,
+      "motion": 2.5397266782857204,
+      "heading": 0.49887734346568036,
+      "nll_supervised": 1.0,
+      "variance_mean": 105.49240893676487,
+      "recovery": 6.673425212077139
+    }
+  }
+]

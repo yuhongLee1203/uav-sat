@@ -1,0 +1,12 @@
+{
+  "N": 1482,
+  "MLE_m": 6.45018616802273,
+  "LSR3_pct": 21.25506072874494,
+  "LSR15_pct": 94.87179487179486,
+  "checkpoint": "/yh/study/uav-sat/v43/paper_tables_20261201/clean/frames1/latest.pt",
+  "checkpoint_SHA256": "c27286c866213f0c4835f91060ba39abc707a256a096648fb8ab8d2ae3458826",
+  "epoch": 2,
+  "GT_forbidden_in_forward": true,
+  "checkpoint_selection": "Fixed last epoch diagnostic; does not replace selected checkpoint",
+  "Train_Test_identity_overlap_N": 0
+}
