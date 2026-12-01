@@ -1,0 +1,12 @@
+{
+  "N": 1482,
+  "MLE_m": 6.756408304717497,
+  "LSR3_pct": 20.78272604588394,
+  "LSR15_pct": 93.65721997300945,
+  "checkpoint": "/yh/study/uav-sat/v43/experiments/module_effectiveness_20261201/sparse_planned_reference/latest.pt",
+  "checkpoint_SHA256": "c102fd4861fee1982d31387181a789b0e6b05a4212783b2a77f06a9d2a36ff66",
+  "epoch": 4,
+  "GT_forbidden_in_forward": true,
+  "checkpoint_selection": "Fixed last epoch diagnostic; does not replace selected checkpoint",
+  "Train_Test_identity_overlap_N": 0
+}

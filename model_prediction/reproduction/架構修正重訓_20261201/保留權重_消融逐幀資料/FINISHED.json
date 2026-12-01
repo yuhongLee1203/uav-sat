@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "variants": 21,
+  "source": {
+    "case": "continuous_planned_reference",
+    "Val_selection_score": 1.0,
+    "checkpoint": "/yh/study/uav-sat/v43/experiments/module_effectiveness_20261201/continuous_planned_reference/best.pt",
+    "SHA256": "852f3a1b33d301fa1d31d0578b8aa436a1795f13338db94994af2918bf43f364",
+    "selection": "minimize max(short_Val/source_short_Val, context_Val/source_context_Val); Test metrics not used",
+    "selected_Taipei": "2026-12-01T17:12:07.416884+08:00",
+    "source_eligible": true,
+    "training_reference_audit": "TRAIN_REFERENCE_AUDIT.json"
+  },
+  "full_better_MLE_than_all_ablations": false,
+  "full_MLE_m": 6.283674329355248
+}

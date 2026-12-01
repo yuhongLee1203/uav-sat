@@ -1,0 +1,68 @@
+[
+  {
+    "phase": "temporal",
+    "epoch": 1,
+    "N": 55423,
+    "loss": 25.36015552981691,
+    "Val_MLE_m": 11.333654273933242,
+    "Val_selection_score": 1.6187212581598434,
+    "Val_short_MLE_m": 5.963198001172483,
+    "Val_context_MLE_m": 16.704110546694,
+    "seconds": 998.7778117656708,
+    "first_support_pct": 63.74970680042581,
+    "final_support_pct": 65.60453241434061,
+    "loss_components": {
+      "posterior": 19.42878643712318,
+      "final_MS": 18.229977094859823,
+      "motion": 2.4847284572103443,
+      "heading": 0.5805932069795684,
+      "nll_supervised": 1.0,
+      "variance_mean": 105.26663509381493,
+      "recovery": 17.48137178611945
+    }
+  },
+  {
+    "phase": "temporal",
+    "epoch": 2,
+    "N": 55423,
+    "loss": 28.221099188503334,
+    "Val_MLE_m": 11.815115833299316,
+    "Val_selection_score": 1.6778888859554733,
+    "Val_short_MLE_m": 6.315551146537265,
+    "Val_context_MLE_m": 17.314680520061366,
+    "seconds": 965.4664211273193,
+    "first_support_pct": 60.63728055139563,
+    "final_support_pct": 62.64186348627826,
+    "loss_components": {
+      "posterior": 24.301388696891948,
+      "final_MS": 23.204552748938585,
+      "motion": 2.5229729306363913,
+      "heading": 0.5963276343911931,
+      "nll_supervised": 1.0,
+      "variance_mean": 104.92813511733453,
+      "recovery": 22.504512191402217
+    }
+  },
+  {
+    "phase": "temporal",
+    "epoch": 3,
+    "N": 55423,
+    "loss": 26.680749670484175,
+    "Val_MLE_m": 11.789718664532696,
+    "Val_selection_score": 1.6545656079670996,
+    "Val_short_MLE_m": 6.505437291740107,
+    "Val_context_MLE_m": 17.074000037325284,
+    "seconds": 974.4613263607025,
+    "first_support_pct": 61.811883153203546,
+    "final_support_pct": 63.94457174819119,
+    "loss_components": {
+      "posterior": 21.525899137965528,
+      "final_MS": 20.43319335367406,
+      "motion": 2.554823595304882,
+      "heading": 0.5913890923559908,
+      "nll_supervised": 1.0,
+      "variance_mean": 104.35011975964788,
+      "recovery": 19.712367683051113
+    }
+  }
+]

@@ -6,13 +6,13 @@
   "files": [
     {
       "file": "訓練測試分開_六項實驗.md",
-      "SHA256": "fd3ccd8f225de419cdfecffa85324e291005b9d8a2a64fff6056f4696535ebfa",
-      "bytes": 3012
+      "SHA256": "41c421c26483e9680acceb3a0b8330bb7bf3dcb7da5805529e0352bc71c2f94b",
+      "bytes": 3022
     },
     {
       "file": "測試資料參與訓練_六項實驗.md",
-      "SHA256": "8de7f117ef291e4aeb88330dd71024f1d412f0a6eaedbb7e6931cc76898bf4a2",
-      "bytes": 3052
+      "SHA256": "6ee06a1e736976838de027ba36d0f1a93f9486abf11c6bf185c9f7c9a8207e32",
+      "bytes": 3062
     },
     {
       "file": "PAPER_TABLE_MAP.md",

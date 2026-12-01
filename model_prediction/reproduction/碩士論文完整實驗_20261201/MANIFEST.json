@@ -7,8 +7,8 @@
     },
     {
       "file": "上傳前核對/README.md",
-      "bytes": 1352,
-      "SHA256": "a39c1798a324c1e6d9f3a5a5f31447f5b68144f8d6d6842a84b0568ba2843284"
+      "bytes": 1362,
+      "SHA256": "d4c64e434b56fe57eab69c9a3859bd98e276c8c4d584fd2205ed03d7a6875012"
     },
     {
       "file": "上傳前核對/TIMING_JOBS.json",
@@ -137,13 +137,13 @@
     },
     {
       "file": "實驗對應與執行方式.md",
-      "bytes": 2928,
-      "SHA256": "c454981b1055eac6fd139fe0c187193688339a5bb651af35dfa5292e2ff83551"
+      "bytes": 2942,
+      "SHA256": "e9e61d2117c684e0fe35a02fc60e2c7b9dbba9cb608d68a2dc9bfa819ead116c"
     },
     {
       "file": "模型成績與消融比較.md",
-      "bytes": 10214,
-      "SHA256": "aef95d9755461cf3fa7f491f1d9a6b41e513c1eaac6ed0d5b19152e78cfbc3ea"
+      "bytes": 10234,
+      "SHA256": "6b5b7310035a6d68028cf8e74894444f4732922f8da43a603b4e514206754add"
     },
     {
       "file": "測試資料參與訓練/FINISHED.json",
@@ -237,8 +237,8 @@
     },
     {
       "file": "測試資料參與訓練_完整實驗表格.md",
-      "bytes": 7694,
-      "SHA256": "68232cafbfd4a536e395733b39f57aa633849877ade91e4b352259d2ea896740"
+      "bytes": 7708,
+      "SHA256": "a7fe52247de9b3e4fd7c9e1e4358bf51cdf6d7ff371a2a7039de5670e1d5733f"
     },
     {
       "file": "表格完成狀態.md",
@@ -342,8 +342,8 @@
     },
     {
       "file": "訓練測試分開_完整實驗表格.md",
-      "bytes": 7625,
-      "SHA256": "77051412bc4eefd57fa2c3cfce66c852e89d2c48e85f7ec6b67a39936592dd5c"
+      "bytes": 7639,
+      "SHA256": "8a1ba0d0e5ff4835bf6fe0a74210c04bb4a05a4be44a04db77c320c341bfc543"
     }
   ],
   "complete": true,

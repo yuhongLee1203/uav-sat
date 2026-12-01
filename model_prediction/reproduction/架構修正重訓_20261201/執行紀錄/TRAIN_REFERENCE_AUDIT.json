@@ -1,0 +1,18 @@
+{
+  "source_train_N": 55423,
+  "source_sequences": 505,
+  "coarse_sequences": 505,
+  "contiguous_sequences": 380,
+  "source_waypoints": 55474,
+  "coarse_waypoints": 26223,
+  "contiguous_waypoints": 26129,
+  "max_reference_deviation_m": 2.9997498989105225,
+  "same_Train_observation_multiset": true,
+  "no_Val_or_Test_observations_added": true,
+  "random_reference_jitter": false,
+  "algorithm": "Train-only RDP simplification eps3m; contiguous option merges only exact next frame ID, same city/acquisition, max768 observations; same GT labels/images/backbone",
+  "files": {
+    "train_sparse_reference.pt": "83f0bbb72b56ca576b30f57f12df6119c576763b501df27089bbbfe920735e4b",
+    "train_contiguous_sparse_reference.pt": "3d81427c05164192c33e82971103a7ba4fbe3f994b01f26eaaa77d1940cfa7e5"
+  }
+}
