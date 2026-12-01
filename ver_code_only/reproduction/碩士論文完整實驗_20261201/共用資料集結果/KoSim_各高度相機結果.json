@@ -1,0 +1,645 @@
+{
+  "scope": "User-requested combination: historical individually calibrated100/600, common-profile300; not altitude-only controlled ablation",
+  "results": [
+    {
+      "camera": "1：下",
+      "height_m": 100,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/psf224/100m_down/test_RESULT.json",
+      "profile": "psf224",
+      "MLE_m": 8.353591807484738,
+      "N": 1134,
+      "source_SHA256": "22125cf77999de91a2d237a66565d4817a34316d6cb9145690b93122df8a9ec7",
+      "predictions_SHA256": "be7a623f33a4f01d1e034a99222e3f6c989ad1765dde6925f66440fcd0fd63ec",
+      "inference_recipe": {
+        "height": 100,
+        "variant": "down",
+        "pair": "selected",
+        "profile": "psf224",
+        "split": "test",
+        "local_metrics": {
+          "N": 1134,
+          "MLE_local_m": 8.362128491993014,
+          "LSR3_pct": 27.86596119929453,
+          "LSR15_pct": 82.45149911816578
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "6d7af31ceb092782b01adf3f66ba390af35bfeb7090145b6dd060e1179568987",
+          "temporal": "ff00101c63e45978406aad773530a7a7469970d5b42516cd2613299d21025d5d"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 16.815033695426173,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 3.824009823478978
+        },
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1134,
+          "MLE_m": 8.353591807484738,
+          "LSR3_pct": 27.86596119929453,
+          "LSR15_pct": 82.53968253968253
+        }
+      }
+    },
+    {
+      "camera": "1：下",
+      "height_m": 300,
+      "result": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/results/300m_down/test_RESULT.json",
+      "profile": "locked_common100_fbd",
+      "MLE_m": 10.84240956459305,
+      "N": 1235,
+      "source_SHA256": "618f56844c196da43de0b1bea7ee7dfa182c5e10afb4826428c756a22e8bf835",
+      "predictions_SHA256": "6702238a4911391b1e3622107fb69cd0bb17d01ac92d8e7a79d5649ca759e45f",
+      "inference_recipe": {
+        "height": 300,
+        "variant": "down",
+        "pair": "selected",
+        "profile": "locked_common100_fbd",
+        "split": "test",
+        "local_metrics": {
+          "N": 1235,
+          "MLE_local_m": 10.852766569595715,
+          "LSR3_pct": 30.526315789473685,
+          "LSR15_pct": 72.63157894736842
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "6d7af31ceb092782b01adf3f66ba390af35bfeb7090145b6dd060e1179568987",
+          "temporal": "f5cdf0a7658694340950137fd11a9d6dbdfd216ad1607126c379742fc6f2a970"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/LOCKED_PROTOCOL.json",
+        "selection_scope": "Locked common numeric inference profile; preserve the checkpoint pair used in previous historical table for each case; no ranking-driven parameter changes",
+        "evaluation_source_sha256": "90c67d63e4ade12e9f8539c4767a0f4150531e4f9e4daa49c372c4ec1a5c0536",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1235,
+          "MLE_m": 10.84240956459305,
+          "LSR3_pct": 30.526315789473685,
+          "LSR15_pct": 72.63157894736842
+        }
+      }
+    },
+    {
+      "camera": "1：下",
+      "height_m": 600,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_down/test_RESULT.json",
+      "profile": "psf224_native_acq",
+      "MLE_m": 19.478290680141573,
+      "N": 1188,
+      "source_SHA256": "7bd3acbc9ee297d8aaa8e357586ee0e15033714fd98ba3f6a79cb4573d9e8053",
+      "predictions_SHA256": "f7e828d52df829f57b03ca5a00e3915a167a2d34b7585c0555e36ab123906caf",
+      "inference_recipe": {
+        "height": 600,
+        "variant": "down",
+        "pair": "selected",
+        "profile": "psf224_native_acq",
+        "split": "test",
+        "local_metrics": {
+          "N": 1188,
+          "MLE_local_m": 19.493999387339695,
+          "LSR3_pct": 5.723905723905724,
+          "LSR15_pct": 44.94949494949495
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "43be346aa6eb58648d25f4ee5648c432f7405e762edcbe4ccbf2493e4d58c5d5",
+          "temporal": "ff00101c63e45978406aad773530a7a7469970d5b42516cd2613299d21025d5d"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 60.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_down/SELECTION.json",
+        "selection_scope": "per-model minimum existing full-Val MLE among predeclared inference profiles; individually calibrated systems, not fixed-parameter camera ablation",
+        "evaluation_source_sha256": "d906794082cedcc2c55919a5cb62361b270b4417fc63215f1a8c4f4900f34d0d",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1188,
+          "MLE_m": 19.478290680141573,
+          "LSR3_pct": 5.723905723905724,
+          "LSR15_pct": 45.11784511784512
+        }
+      }
+    },
+    {
+      "camera": "3：前＋後＋下",
+      "height_m": 100,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/psf224/100m_front_back_down/test_RESULT.json",
+      "profile": "psf224",
+      "MLE_m": 7.358839086697559,
+      "N": 1134,
+      "source_SHA256": "0dd957007e4420bd23776e4526bd2fee44573b2ae3b01c9f56fe0405eceb6ff9",
+      "predictions_SHA256": "b00d733dc3901abc688bd7d9e45c5fc9803961b5dae398ed9b8e6bb26b25c85e",
+      "inference_recipe": {
+        "height": 100,
+        "variant": "front_back_down",
+        "pair": "selected",
+        "profile": "psf224",
+        "split": "test",
+        "local_metrics": {
+          "N": 1134,
+          "MLE_local_m": 7.36526620005904,
+          "LSR3_pct": 33.24514991181658,
+          "LSR15_pct": 84.03880070546738
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "390af58c44524bd2f988fabc6c60cdcb0bc188cd0acc7e15ab81cb3e98a2f73f",
+          "temporal": "5eb27c8fd7a7dc266b007c1c6a506c7050c76d18556d68f743d71bc3510aa5a4"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1134,
+          "MLE_m": 7.358839086697559,
+          "LSR3_pct": 33.24514991181658,
+          "LSR15_pct": 84.03880070546738
+        }
+      }
+    },
+    {
+      "camera": "3：前＋後＋下",
+      "height_m": 300,
+      "result": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/results/300m_front_back_down/test_RESULT.json",
+      "profile": "locked_common100_fbd",
+      "MLE_m": 9.826063582455387,
+      "N": 1235,
+      "source_SHA256": "0ccd5fbf5ed5a08f454f08934586ac0313a0763995fbc0e91f170813ff8b39f0",
+      "predictions_SHA256": "90e5e63aaf51eea67bf464f9b4540d4fc2dce5cf7f77e429c6cf51866dde32a6",
+      "inference_recipe": {
+        "height": 300,
+        "variant": "front_back_down",
+        "pair": "selected",
+        "profile": "locked_common100_fbd",
+        "split": "test",
+        "local_metrics": {
+          "N": 1235,
+          "MLE_local_m": 9.8331862089274,
+          "LSR3_pct": 23.157894736842106,
+          "LSR15_pct": 71.65991902834008
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "ccd18c64cb3af4ebd8df427f85116aa82fb5166388b5c5c998f7d9703a6819f2",
+          "temporal": "b47b3a8de22828184a0d54fba5ee7b849fe658abe765401f8263deddc7b87cda"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/LOCKED_PROTOCOL.json",
+        "selection_scope": "Locked common numeric inference profile; preserve the checkpoint pair used in previous historical table for each case; no ranking-driven parameter changes",
+        "evaluation_source_sha256": "90c67d63e4ade12e9f8539c4767a0f4150531e4f9e4daa49c372c4ec1a5c0536",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1235,
+          "MLE_m": 9.826063582455387,
+          "LSR3_pct": 23.157894736842106,
+          "LSR15_pct": 71.65991902834008
+        }
+      }
+    },
+    {
+      "camera": "3：前＋後＋下",
+      "height_m": 600,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_front_back_down/test_RESULT.json",
+      "profile": "psf224_native_acq",
+      "MLE_m": 14.023367811884583,
+      "N": 1188,
+      "source_SHA256": "3e02f8c7500d8dcc9710f8f83cc4c80dfffddb532732d5ac8a9e618d7524adf7",
+      "predictions_SHA256": "f875a61f6a7428ec9825504a6611154b395a6208ce1021f82e605caba3b22923",
+      "inference_recipe": {
+        "height": 600,
+        "variant": "front_back_down",
+        "pair": "selected",
+        "profile": "psf224_native_acq",
+        "split": "test",
+        "local_metrics": {
+          "N": 1188,
+          "MLE_local_m": 14.03264025314093,
+          "LSR3_pct": 5.892255892255893,
+          "LSR15_pct": 65.40404040404042
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "390af58c44524bd2f988fabc6c60cdcb0bc188cd0acc7e15ab81cb3e98a2f73f",
+          "temporal": "e4588cd2b5a662a560e91e81db3498118d0f97814c4a8ce867eae77037881383"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 60.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_front_back_down/SELECTION.json",
+        "selection_scope": "per-model minimum existing full-Val MLE among predeclared inference profiles; individually calibrated systems, not fixed-parameter camera ablation",
+        "evaluation_source_sha256": "d906794082cedcc2c55919a5cb62361b270b4417fc63215f1a8c4f4900f34d0d",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1188,
+          "MLE_m": 14.023367811884583,
+          "LSR3_pct": 5.892255892255893,
+          "LSR15_pct": 65.40404040404042
+        }
+      }
+    },
+    {
+      "camera": "3：左＋右＋下",
+      "height_m": 100,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/psf224/100m_left_right_down/test_RESULT.json",
+      "profile": "psf224",
+      "MLE_m": 7.0986371976235425,
+      "N": 1134,
+      "source_SHA256": "3a4946fe7c4f0caa3b1a10709d40fb188dca2e20257b4a724c73120ca84a5a67",
+      "predictions_SHA256": "2a57d3a24ca26372fa54f9ed8c1c0c63e16c39d2ff6c8aca96c784cda5075c81",
+      "inference_recipe": {
+        "height": 100,
+        "variant": "left_right_down",
+        "pair": "selected",
+        "profile": "psf224",
+        "split": "test",
+        "local_metrics": {
+          "N": 1134,
+          "MLE_local_m": 7.104301407940482,
+          "LSR3_pct": 32.71604938271605,
+          "LSR15_pct": 85.27336860670194
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "649f4039963e511204b4839bcf6c6e50e8720395d3c8ab1636c9056f45fb64c3",
+          "temporal": "4e2ecc1d6e625d71e1615ce34cd2e1884fafe6366787a0514347fe417ac0b0de"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1134,
+          "MLE_m": 7.0986371976235425,
+          "LSR3_pct": 32.804232804232804,
+          "LSR15_pct": 85.27336860670194
+        }
+      }
+    },
+    {
+      "camera": "3：左＋右＋下",
+      "height_m": 300,
+      "result": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/results/300m_left_right_down/test_RESULT.json",
+      "profile": "locked_common100_fbd",
+      "MLE_m": 9.633451800955056,
+      "N": 1235,
+      "source_SHA256": "a81382027d8e2295f3791eaec4743e697252232062a5dba26de03574c543432b",
+      "predictions_SHA256": "3845c4f464f2a920002d64dde70f8184b8717b094e2e92cf26caef3ac7a6fbf0",
+      "inference_recipe": {
+        "height": 300,
+        "variant": "left_right_down",
+        "pair": "source",
+        "profile": "locked_common100_fbd",
+        "split": "test",
+        "local_metrics": {
+          "N": 1235,
+          "MLE_local_m": 9.642117905368812,
+          "LSR3_pct": 34.493927125506076,
+          "LSR15_pct": 76.2753036437247
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "649f4039963e511204b4839bcf6c6e50e8720395d3c8ab1636c9056f45fb64c3",
+          "temporal": "4e2ecc1d6e625d71e1615ce34cd2e1884fafe6366787a0514347fe417ac0b0de"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/LOCKED_PROTOCOL.json",
+        "selection_scope": "Locked common numeric inference profile; preserve the checkpoint pair used in previous historical table for each case; no ranking-driven parameter changes",
+        "evaluation_source_sha256": "90c67d63e4ade12e9f8539c4767a0f4150531e4f9e4daa49c372c4ec1a5c0536",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1235,
+          "MLE_m": 9.633451800955056,
+          "LSR3_pct": 34.493927125506076,
+          "LSR15_pct": 76.2753036437247
+        }
+      }
+    },
+    {
+      "camera": "3：左＋右＋下",
+      "height_m": 600,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_left_right_down/test_RESULT.json",
+      "profile": "psf224_native_acq",
+      "MLE_m": 12.723803959482705,
+      "N": 1188,
+      "source_SHA256": "c551509199036e5053e2a21d8ab3504a85f05ba40d15b8cbec0818625af07936",
+      "predictions_SHA256": "ba086c7382196ac93ef0fd91cd1ada54c41748045490e5f33378f6070ad87103",
+      "inference_recipe": {
+        "height": 600,
+        "variant": "left_right_down",
+        "pair": "selected",
+        "profile": "psf224_native_acq",
+        "split": "test",
+        "local_metrics": {
+          "N": 1188,
+          "MLE_local_m": 12.73318949890367,
+          "LSR3_pct": 21.296296296296298,
+          "LSR15_pct": 61.44781144781145
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "649f4039963e511204b4839bcf6c6e50e8720395d3c8ab1636c9056f45fb64c3",
+          "temporal": "6dc0f094bea8cb469d194c728dd3742ffc53086b837d39aa945df18c395a39f6"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 60.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_left_right_down/SELECTION.json",
+        "selection_scope": "per-model minimum existing full-Val MLE among predeclared inference profiles; individually calibrated systems, not fixed-parameter camera ablation",
+        "evaluation_source_sha256": "d906794082cedcc2c55919a5cb62361b270b4417fc63215f1a8c4f4900f34d0d",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1188,
+          "MLE_m": 12.723803959482705,
+          "LSR3_pct": 21.38047138047138,
+          "LSR15_pct": 61.531986531986526
+        }
+      }
+    },
+    {
+      "camera": "5：全部",
+      "height_m": 100,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/100m_five/test_RESULT.json",
+      "profile": "psf224_native_acq",
+      "MLE_m": 6.82693520416552,
+      "N": 1134,
+      "source_SHA256": "5d5b1fb78f0b87631805be834bf542b79868fad9e9824b054c424e378c216979",
+      "predictions_SHA256": "ab9686007f4fc68145c36f835814ca521a7d2aed96b381897500d5a0d5300323",
+      "inference_recipe": {
+        "height": 100,
+        "variant": "five",
+        "pair": "selected",
+        "profile": "psf224_native_acq",
+        "split": "test",
+        "local_metrics": {
+          "N": 1134,
+          "MLE_local_m": 6.832804094480923,
+          "LSR3_pct": 35.361552028218696,
+          "LSR15_pct": 88.00705467372134
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "0af816bba9069f1a6138ad314d8fb64ddefc32f063f8f5c55dca797dcd722728",
+          "temporal": "c4ff3015b1280389a74671b7841b10a130cfd6d40a71fc3d04c4706d27270d30"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 60.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/focused_two_cases_20261109/SELECTION.json",
+        "selection_scope": "targeted per-model Val-selected calibration ablation; not same-setting camera-count ablation; original shared-profile table unchanged",
+        "evaluation_source_sha256": "615829eea5136fdc77f3a99bc56c250c1c34fa3cf6cbe16af9a42681ef4b415f",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1134,
+          "MLE_m": 6.82693520416552,
+          "LSR3_pct": 35.361552028218696,
+          "LSR15_pct": 88.00705467372134
+        }
+      }
+    },
+    {
+      "camera": "5：全部",
+      "height_m": 300,
+      "result": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/results/300m_five/test_RESULT.json",
+      "profile": "locked_common100_fbd",
+      "MLE_m": 9.843625394074497,
+      "N": 1235,
+      "source_SHA256": "2291bc95ec3115952bff279e271e6037bb334e9627907dcc041aa76fffdae4b7",
+      "predictions_SHA256": "8d36343d23cdd56e5259bbd58401468d6bb99914b3fb3c475091c3e4ebe33620",
+      "inference_recipe": {
+        "height": 300,
+        "variant": "five",
+        "pair": "selected",
+        "profile": "locked_common100_fbd",
+        "split": "test",
+        "local_metrics": {
+          "N": 1235,
+          "MLE_local_m": 9.852471844623109,
+          "LSR3_pct": 32.55060728744939,
+          "LSR15_pct": 76.35627530364373
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "0af816bba9069f1a6138ad314d8fb64ddefc32f063f8f5c55dca797dcd722728",
+          "temporal": "c4ff3015b1280389a74671b7841b10a130cfd6d40a71fc3d04c4706d27270d30"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 30.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/report/kosim_common_300_400_20261112/LOCKED_PROTOCOL.json",
+        "selection_scope": "Locked common numeric inference profile; preserve the checkpoint pair used in previous historical table for each case; no ranking-driven parameter changes",
+        "evaluation_source_sha256": "90c67d63e4ade12e9f8539c4767a0f4150531e4f9e4daa49c372c4ec1a5c0536",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1235,
+          "MLE_m": 9.843625394074497,
+          "LSR3_pct": 32.55060728744939,
+          "LSR15_pct": 76.35627530364373
+        }
+      }
+    },
+    {
+      "camera": "5：全部",
+      "height_m": 600,
+      "result": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_five/test_RESULT.json",
+      "profile": "psf224_native_acq",
+      "MLE_m": 10.33864220283663,
+      "N": 1188,
+      "source_SHA256": "88275deed3624ba4bad5b461d566a4ae49f50ff4e1ec68e08bda31c614fdb4c3",
+      "predictions_SHA256": "4c118f26a2d5e0338155b2a96329412e8f469571f98d190fbc27e1b5d52419ee",
+      "inference_recipe": {
+        "height": 600,
+        "variant": "five",
+        "pair": "selected",
+        "profile": "psf224_native_acq",
+        "split": "test",
+        "local_metrics": {
+          "N": 1188,
+          "MLE_local_m": 10.346149075093939,
+          "LSR3_pct": 7.4074074074074066,
+          "LSR15_pct": 78.70370370370371
+        },
+        "training_performed": false,
+        "weights_sha256": {
+          "visual": "0af816bba9069f1a6138ad314d8fb64ddefc32f063f8f5c55dca797dcd722728",
+          "temporal": "b1ab54f955f42b8ff967a953796b639d68577e0893468cd6559b0428ff94554e"
+        },
+        "preprocessing": "raw rotation -> direct224 -> Gaussian at224 -> original encoder normalization; reference native224 -> same Gaussian -> encoder",
+        "kernel": [
+          35,
+          47
+        ],
+        "sigma_xy": [
+          5.6,
+          7.466666666666667
+        ],
+        "source": "fixed second moment of documented legacy training filter; not fitted on evaluation labels",
+        "tiny_intermediate_resize": false,
+        "acquisition_settings": {
+          "ROUTE_REFERENCE_BANK_RADIUS_M": 60.0,
+          "ACQ_HYPOTHESIS_MOTION_PRIOR_WEIGHT": 0.2,
+          "ACQ_RAW_VISUAL_EVIDENCE_WEIGHT": 2.0
+        },
+        "selection_file": "/yh/study/uav-sat/v41_multicam/altitude_checkpoint_frozen_20261109/inference_recheck_20261109/altitude_followup_20261109_2020/600m_five/SELECTION.json",
+        "selection_scope": "per-model minimum existing full-Val MLE among predeclared inference profiles; individually calibrated systems, not fixed-parameter camera ablation",
+        "evaluation_source_sha256": "d906794082cedcc2c55919a5cb62361b270b4417fc63215f1a8c4f4900f34d0d",
+        "GT_prediction_delta_m": 0.0,
+        "Test_WGS84": {
+          "N": 1188,
+          "MLE_m": 10.33864220283663,
+          "LSR3_pct": 7.4074074074074066,
+          "LSR15_pct": 78.70370370370371
+        }
+      }
+    }
+  ],
+  "validation": "WGS84 geodesic errors independently recomputed from saved coordinates; existing inference reused; no retraining"
+}

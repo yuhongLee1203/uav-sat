@@ -1,0 +1,262 @@
+{
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1185,
+      "SHA256": "272187f80ddf830ebd7a121b2a021b2161bd0a699cd70750cf192d1249a592b4"
+    },
+    {
+      "file": "共用資料集結果/KoSim_各高度相機結果.json",
+      "bytes": 27805,
+      "SHA256": "bc8c4d67711be6c8c33463883af1ce99b7000e2905df7825e5f74a16658285df"
+    },
+    {
+      "file": "共用資料集結果/KoSim_逐幀預測.csv",
+      "bytes": 2291620,
+      "SHA256": "0d712744e3354910b6aa39ccc0ef2bf28d8c647bb4a96366cb2643c10217e7fb"
+    },
+    {
+      "file": "共用資料集結果/嘉義_既有權重重測.json",
+      "bytes": 446,
+      "SHA256": "3b751d05ae6096a61fda3a53a74ea2d92016a349f6421f2042ea30f7ad073f1f"
+    },
+    {
+      "file": "共用資料集結果/嘉義_逐幀預測.csv",
+      "bytes": 533135,
+      "SHA256": "bcf2a8d95f17c360e90ef156e99f8c34d3e920d24aa03e6a027da24cc3fa0ba1"
+    },
+    {
+      "file": "執行紀錄/JOBS.json",
+      "bytes": 480,
+      "SHA256": "87eb5ad91f9ab89bcd2783f676148356b55086285b67149b2db4fb479d452a96"
+    },
+    {
+      "file": "執行紀錄/SOURCE.json",
+      "bytes": 532,
+      "SHA256": "b1338f313ee88b5e3301d2d06ac2494929e4f8fb07be725e541636edbbc50831"
+    },
+    {
+      "file": "執行紀錄/collect_existing.py",
+      "bytes": 3262,
+      "SHA256": "7cf76c17d256f929b2e0f4de4d8e2bd32cddfbda91cc38717a52c42bd35e857c"
+    },
+    {
+      "file": "執行紀錄/prepare.py",
+      "bytes": 1794,
+      "SHA256": "1e58c95b0fb18a76d3b0fbca2212a91af72a80c22bc06b00eb993d417a755683"
+    },
+    {
+      "file": "執行紀錄/report.py",
+      "bytes": 6995,
+      "SHA256": "c489f5643a8b89f9230c707a7f133cb21b22d4125934c940f46bf44ce028c421"
+    },
+    {
+      "file": "執行紀錄/run.py",
+      "bytes": 3518,
+      "SHA256": "53ae057fce9b3dc8675080c20dbf294e00cca0fbc2a62bd51bc86876f2c5b1f7"
+    },
+    {
+      "file": "實驗對應與執行方式.md",
+      "bytes": 2765,
+      "SHA256": "7ab40ab89ee4140fb6a8c5b15626db9f1b33a01edfd1c7d01e6b00ae38dab974"
+    },
+    {
+      "file": "測試資料參與訓練/FINISHED.json",
+      "bytes": 196,
+      "SHA256": "e2b106339e9899a3d99153990d6c950dc9f63a997f7f200dfe9637cb22ea29c7"
+    },
+    {
+      "file": "測試資料參與訓練/RESULTS.json",
+      "bytes": 3130,
+      "SHA256": "1daa93c7032c519e7b0f192559961b5cf0e0f8abd08fec075b5c0afa53d3e985"
+    },
+    {
+      "file": "測試資料參與訓練/STATUS.json",
+      "bytes": 51,
+      "SHA256": "b111db778db67e028316d0ca9856088e041cfd714cd90a6f2de218669e79d0b5"
+    },
+    {
+      "file": "測試資料參與訓練/baseline_per_frame.csv",
+      "bytes": 604823,
+      "SHA256": "7de811f9364509c6d11d09d946d77d3711c8025a8f9c9877bcefd780ae7edbd6"
+    },
+    {
+      "file": "測試資料參與訓練/engine.py",
+      "bytes": 23347,
+      "SHA256": "02b59dd71b9e1ada6a1b4b98cf9d818b96e2785a302397b4044609bc9e9b2f19"
+    },
+    {
+      "file": "測試資料參與訓練/gru_only_per_frame.csv",
+      "bytes": 623483,
+      "SHA256": "d12843b44e84960ad06d2ae5cf556086d175c31346e0cd55a11bb7aec0ec09b9"
+    },
+    {
+      "file": "測試資料參與訓練/initial4_per_frame.csv",
+      "bytes": 664419,
+      "SHA256": "919a810b9c102ce8d9fa21adab45a7b39467231c2d7dfd83a8f065f02ea13779"
+    },
+    {
+      "file": "測試資料參與訓練/initial5_per_frame.csv",
+      "bytes": 666341,
+      "SHA256": "7df018c0e7a49c21e6dd76cd55b8e7dc61e9a67902c6554ac7bda51bc28a4902"
+    },
+    {
+      "file": "測試資料參與訓練/initial6_regression_per_frame.csv",
+      "bytes": 666326,
+      "SHA256": "95abde3a815ade6db52c8dc7b4ae30bc6f3b7f05729c1c41ee81397c0405efdc"
+    },
+    {
+      "file": "測試資料參與訓練/initial7_per_frame.csv",
+      "bytes": 666462,
+      "SHA256": "6479719d95366dd2c9af2fb82099ca76e6f0179e25ebc1334b7a59eb9de1ca49"
+    },
+    {
+      "file": "測試資料參與訓練/initial8_per_frame.csv",
+      "bytes": 666253,
+      "SHA256": "cfb0a233b524cbb92e6b1a30fc42e1ac2e00511749664ade135429a56040de88"
+    },
+    {
+      "file": "測試資料參與訓練/kalman_only_per_frame.csv",
+      "bytes": 627781,
+      "SHA256": "fa9e6e2a517a5480ac3fc8783731cf5b251905cef79f1fd534968bfdc121819c"
+    },
+    {
+      "file": "測試資料參與訓練/model.py",
+      "bytes": 4399,
+      "SHA256": "8753681cbc0e8a49460e668c4e65e83381569ccd33405ab0fe90767c4003b9fe"
+    },
+    {
+      "file": "測試資料參與訓練/refine_only_per_frame.csv",
+      "bytes": 623976,
+      "SHA256": "01cb1fcb5091415794ff8cd9840e8f7fafd08bbbfa3a9ab0a066fbefc14ff771"
+    },
+    {
+      "file": "測試資料參與訓練/reset1_per_frame.csv",
+      "bytes": 665238,
+      "SHA256": "31c054c5e05d692b965a51fd11d2e1a82eeac64b40f8953e12e72552c6dd740d"
+    },
+    {
+      "file": "測試資料參與訓練/reset32_per_frame.csv",
+      "bytes": 666396,
+      "SHA256": "5b69c90e90af20ba8757dec12707282f0a7e80fe890b8b340c7837a5b22eb7b7"
+    },
+    {
+      "file": "測試資料參與訓練/reset8_per_frame.csv",
+      "bytes": 666016,
+      "SHA256": "140250c3b0e5bfbaefbffd6e852f8dbb72d7253865a7d41488e87348e11adcd3"
+    },
+    {
+      "file": "測試資料參與訓練/完整模型_逐幀預測.csv",
+      "bytes": 666326,
+      "SHA256": "95abde3a815ade6db52c8dc7b4ae30bc6f3b7f05729c1c41ee81397c0405efdc"
+    },
+    {
+      "file": "測試資料參與訓練_完整實驗表格.md",
+      "bytes": 8262,
+      "SHA256": "99207ae74db1daf2f7661807cd78b3ee01ecfd647e03c32f12bfe14295fe8501"
+    },
+    {
+      "file": "訓練測試分開/FINISHED.json",
+      "bytes": 196,
+      "SHA256": "e2b106339e9899a3d99153990d6c950dc9f63a997f7f200dfe9637cb22ea29c7"
+    },
+    {
+      "file": "訓練測試分開/RESULTS.json",
+      "bytes": 3137,
+      "SHA256": "a2a57a3342844e66e99bdfe3e413010006d42feeebe95a285bf37a05bbc161bc"
+    },
+    {
+      "file": "訓練測試分開/SMOKE_FINISHED.json",
+      "bytes": 63,
+      "SHA256": "3251e069158e947a4e4759cc3e2f664b6c8c1d07a47f5fd91ebeeea6f82426aa"
+    },
+    {
+      "file": "訓練測試分開/STATUS.json",
+      "bytes": 51,
+      "SHA256": "b111db778db67e028316d0ca9856088e041cfd714cd90a6f2de218669e79d0b5"
+    },
+    {
+      "file": "訓練測試分開/baseline_per_frame.csv",
+      "bytes": 603740,
+      "SHA256": "5b1ca92a6b259cac3b970d9f882eefc27ea1b0e84d342874c2814302bdc5d60e"
+    },
+    {
+      "file": "訓練測試分開/engine.py",
+      "bytes": 23347,
+      "SHA256": "02b59dd71b9e1ada6a1b4b98cf9d818b96e2785a302397b4044609bc9e9b2f19"
+    },
+    {
+      "file": "訓練測試分開/gru_only_per_frame.csv",
+      "bytes": 625911,
+      "SHA256": "04fbbfaf7f9539656931384ac143220672ae3abef2abe54e49bc94159e4555f2"
+    },
+    {
+      "file": "訓練測試分開/initial4_per_frame.csv",
+      "bytes": 666287,
+      "SHA256": "3a0019f4a1665ee10a935ed27420e4f0387be4fbf9314c30327cd2371d718ce6"
+    },
+    {
+      "file": "訓練測試分開/initial5_per_frame.csv",
+      "bytes": 668106,
+      "SHA256": "f62037555bb2f34ecabffda436f70c2c045dd907dfd81b8113a0cbd044bf328b"
+    },
+    {
+      "file": "訓練測試分開/initial6_regression_per_frame.csv",
+      "bytes": 667883,
+      "SHA256": "503bf8d26cc872c3fb5c87e33fc1527e43f15a4541eddfa04ab6c09515c97d17"
+    },
+    {
+      "file": "訓練測試分開/initial7_per_frame.csv",
+      "bytes": 668011,
+      "SHA256": "2b757b1825525c98d8619730ab1a0a30812ee90447b4cf428898b5aad62ba8c3"
+    },
+    {
+      "file": "訓練測試分開/initial8_per_frame.csv",
+      "bytes": 667711,
+      "SHA256": "a86e90b91f30f6fd6830cd991db4ddc42d1b302e4fd6836b8a08bb0ad9e769de"
+    },
+    {
+      "file": "訓練測試分開/kalman_only_per_frame.csv",
+      "bytes": 627484,
+      "SHA256": "6b092bc365b6af163aeb373407f45e70534b214af4aa2397fb6f9d5e503a0eaf"
+    },
+    {
+      "file": "訓練測試分開/model.py",
+      "bytes": 4399,
+      "SHA256": "8753681cbc0e8a49460e668c4e65e83381569ccd33405ab0fe90767c4003b9fe"
+    },
+    {
+      "file": "訓練測試分開/refine_only_per_frame.csv",
+      "bytes": 625271,
+      "SHA256": "d796ff66b4da3e138634fbb331d8ead199166544fed0987a3ce51c1550f4873b"
+    },
+    {
+      "file": "訓練測試分開/reset1_per_frame.csv",
+      "bytes": 668248,
+      "SHA256": "077c87ba265ac6909055f946b5a4090cec7740d53c99422910ccbb180787f867"
+    },
+    {
+      "file": "訓練測試分開/reset32_per_frame.csv",
+      "bytes": 668024,
+      "SHA256": "e2de59f245920edb799872437f3b38592fac3532cb602e484a1f5d36069c1434"
+    },
+    {
+      "file": "訓練測試分開/reset8_per_frame.csv",
+      "bytes": 667875,
+      "SHA256": "05ed9127bebe0296ff74a6cb432797afde4bb6cffb4eea8368627f2dad4cf13e"
+    },
+    {
+      "file": "訓練測試分開/完整模型_逐幀預測.csv",
+      "bytes": 667883,
+      "SHA256": "503bf8d26cc872c3fb5c87e33fc1527e43f15a4541eddfa04ab6c09515c97d17"
+    },
+    {
+      "file": "訓練測試分開_完整實驗表格.md",
+      "bytes": 8195,
+      "SHA256": "2c9bed85a39eed3ad0c690ff85ad94d1dc2892dee3ce813f5fd03d8c3fae2fa0"
+    }
+  ],
+  "complete": true,
+  "table_count_per_report": 12,
+  "updated": "2026-12-01T12:43:25.901708+08:00"
+}

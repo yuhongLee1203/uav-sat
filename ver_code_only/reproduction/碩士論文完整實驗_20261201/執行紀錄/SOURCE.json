@@ -1,0 +1,9 @@
+{
+  "pdf": "/yh/study/uav-sat/Mean Shift-based FieldAnchor Network For GPS-less Navigation.pdf",
+  "pdf_SHA256": "e97beb6f39592964911a04a1e967c17edeb6b76911ad55aa22c54947455bd34d",
+  "weights": {
+    "clean": "4bbc434b83d13f6c9f8130e9d570a609f0a3d263b034caaedf60634abd43bb40",
+    "test_trained": "c38e5774ccadcc63fc51edcd6dc3e6ac9ccaafb4619760a6d1383378d89d1e20"
+  },
+  "new_experiments": "Table3 single components, Table7 hidden reset, Table8 initial lattice; inference only; other tables reuse verified same-weight predictions"
+}

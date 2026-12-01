@@ -1,0 +1,24 @@
+[
+  {
+    "label": "clean",
+    "gpu": 0,
+    "pid": 2091057,
+    "command": [
+      "/yh/study/uav-sat/v41_multicam/.venv/bin/python",
+      "-u",
+      "/yh/study/uav-sat/v43/thesis_tables_20261201/run.py",
+      "clean"
+    ]
+  },
+  {
+    "label": "test_trained",
+    "gpu": 5,
+    "pid": 2091058,
+    "command": [
+      "/yh/study/uav-sat/v41_multicam/.venv/bin/python",
+      "-u",
+      "/yh/study/uav-sat/v43/thesis_tables_20261201/run.py",
+      "test_trained"
+    ]
+  }
+]

@@ -18,9 +18,16 @@
 3.19m權重實際用過全部1,482筆Test訓練；兩份權重推論時都不讀當前GT座標，使用已知起點與靜態waypoint。
 
 - [四組權重的完整重測與原始數據](ver_code_only/reproduction/20261201/RESULTS.md)
-- [6.28m權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/clean_tables.md)
+- [6.28m權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/訓練測試分開_六項實驗.md)
 - [論文表格結果目錄](ver_code_only/reproduction/paper_tables_20261201/README.md)
 
 [權重下載（Dropbox）](https://reurl.cc/nxQKNe)。GitHub不包含權重、影像與大型特徵快取。6.28m權重及最後微調起點為後來新增整理檔案，舊Dropbox壓縮檔可能沒有，檔案需求見操作手冊。
 
 [v43 兩份權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/README.md)（含逐幀原始數據與訓練紀錄，顯示兩位小數）。
+
+## 碩士論文：全部12張表
+
+- [訓練測試分開：6.28m權重的完整實驗與消融表](ver_code_only/reproduction/碩士論文完整實驗_20261201/訓練測試分開_完整實驗表格.md)
+- [測試資料參與訓練：3.19m權重的完整實驗與消融表](ver_code_only/reproduction/碩士論文完整實驗_20261201/測試資料參與訓練_完整實驗表格.md)
+
+兩份皆依碩士論文Table1–12排序，點進去可直接選表；包含新增單一模組、GRU狀態重置、第一次lattice、逐路徑，以及嘉義／KoSim資料集結果。

@@ -329,8 +329,8 @@ $PY ver_code_only/train_recorded.py \
 ## 9. 成績、紀錄及常見問題
 
 - [四組保存權重的完整測試表](reproduction/20261201/RESULTS.md)。
-- [6.28m權重：六張論文表格](reproduction/paper_tables_20261201/clean_tables.md)。
-- 3.19m權重的完整六表會在最後一項完成核對後，同目錄產生 `test_trained_tables.md`。
+- [6.28m權重：六張論文表格](reproduction/paper_tables_20261201/訓練測試分開_六項實驗.md)。
+- [測試資料參與訓練：完整12張表](reproduction/碩士論文完整實驗_20261201/測試資料參與訓練_完整實驗表格.md)。
 - `assets/training_records/`保存來源權重參數、SHA256、資料清單摘要與歷史成績索引；日常操作以本文件命令為主，不必先讀這些歷史資料。
 
 每次實驗至少保留 `data_usage.json`／`split_audit.json`、實際settings、checkpoint、history、metrics及per-frame CSV。`N=1482`才是本批完整Test。MLE是全部影格L2誤差的平均；LSR@3／15是誤差≤3／15m的百分比，不先平均城市。
@@ -345,3 +345,14 @@ $PY ver_code_only/train_recorded.py \
 | 只想先驗證能不能跑 | 第6節訓練命令加`--smoke`並用獨立output；不作正式成績 |
 
 共同程式已用兩份保存權重跑完整1482筆，仍重現6.283674m與3.189278m；最後微調入口也做過短段前向、反向、存檔和評估檢查。這不表示已再次完成整套從ImageNet開始的長時間重訓。
+
+## 碩士論文完整成績與Ablation Study
+
+不需要到資料夾翻找，直接點下面的結果：
+
+| 模型訓練條件 | 完整實驗數據 |
+|---|---|
+| Test未加入訓練，MLE 6.28m | [12張表，含所有消融](reproduction/碩士論文完整實驗_20261201/訓練測試分開_完整實驗表格.md) |
+| Test曾加入訓練，MLE 3.19m | [12張表，含所有消融](reproduction/碩士論文完整實驗_20261201/測試資料參與訓練_完整實驗表格.md) |
+
+[表格目錄、原始預測與執行指令](reproduction/碩士論文完整實驗_20261201/README.md)。

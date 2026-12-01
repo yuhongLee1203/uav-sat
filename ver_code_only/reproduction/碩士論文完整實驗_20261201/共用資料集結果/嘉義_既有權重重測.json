@@ -1,0 +1,16 @@
+{
+  "N": 3534,
+  "MLE_m": 1.6873235606418169,
+  "P90_m": 3.3132555526724343,
+  "LSR10_pct": 100.0,
+  "LSR15_pct": 100.0,
+  "training": "Train A; Test B+C",
+  "reference": "逐幀GT衍生參考與歷史運動限制",
+  "paper_table11": {
+    "MLE_m": 3.95,
+    "P90_m": 7.46,
+    "LSR10_pct": 98.36,
+    "LSR15_pct": 99.52
+  },
+  "paper_record": "原PDF數值；未找到對應原始逐幀紀錄，與此TrainA/TestBC權重不混稱同一實驗"
+}

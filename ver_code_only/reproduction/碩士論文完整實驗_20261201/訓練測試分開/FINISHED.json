@@ -1,0 +1,1 @@
+{"complete": true, "N": 1482, "cases": ["baseline", "gru_only", "kalman_only", "refine_only", "reset1", "reset8", "reset32", "initial4", "initial5", "initial7", "initial8", "initial6_regression"]}
