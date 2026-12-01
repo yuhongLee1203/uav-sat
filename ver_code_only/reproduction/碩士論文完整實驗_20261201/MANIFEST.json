@@ -72,8 +72,8 @@
     },
     {
       "file": "測試資料參與訓練/STATUS.json",
-      "bytes": 51,
-      "SHA256": "b111db778db67e028316d0ca9856088e041cfd714cd90a6f2de218669e79d0b5"
+      "bytes": 72,
+      "SHA256": "b252c0a448c68a7b79317f859be7a4f19e245452a22afdcacd72134415819bee"
     },
     {
       "file": "測試資料參與訓練/baseline_per_frame.csv",
@@ -172,8 +172,8 @@
     },
     {
       "file": "訓練測試分開/STATUS.json",
-      "bytes": 51,
-      "SHA256": "b111db778db67e028316d0ca9856088e041cfd714cd90a6f2de218669e79d0b5"
+      "bytes": 72,
+      "SHA256": "b252c0a448c68a7b79317f859be7a4f19e245452a22afdcacd72134415819bee"
     },
     {
       "file": "訓練測試分開/baseline_per_frame.csv",

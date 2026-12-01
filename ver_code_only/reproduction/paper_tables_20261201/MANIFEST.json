@@ -5,12 +5,12 @@
   },
   "files": [
     {
-      "file": "clean_tables.md",
+      "file": "訓練測試分開_六項實驗.md",
       "SHA256": "fd3ccd8f225de419cdfecffa85324e291005b9d8a2a64fff6056f4696535ebfa",
       "bytes": 3012
     },
     {
-      "file": "test_trained_tables.md",
+      "file": "測試資料參與訓練_六項實驗.md",
       "SHA256": "8de7f117ef291e4aeb88330dd71024f1d412f0a6eaedbb7e6931cc76898bf4a2",
       "bytes": 3052
     },

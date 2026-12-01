@@ -1,1 +1,5 @@
-{"case": "initial6_regression", "state": "running"}
+{
+  "state": "complete",
+  "completed_cases": 12,
+  "N_per_case": 1482
+}
