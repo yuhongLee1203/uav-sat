@@ -2,8 +2,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 1292,
-      "SHA256": "8e34de770bdd0f8ebab4205b4b83c3579b3c4b868deb89f3c309801a0426ae68"
+      "bytes": 1016,
+      "SHA256": "e0b85f566fd92d5075c3c6d131f00f4c2a0cad6fd6137684abb5d3f36d33c7e2"
     },
     {
       "file": "上傳前核對/README.md",
@@ -34,6 +34,11 @@
       "file": "上傳前核對/verify.py",
       "bytes": 3628,
       "SHA256": "f2ec521c2caff4937196dbdba4f4cb29c71b735017b6cb2ec430d06f0dd3f2cd"
+    },
+    {
+      "file": "上傳前核對/使用手冊核對.json",
+      "bytes": 420,
+      "SHA256": "63b1503563eba1965208c4697f61aeb2dbd1b7fc6d96a968726de65a00b58932"
     },
     {
       "file": "上傳前核對/嘉義_全部原始軌跡紀錄.json",
@@ -86,16 +91,6 @@
       "SHA256": "6b8c6c1b53f3454c4db30fdfa5d1e5f8374463f102ecbf4c2073dc1763716874"
     },
     {
-      "file": "共用資料集結果/KoSim_各高度相機結果.json",
-      "bytes": 27805,
-      "SHA256": "bc8c4d67711be6c8c33463883af1ce99b7000e2905df7825e5f74a16658285df"
-    },
-    {
-      "file": "共用資料集結果/KoSim_逐幀預測.csv",
-      "bytes": 2291620,
-      "SHA256": "0d712744e3354910b6aa39ccc0ef2bf28d8c647bb4a96366cb2643c10217e7fb"
-    },
-    {
       "file": "共用資料集結果/嘉義_既有權重重測.json",
       "bytes": 446,
       "SHA256": "3b751d05ae6096a61fda3a53a74ea2d92016a349f6421f2042ea30f7ad073f1f"
@@ -117,8 +112,8 @@
     },
     {
       "file": "執行紀錄/collect_existing.py",
-      "bytes": 3262,
-      "SHA256": "7cf76c17d256f929b2e0f4de4d8e2bd32cddfbda91cc38717a52c42bd35e857c"
+      "bytes": 1121,
+      "SHA256": "f39c78d4340fb10fd7250ed44c5f7485a7f59155fdc8a706e06edfcda798d543"
     },
     {
       "file": "執行紀錄/final_audit/finalize_reports.py",
@@ -132,8 +127,8 @@
     },
     {
       "file": "執行紀錄/report.py",
-      "bytes": 7166,
-      "SHA256": "40773f63ed8b3b1900fc407d4c65cda0d915a4b72a92a88c13e21ba86f70c500"
+      "bytes": 6319,
+      "SHA256": "9d4483a80e060696e23f6966d02d6cfcec294473c3bff19eb9031b66a42fa7ad"
     },
     {
       "file": "執行紀錄/run.py",
@@ -142,8 +137,13 @@
     },
     {
       "file": "實驗對應與執行方式.md",
-      "bytes": 3234,
-      "SHA256": "db142bb92adbe427725a56d27bea0950ae1c70c06ba82570ae5a87692f492ef6"
+      "bytes": 2928,
+      "SHA256": "c454981b1055eac6fd139fe0c187193688339a5bb651af35dfa5292e2ff83551"
+    },
+    {
+      "file": "模型成績與消融比較.md",
+      "bytes": 10214,
+      "SHA256": "aef95d9755461cf3fa7f491f1d9a6b41e513c1eaac6ed0d5b19152e78cfbc3ea"
     },
     {
       "file": "測試資料參與訓練/FINISHED.json",
@@ -237,13 +237,13 @@
     },
     {
       "file": "測試資料參與訓練_完整實驗表格.md",
-      "bytes": 8449,
-      "SHA256": "e64ef243e3851b77c92af90456490ff0e7e9709af5de46cff7d979aadd042d3d"
+      "bytes": 7694,
+      "SHA256": "68232cafbfd4a536e395733b39f57aa633849877ade91e4b352259d2ea896740"
     },
     {
       "file": "表格完成狀態.md",
-      "bytes": 1837,
-      "SHA256": "f2d03cb70683f0fab98ffdc80392025af955427fdb58772f37a6aa6cdd88d263"
+      "bytes": 1746,
+      "SHA256": "aa303d60de7fd98e14a34739457ee8a8a1d60e9fc9af24a4b41a5b0e49330345"
     },
     {
       "file": "訓練測試分開/FINISHED.json",
@@ -342,13 +342,14 @@
     },
     {
       "file": "訓練測試分開_完整實驗表格.md",
-      "bytes": 8380,
-      "SHA256": "8755128b3a6a4785160ea25dcbe4d657a2bc59556d7ec2227afbe5ca86f19366"
+      "bytes": 7625,
+      "SHA256": "77051412bc4eefd57fa2c3cfce66c852e89d2c48e85f7ec6b67a39936592dd5c"
     }
   ],
   "complete": true,
-  "table_count_per_report": 12,
+  "table_count_per_report": 11,
   "updated": "2026-12-01T12:43:25.901708+08:00",
   "prepublication_audit_passed": true,
-  "original_Chiayi_Table11_reproduced": false
+  "original_Chiayi_Table11_reproduced": false,
+  "comparison_file": "模型成績與消融比較.md"
 }

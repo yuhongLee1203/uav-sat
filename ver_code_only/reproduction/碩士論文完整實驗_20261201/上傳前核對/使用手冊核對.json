@@ -1,0 +1,16 @@
+{
+  "relative_links_checked": 104,
+  "markdown_tables_checked": 51,
+  "bash_examples_syntax_checked": 16,
+  "all_retained_result_tables_unchanged": true,
+  "comparison_table_count": 11,
+  "dataset_section_removed_from_publication": true,
+  "actual_CLI_help_verified": [
+    "run_all.sh",
+    "manifest.py",
+    "prepare.py",
+    "test.py",
+    "train_recorded.py"
+  ],
+  "no_training_run_for_documentation_check": true
+}

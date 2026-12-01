@@ -1,35 +1,29 @@
-# UAV–Satellite 定位程式與重測結果
+# UAV–Satellite 定位：程式、使用方式與實驗結果
+
+| 我想做什麼 | 直接點這裡 |
+|---|---|
+| 在新主機安裝、準備資料和權重 | [使用手冊](ver_code_only/README.md#setup) |
+| 用保存模型測試完整資料 | [測試步驟](ver_code_only/README.md#saved-test) |
+| 從頭跑完整訓練、驗證與測試 | [一個指令開始訓練](ver_code_only/README.md#full-training) |
+| 調學習率、訓練輪數、loss或輸入資料 | [設定改哪裡](ver_code_only/README.md#settings)／[加入新路線](ver_code_only/README.md#change-data) |
+| 看目前兩份模型的成績與所有消融 | **[模型成績與消融合併比較](ver_code_only/reproduction/碩士論文完整實驗_20261201/模型成績與消融比較.md)** |
+| 查四組保存權重與原始測試結果 | [完整重測結果](ver_code_only/reproduction/20261201/RESULTS.md) |
+
+## 目前保存的模型成績
+
+| 訓練條件 | MLE (m) ↓ | LSR@3 (%) ↑ | LSR@15 (%) ↑ |
+|---|---:|---:|---:|
+| Train／Test分開 | 6.28 | 21.46 | 95.34 |
+| Test曾參與訓練 | 3.19 | 58.77 | 99.53 |
+
+3.19m權重實際用過全部1,482筆Test訓練；兩份模型推論均使用影像、已知起點及固定waypoint，逐幀GT在輸出後計算誤差。兩份結果的差別與消融表都在上方同一份比較檔中。
+
+[模型權重下載（Dropbox）](https://reurl.cc/nxQKNe)。GitHub放程式、資料清單、waypoint及實驗紀錄；權重、原始影像與大型快取另外準備。6.28m權重及最後微調起點是後來新增整理的檔案，舊Dropbox壓縮檔可能沒有，所需檔名與放置位置見使用手冊。
+
+## 三個程式資料夾做什麼
 
 | 資料夾 | 用途 |
 |---|---|
-| [ver_code_only](ver_code_only/README.md) | 目前使用的純模型預測程式；完整資料準備、訓練、調參、推論指令都在這裡。 |
+| [ver_code_only](ver_code_only/README.md) | 目前使用的純模型預測程式；本頁的訓練、測試與調參入口。 |
 | [v39_otherdata](v39_otherdata/README.md) | Bearing-UAV-90K歷史參考輔助版本。 |
 | [v39_DirectFinalMS](v39_DirectFinalMS/README.md) | 嘉義資料集歷史參考輔助版本。 |
-
-## 從哪裡開始
-
-第一次接手直接讀 [訓練與推論操作手冊](ver_code_only/README.md)，依序準備環境、資料清單及特徵快取，再訓練或測試。手冊也說明哪些設定改了才會生效、如何加入新的Train路徑，以及如何明確選取Test路徑加入訓練。
-
-| 已保存權重 | MLE (m) | LSR@3 (%) | LSR@15 (%) |
-|---|---:|---:|---:|
-| `v43_90K_clean_MLE_6p2837`：Test未參與訓練 | 6.28 | 21.46 | 95.34 |
-| `v43_90K_MLE_3p1893`：Test曾參與訓練 | 3.19 | 58.77 | 99.53 |
-
-3.19m權重實際用過全部1,482筆Test訓練；兩份權重推論時都不讀當前GT座標，使用已知起點與靜態waypoint。
-
-- [四組權重的完整重測與原始數據](ver_code_only/reproduction/20261201/RESULTS.md)
-- [6.28m權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/訓練測試分開_六項實驗.md)
-- [論文表格結果目錄](ver_code_only/reproduction/paper_tables_20261201/README.md)
-
-[權重下載（Dropbox）](https://reurl.cc/nxQKNe)。GitHub不包含權重、影像與大型特徵快取。6.28m權重及最後微調起點為後來新增整理檔案，舊Dropbox壓縮檔可能沒有，檔案需求見操作手冊。
-
-[v43 兩份權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/README.md)（含逐幀原始數據與訓練紀錄，顯示兩位小數）。
-
-## 碩士論文：全部12張表
-
-- [訓練測試分開：6.28m權重的完整實驗與消融表](ver_code_only/reproduction/碩士論文完整實驗_20261201/訓練測試分開_完整實驗表格.md)
-- [測試資料參與訓練：3.19m權重的完整實驗與消融表](ver_code_only/reproduction/碩士論文完整實驗_20261201/測試資料參與訓練_完整實驗表格.md)
-
-兩份皆依碩士論文Table1–12排序，點進去可直接選表；包含新增單一模組、GRU狀態重置、第一次lattice、逐路徑，以及嘉義／KoSim資料集結果。
-
-[論文12張表的完成核對與原始數據](ver_code_only/reproduction/碩士論文完整實驗_20261201/表格完成狀態.md)（含逐筆IT紀錄）。
