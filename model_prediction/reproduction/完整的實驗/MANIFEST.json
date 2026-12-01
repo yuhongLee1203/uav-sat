@@ -2,8 +2,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 1016,
-      "SHA256": "e0b85f566fd92d5075c3c6d131f00f4c2a0cad6fd6137684abb5d3f36d33c7e2"
+      "bytes": 1010,
+      "SHA256": "0665fe8adb1f8b26881b991fe40ee3ff4d08edf3ab79b66501bc4b76285469ff"
     },
     {
       "file": "上傳前核對/README.md",
@@ -127,8 +127,8 @@
     },
     {
       "file": "執行紀錄/report.py",
-      "bytes": 6319,
-      "SHA256": "9d4483a80e060696e23f6966d02d6cfcec294473c3bff19eb9031b66a42fa7ad"
+      "bytes": 6295,
+      "SHA256": "e5815e813169e3bcfe788a0134a095d1bf8c218a231ca0b58ca4139c6d5005e1"
     },
     {
       "file": "執行紀錄/run.py",
@@ -137,13 +137,13 @@
     },
     {
       "file": "實驗對應與執行方式.md",
-      "bytes": 2942,
-      "SHA256": "e9e61d2117c684e0fe35a02fc60e2c7b9dbba9cb608d68a2dc9bfa819ead116c"
+      "bytes": 2936,
+      "SHA256": "bfcb10d69370720a9103aba5e7b1d68525055177d75b70d92d3c919ad0acc4cf"
     },
     {
       "file": "模型成績與消融比較.md",
-      "bytes": 10234,
-      "SHA256": "6b5b7310035a6d68028cf8e74894444f4732922f8da43a603b4e514206754add"
+      "bytes": 10228,
+      "SHA256": "bfbf33e797f20271abcaa6d0eaf61e57f0fa111549770576dcd250af2d31f182"
     },
     {
       "file": "測試資料參與訓練/FINISHED.json",
@@ -237,8 +237,8 @@
     },
     {
       "file": "測試資料參與訓練_完整實驗表格.md",
-      "bytes": 7708,
-      "SHA256": "a7fe52247de9b3e4fd7c9e1e4358bf51cdf6d7ff371a2a7039de5670e1d5733f"
+      "bytes": 7684,
+      "SHA256": "c777621d1bb25de9d845db5d8e973c48248ee04b4dcca26a351b0c6f67a03a31"
     },
     {
       "file": "表格完成狀態.md",
@@ -342,8 +342,8 @@
     },
     {
       "file": "訓練測試分開_完整實驗表格.md",
-      "bytes": 7639,
-      "SHA256": "8a1ba0d0e5ff4835bf6fe0a74210c04bb4a05a4be44a04db77c320c341bfc543"
+      "bytes": 7615,
+      "SHA256": "2a3aa231231424f1101df5a511293cf0b5c00262be2783cc304d5d747a9f1e39"
     }
   ],
   "complete": true,

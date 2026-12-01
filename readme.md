@@ -6,7 +6,7 @@
 | 用保存模型測試完整資料 | [測試步驟](model_prediction/README.md#saved-test) |
 | 從頭跑完整訓練、驗證與測試 | [一個指令開始訓練](model_prediction/README.md#full-training) |
 | 調學習率、訓練輪數、loss或輸入資料 | [設定改哪裡](model_prediction/README.md#settings)／[加入新路線](model_prediction/README.md#change-data) |
-| 看目前兩份模型的成績與所有消融 | **[模型成績與消融合併比較](model_prediction/reproduction/碩士論文完整實驗_20261201/模型成績與消融比較.md)** |
+| 看目前兩份模型的成績與所有消融 | **[模型成績與消融合併比較](model_prediction/reproduction/完整的實驗/模型成績與消融比較.md)** |
 | 查四組保存權重與原始測試結果 | [完整重測結果](model_prediction/reproduction/20261201/RESULTS.md) |
 
 ## 目前保存的模型成績

@@ -15,7 +15,7 @@ def refresh():
   sections=re.split(r'\n## Table \d+[^\n]*\n',(old/(label+'_tables.md')).read_text())[1:];assert len(sections)==6
   # Old final section also contains measurement definitions; preserve them with table9.
   title='訓練測試分開（6.28m權重）' if label=='clean' else '測試資料參與訓練（3.19m權重）'
-  intro=['# 碩士論文完整實驗表格：'+title,'','[回到操作手冊](../../README.md) · [另一份權重與結果索引](README.md)','','本檔按碩士論文Table1–11的順序整理。90K使用此份權重，完整8條路徑共1,482筆；數字保留兩位小數，原始CSV保留完整精度。','',('此份權重的Test沒有加入訓練。' if label=='clean' else '此份權重曾使用全部1,482筆Test訓練；這些是參與訓練資料的評估結果。'),'兩份權重推論時均使用已知起點及靜態waypoint，不輸入逐幀GT座標。嘉義使用原有資料集模型，放在Table11，並非將此90K權重套用到嘉義資料集。','']
+  intro=['# 完整實驗表格：'+title,'','[回到操作手冊](../../README.md) · [另一份權重與結果索引](README.md)','','本檔按論文Table1–11的順序整理。90K使用此份權重，完整8條路徑共1,482筆；數字保留兩位小數，原始CSV保留完整精度。','',('此份權重的Test沒有加入訓練。' if label=='clean' else '此份權重曾使用全部1,482筆Test訓練；這些是參與訓練資料的評估結果。'),'兩份權重推論時均使用已知起點及靜態waypoint，不輸入逐幀GT座標。嘉義使用原有資料集模型，放在Table11，並非將此90K權重套用到嘉義資料集。','']
   titles={1:'主定位結果',2:'雙模組與完整模型消融',3:'單一模組消融',4:'各定位階段精度',5:'最終衛星搜尋中心',6:'輸入影格視窗',7:'GRU狀態重置間隔',8:'第一次候選lattice',9:'第二次候選lattice',10:'八條測試路徑',11:'嘉義重複紋理場景'}
   intro+=['- [Table %d：%s](#table-%d)'%(i,titles[i],i) for i in range(1,12)];lines=intro
   def add(i,body):lines.extend(['',f'<a id="table-{i}"></a>',f'## Table {i}　{titles[i]}','',body.strip()])
@@ -31,7 +31,7 @@ def refresh():
   for route,group in sorted(groups.items()):
    e=np.array([float(q['error_m']) for q in group]);route_rows.append([route,len(e),f'{100*(e<=3).mean():.2f}',f'{100*(e<=15).mean():.2f}',f'{e.mean():.2f}'])
   route_rows.append(['全部',1482]+metrics(full));add(10,table(['城市／路徑','N','LSR@3 (%) ↑','LSR@15 (%) ↑','MLE (m) ↓'],route_rows)+'\n\n由同一完整模型逐幀結果重算；全部列按1,482個觀測加權，不先平均路徑。')
-  add(11,table(['來源','N','MLE (m) ↓','P90 (m) ↓','LSR@10 (%) ↑','LSR@15 (%) ↑'],[['碩士論文Table11', '—']+[f"{chi['paper_table11'][k]:.2f}" for k in ['MLE_m','P90_m','LSR10_pct','LSR15_pct']],['已保存最佳權重：Train A／Test B+C',chi['N']]+[f'{chi[k]:.2f}' for k in ['MLE_m','P90_m','LSR10_pct','LSR15_pct']]])+'\n\n第二列由已保存權重的完整B+C預測重算，保留原有逐幀參考與運動限制。論文3.95m那次尚未找到完全對應的原始紀錄，因此列為論文引用值，沒有以1.69m結果冒充重現。此表兩份報告共用。')
+  add(11,table(['來源','N','MLE (m) ↓','P90 (m) ↓','LSR@10 (%) ↑','LSR@15 (%) ↑'],[['論文Table11', '—']+[f"{chi['paper_table11'][k]:.2f}" for k in ['MLE_m','P90_m','LSR10_pct','LSR15_pct']],['已保存最佳權重：Train A／Test B+C',chi['N']]+[f'{chi[k]:.2f}' for k in ['MLE_m','P90_m','LSR10_pct','LSR15_pct']]])+'\n\n第二列由已保存權重的完整B+C預測重算，保留原有逐幀參考與運動限制。論文3.95m那次尚未找到完全對應的原始紀錄，因此列為論文引用值，沒有以1.69m結果冒充重現。此表兩份報告共用。')
   lines+=['','## 原始數據與執行方式','','- [本輪新增推論結果與逐幀CSV](%s/)。'%('訓練測試分開' if label=='clean' else '測試資料參與訓練'),'- [嘉義原始座標、誤差及來源](共用資料集結果/)。','- [實驗對應與執行指令](實驗對應與執行方式.md)。','- Table1的其他方法是論文引用成績；Table2／4／5／6／9重用前輪同權重已驗證結果；Table3／7／8為本輪新增推論；Table10／11由現有逐幀預測重新統計。']
   (O/filename).write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':

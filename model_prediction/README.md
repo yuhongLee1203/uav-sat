@@ -6,7 +6,7 @@
 
 | 我現在想做什麼 | 照哪裡做 | 完成後會拿到什麼 |
 |---|---|---|
-| 先看目前成績、比較兩份權重 | [模型成績與消融比較](reproduction/碩士論文完整實驗_20261201/模型成績與消融比較.md) | 同一份檔案中的所有表格與消融，不用分開找 |
+| 先看目前成績、比較兩份權重 | [模型成績與消融比較](reproduction/完整的實驗/模型成績與消融比較.md) | 同一份檔案中的所有表格與消融，不用分開找 |
 | 用下載好的模型跑完整Test | [第1節](#setup) → [第2節](#data) → [第3節](#saved-test) | `metrics.json`、每幀預測 `per_frame.csv` |
 | 從頭訓練自己的模型 | [第1節](#setup) → [第4節](#full-training) | 自動完成資料準備、訓練、Val、Test及 `best.pt` |
 | 用已有模型繼續訓練或調學習率 | [第6節](#finetune) | 新的checkpoint、訓練紀錄、完整Test成績 |
@@ -402,13 +402,13 @@ $PY model_prediction/train_recorded.py \
 <a id="outputs"></a>
 ## 9. 成績、紀錄及常見問題
 
-**[直接看兩份權重的成績與Ablation Study合併表](reproduction/碩士論文完整實驗_20261201/模型成績與消融比較.md)**。依論文Table1–11整理，兩份結果在同一份檔案中比較；可點選表號跳到對應實驗。
+**[直接看兩份權重的成績與Ablation Study合併表](reproduction/完整的實驗/模型成績與消融比較.md)**。依論文Table1–11整理，兩份結果在同一份檔案中比較；可點選表號跳到對應實驗。
 
 另外需要查原始資料時：
 
 - [四組保存權重的重測結果](reproduction/20261201/RESULTS.md)。
-- [逐表完成狀態](reproduction/碩士論文完整實驗_20261201/表格完成狀態.md)。
-- [逐筆IT、原始預測及核對紀錄](reproduction/碩士論文完整實驗_20261201/上傳前核對/README.md)。
+- [逐表完成狀態](reproduction/完整的實驗/表格完成狀態.md)。
+- [逐筆IT、原始預測及核對紀錄](reproduction/完整的實驗/上傳前核對/README.md)。
 
 ### 結果檔怎麼看
 
