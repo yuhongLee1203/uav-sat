@@ -1,0 +1,103 @@
+{
+  "clean": {
+    "full1482_regression": {
+      "N": 1482,
+      "MLE_m": 6.283674329355248,
+      "LSR3_pct": 21.45748987854251,
+      "LSR15_pct": 95.34412955465586,
+      "split": "test",
+      "checkpoint": "/yh/study/uav-sat/vAll_weight/v43_90K_clean_MLE_6p2837/model.pt",
+      "current_GT_input": false,
+      "final_grid": 5,
+      "previous_information_dim": 5
+    },
+    "agrees_with_original_metrics_tolerance": 1e-09,
+    "short_training_smoke": {
+      "complete": true,
+      "smoke": true,
+      "version": "clean"
+    },
+    "smoke_data_usage": {
+      "base_split_audit": {
+        "observations": {
+          "train": 256,
+          "val": 128,
+          "test": 161
+        },
+        "unique_images": {
+          "train": 256,
+          "val": 64,
+          "test": 161
+        },
+        "SHA256_overlap": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "version": "clean",
+      "base_Train_N": 256,
+      "training_sequences": 1,
+      "training_observations": 36,
+      "Test_training_N": 0,
+      "Test_replay_repetitions": 0,
+      "Test_N": 161,
+      "source_SHA256": "aa3605f0629da6f490a2e0bb09d775780f1de560430a8508bddf09d774b9e454",
+      "smoke": true
+    }
+  },
+  "test-trained": {
+    "full1482_regression": {
+      "N": 1482,
+      "MLE_m": 3.1892776448933624,
+      "LSR3_pct": 58.77192982456141,
+      "LSR15_pct": 99.527665317139,
+      "split": "test",
+      "checkpoint": "/yh/study/uav-sat/vAll_weight/v43_90K_MLE_3p1893/model.pt",
+      "current_GT_input": false,
+      "final_grid": 5,
+      "previous_information_dim": 5
+    },
+    "agrees_with_original_metrics_tolerance": 1e-09,
+    "short_training_smoke": {
+      "complete": true,
+      "smoke": true,
+      "version": "test-trained"
+    },
+    "smoke_data_usage": {
+      "base_split_audit": {
+        "observations": {
+          "train": 256,
+          "val": 128,
+          "test": 161
+        },
+        "unique_images": {
+          "train": 256,
+          "val": 64,
+          "test": 161
+        },
+        "SHA256_overlap": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "version": "test-trained",
+      "base_Train_N": 256,
+      "training_sequences": 2,
+      "training_observations": 72,
+      "Test_training_N": 36,
+      "Test_replay_repetitions": 1,
+      "Test_N": 161,
+      "source_SHA256": "57f1abcf6662e2034c18f6f107166509355e4626177367adcf259cd883a42159",
+      "smoke": true
+    }
+  },
+  "checks": {
+    "all_python_parsed": true,
+    "README_weight_hashes_checked": true,
+    "full_from_ImageNet_training_rerun_this_turn": false,
+    "recorded_final_stage_full_training_rerun_this_turn": false,
+    "recorded_stage_short_training_smoke_only": true
+  }
+}

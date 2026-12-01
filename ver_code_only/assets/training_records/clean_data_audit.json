@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "verified_Taipei": "2026-11-30T22:02:14.111248+08:00",
+  "Train_N": 55423,
+  "Train_sequences": 505,
+  "Train_unique_images": 55317,
+  "Val_scored_N": 1024,
+  "Test_N": 1482,
+  "visual_pretrain_unique_images": 80273,
+  "Train_Test_content_overlap_N": 0,
+  "visual_pretrain_Test_content_overlap_N": 0,
+  "all_Val_Test_content_overlap_N": 0,
+  "Train_scored_Val_content_overlap_N": 0,
+  "source_prior_Test_training_influence": false,
+  "source_checkpoint_SHA256": "4bbc434b83d13f6c9f8130e9d570a609f0a3d263b034caaedf60634abd43bb40",
+  "data_train_SHA256": "80b7ed55a1686855bf40acfa74881b186f67d4455d2c5fcb2c8372a6a811d4a3",
+  "data_test_SHA256": "870587768627044003a7706c431814cabcb356726b673c129b3a2fc79f2396b9",
+  "static_start_and_waypoints_provided": true,
+  "Test_used_for_checkpoint_selection": false,
+  "levels": {
+    "0": {
+      "file": "/yh/study/uav-sat/v43/experiments/clean_restart_20261130/data/train.pt",
+      "Train_N": 55423,
+      "Train_sequences": 505,
+      "Test_identities_in_Train_N": 0,
+      "Train_scored_Val_Test_SHA256_overlap_N": 0,
+      "training_data_SHA256": "80b7ed55a1686855bf40acfa74881b186f67d4455d2c5fcb2c8372a6a811d4a3"
+    }
+  }
+}

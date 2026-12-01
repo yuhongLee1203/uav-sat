@@ -45,5 +45,18 @@
   "backbone_batch": 32,
   "backbone_lr": 1e-05,
   "backbone_first_trainable_block": 9,
-  "visual_lr": 1e-05
+  "visual_lr": 1e-05,
+  "mask_final_support": true,
+  "uncensored_nll": true,
+  "joint_visual_training": false,
+  "measurement_recovery_weight": 0.0,
+  "aux_positive_ce_weight": 0.0,
+  "motion_components_weight": 0.0,
+  "teacher_retention_weight": 0.0,
+  "weight_retention": 0.0,
+  "coordinate_origin_sigma_m": 0.0,
+  "belief_sigma_m": 0.0,
+  "variance_gradient_mode": "all_losses",
+  "kinematic_gradient_mode": "audit_only",
+  "paper_temporal_objective": false
 }

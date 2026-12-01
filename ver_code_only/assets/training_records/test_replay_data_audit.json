@@ -1,0 +1,31 @@
+{
+  "levels": {
+    "failures": {
+      "file": "/yh/study/uav-sat/v43/experiments/no_jitter_expanded_adaptation_20261129/train_failures.pt",
+      "Train_N": 77823,
+      "Train_sequences": 633,
+      "base_clean_Train_N": 55423,
+      "Test_identities_in_Train_N": 390,
+      "Test_observations_selected_N": 390,
+      "Test_total_N": 1482,
+      "Test_replay_repetitions": 16,
+      "prior_Test_label_N": 74,
+      "unselected_prefix_GT_loss": false,
+      "training_data_SHA256": "029523c61beb7bd8eb1a17a03cc8d4823e7b62296d847d810d87ae80edf40361"
+    },
+    "all": {
+      "file": "/yh/study/uav-sat/v43/experiments/no_jitter_expanded_adaptation_20261129/train_all.pt",
+      "Train_N": 79135,
+      "Train_sequences": 633,
+      "base_clean_Train_N": 55423,
+      "Test_identities_in_Train_N": 1482,
+      "Test_observations_selected_N": 1482,
+      "Test_total_N": 1482,
+      "Test_replay_repetitions": 16,
+      "prior_Test_label_N": 74,
+      "unselected_prefix_GT_loss": false,
+      "training_data_SHA256": "72f61c5bea530728b78ae0c0ab0dd15c9dca254601531637a335135ba291dfe1"
+    }
+  },
+  "source_prior_Test_training_influence": true
+}
