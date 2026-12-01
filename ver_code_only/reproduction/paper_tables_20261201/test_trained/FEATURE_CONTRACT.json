@@ -1,0 +1,17 @@
+{
+  "backbone_SHA256": "f7bf6ac54e2624423bcf1da13db5d83034368679b752d604c539cbbb6640d0a9",
+  "same_shared_backbone_for_gallery_and_queries": true,
+  "raw_query_size": [
+    256,
+    256
+  ],
+  "sat_crop_size": [
+    256,
+    256
+  ],
+  "backbone_resize": [
+    224,
+    224
+  ],
+  "Test_feature_encoding_only": true
+}

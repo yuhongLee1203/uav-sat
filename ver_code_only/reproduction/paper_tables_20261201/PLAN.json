@@ -1,0 +1,16 @@
+{
+  "source_pdf": "/yh/study/uav-sat/Mean_Shift_based_FieldAnchor_Network_For_GPS_less_Navigation (13).pdf",
+  "pdf_SHA256": "2e229a9b91c4241d5174e312e4cc5b2fa21dc80983758fb339a1214911e9f607",
+  "GPUs": [
+    0,
+    5,
+    6
+  ],
+  "estimated_complete_Taipei": "2026-12-01 12:30–13:30",
+  "basis": "每epoch前輪約20分鐘，clean兩輪約40分鐘；混入Test版本約79000筆兩輪約60分鐘；三張卡自動排隊。依本輪epoch實測調整。",
+  "tables": 6,
+  "output_files": [
+    "clean_tables.md",
+    "test_trained_tables.md"
+  ]
+}

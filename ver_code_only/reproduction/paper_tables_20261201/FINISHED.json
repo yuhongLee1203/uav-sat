@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "completed": {
+    "test_trained/inference": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T10:56:36.409661+08:00"
+    },
+    "clean/inference": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T10:56:38.378550+08:00"
+    },
+    "clean/frames1": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T11:27:23.986407+08:00"
+    },
+    "clean/frames2": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T11:29:30.093799+08:00"
+    },
+    "test_trained/frames1": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T11:42:58.181624+08:00"
+    },
+    "test_trained/frames2": {
+      "status": "complete",
+      "finished_Taipei": "2026-12-01T12:14:22.972606+08:00"
+    }
+  },
+  "finished_Taipei": "2026-12-01T12:14:33.049753+08:00"
+}

@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "smoke": false,
+  "Val_MLE_m": 14.212317842073872,
+  "Val_selection_score": 1.0194155859318994,
+  "Val_components": {
+    "short": 6.567834676872742,
+    "context": 21.856801007275003,
+    "combined": 14.212317842073872,
+    "counts": {
+      "short": 512,
+      "context": 512
+    },
+    "stage_MLE_m": {
+      "first_MS": 14.973604373140235,
+      "corrected_measurement": 14.84250240603794,
+      "Kalman_posterior": 14.904758015538135,
+      "final_MS": 14.212317842073872
+    },
+    "above15_N": 229,
+    "selection_score": 1.0194155859318994
+  },
+  "N": 1482,
+  "MLE_m": 3.2537847763636245,
+  "LSR3_pct": 58.36707152496626,
+  "LSR15_pct": 99.46018893387314,
+  "Train_Test_identity_overlap_N": 1482,
+  "Train_N": 79135,
+  "prior_Test_training_influence": true,
+  "selected_stage": "temporal",
+  "selected_epoch": 2,
+  "Test_current_GT_used": false,
+  "inference_speed_cap": false,
+  "GT_canaries": [
+    {
+      "route": "citya/test_01",
+      "N": 161,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 161,
+        "Kalman": 161,
+        "FinalMS": 161
+      }
+    },
+    {
+      "route": "citya/test_02",
+      "N": 219,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 219,
+        "Kalman": 219,
+        "FinalMS": 219
+      }
+    },
+    {
+      "route": "cityb/test_01",
+      "N": 146,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 146,
+        "Kalman": 146,
+        "FinalMS": 146
+      }
+    },
+    {
+      "route": "cityb/test_02",
+      "N": 171,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 171,
+        "Kalman": 171,
+        "FinalMS": 171
+      }
+    },
+    {
+      "route": "cityc/test_01",
+      "N": 148,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 148,
+        "Kalman": 148,
+        "FinalMS": 148
+      }
+    },
+    {
+      "route": "cityc/test_02",
+      "N": 226,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 226,
+        "Kalman": 226,
+        "FinalMS": 226
+      }
+    },
+    {
+      "route": "cityd/test_01",
+      "N": 150,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 150,
+        "Kalman": 150,
+        "FinalMS": 150
+      }
+    },
+    {
+      "route": "cityd/test_02",
+      "N": 261,
+      "forbidden_GT_not_accessed": true,
+      "delta": 0.0,
+      "active_counts": {
+        "GRU": 261,
+        "Kalman": 261,
+        "FinalMS": 261
+      }
+    }
+  ],
+  "elapsed_s": 2794.149381875992
+}

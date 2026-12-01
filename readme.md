@@ -22,3 +22,5 @@
 - [論文表格結果目錄](ver_code_only/reproduction/paper_tables_20261201/README.md)
 
 [權重下載（Dropbox）](https://reurl.cc/nxQKNe)。GitHub不包含權重、影像與大型特徵快取。6.28m權重及最後微調起點為後來新增整理檔案，舊Dropbox壓縮檔可能沒有，檔案需求見操作手冊。
+
+[v43 兩份權重的六張論文實驗表格](ver_code_only/reproduction/paper_tables_20261201/README.md)（含逐幀原始數據與訓練紀錄，顯示兩位小數）。
