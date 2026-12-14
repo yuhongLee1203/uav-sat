@@ -1,11 +1,5 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
-data/
-runs/
 *.pt
 *.pth
-*.ckpt
-*.onnx
-*.npz
-*.npy

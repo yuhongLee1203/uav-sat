@@ -1,0 +1,17 @@
+{
+  "N": 1482,
+  "MLE_m": 6.7590081337810695,
+  "LSR3_pct": 17.94871794871795,
+  "LSR15_pct": 95.00674763832659,
+  "settings": {
+    "use_gru": false,
+    "use_kalman": false,
+    "use_refine": false
+  },
+  "seconds": 11.10396957397461,
+  "current_GT_input": false,
+  "checkpoint": "v43_90K_TrainOnly_MLE_5p0905/model.pt",
+  "IT_ms": 9.34372858886244,
+  "final_IT_ms": 0.012988666609182195,
+  "timing_N": 472
+}

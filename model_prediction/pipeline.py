@@ -73,109 +73,48 @@ def build_manifest(dataset, output, manifest_file=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--dataset-root', required=True)
-    parser.add_argument('--output', required=True)
-    parser.add_argument('--gpu', type=int, default=0)
-    parser.add_argument('--manifest-file', help='自行編輯的可攜式資料清單JSON；預設使用附帶清單')
-    args = parser.parse_args()
-    os.environ['CUDA_VISIBLE_DEVICES'] = str(args.gpu)
-    os.environ.setdefault('OMP_NUM_THREADS', '1')
-    os.environ.setdefault('MKL_NUM_THREADS', '1')
-    os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
-    import torch
-    if not torch.cuda.is_available():
-        raise RuntimeError('找不到指定的 CUDA GPU；請確認 NVIDIA 驅動、PyTorch 與 --gpu 編號')
-    package = Path(__file__).resolve().parent
-    dataset = Path(args.dataset_root).resolve()
-    output = Path(args.output).resolve()
-    if not dataset.is_dir():
-        raise FileNotFoundError('找不到資料集目錄：' + str(dataset))
-    if output == dataset or dataset in output.parents:
-        raise ValueError('輸出資料夾請放在資料集外，避免修改原始資料')
-    output.mkdir(parents=True, exist_ok=True)
-    lock = (output / 'pipeline.lock').open('a')
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    signature = hashlib.sha256()
-    for path in sorted(package.glob('*.py')) + [package / 'config.json', package / 'requirements.txt', package / 'assets/dataset_manifest.json.gz']:
-        signature.update(path.name.encode())
-        signature.update(path.read_bytes())
-    if args.manifest_file:
-        signature.update(Path(args.manifest_file).read_bytes())
-    identity = dict(code_and_data_SHA256=signature.hexdigest(), dataset_root=str(dataset))
-    contract = output / 'pipeline_contract.json'
-    if contract.exists() and json.loads(contract.read_text()) != identity:
-        raise ValueError('輸出資料夾包含不同程式／資料設定；請指定新的 --output')
-    save(contract, identity)
-    os.environ['TORCH_HOME'] = str(output / 'torch_cache')
-    stages = output / 'stages'
-    stages.mkdir(exist_ok=True)
-    started = time.time()
-
-    required = {
-        '01_dataset': ['manifest.json', 'dataset_check.json'],
-        '02_initialize': ['initial.pt'],
-        '03_visual_training': ['visual.pt', 'visual.pt.json'],
-        '04_feature_cache': ['cache/feature_contract.json', 'cache/backbone.pt'] +
-            ['cache/' + name + '.pt' for name in ['train', 'val', 'test', 'citya_gallery', 'cityb_gallery', 'cityc_gallery', 'cityd_gallery']],
-        '05_temporal_training': ['train/best.pt', 'train/finished.json'],
-        '06_val': ['val/metrics.json', 'val/per_frame.csv'],
-        '07_test': ['test/metrics.json', 'test/per_frame.csv'],
-    }
-
-    def step(name, script=None, arguments=None):
-        marker = stages / (name + '.json')
-        if marker.exists() and json.loads(marker.read_text()).get('complete') and all((output / name).is_file() for name in required[name]):
-            print('已完成，略過：' + name, flush=True)
-            return
-        save(output / 'status.json', dict(stage=name, complete=False, elapsed_s=time.time() - started))
-        print('開始：' + name, flush=True)
-        if script is None:
-            build_manifest(dataset, output, args.manifest_file)
+    parser=argparse.ArgumentParser(description='準備資料快取，接續指定來源權重訓練，最後測試完整Test。')
+    parser.add_argument('--dataset-root',required=True)
+    parser.add_argument('--checkpoint',required=True,help='訓練使用reproduction_start.pt；僅測試使用model.pt')
+    parser.add_argument('--output',required=True)
+    parser.add_argument('--gpu',type=int,default=0)
+    parser.add_argument('--evaluate-only',action='store_true')
+    args=parser.parse_args()
+    os.environ['CUDA_VISIBLE_DEVICES']=str(args.gpu)
+    for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:os.environ.setdefault(key,'1')
+    package=Path(__file__).resolve().parent
+    out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
+    lock=(out/'pipeline.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    checkpoint=Path(args.checkpoint).resolve()
+    if not checkpoint.is_file():raise FileNotFoundError(checkpoint)
+    fingerprint=hashlib.sha256()
+    for path in sorted(package.glob('*.py'))+[package/'config.json',package/'assets/dataset_manifest.json.gz',checkpoint]:
+        fingerprint.update(path.name.encode());fingerprint.update(path.read_bytes())
+    contract=dict(code_manifest_checkpoint_SHA256=fingerprint.hexdigest(),dataset_root=str(Path(args.dataset_root).resolve()),evaluate_only=args.evaluate_only)
+    contract_path=out/'pipeline_contract.json'
+    if contract_path.exists() and json.loads(contract_path.read_text())!=contract:raise ValueError('輸出目錄屬於另一份程式／權重／資料；請換新output')
+    save(contract_path,contract)
+    def stage(name,script=None,arguments=None):
+        done=out/(name+'.done.json')
+        if done.exists():print('已完成，略過：'+name,flush=True);return
+        print('開始：'+name,flush=True)
+        if script is None:build_manifest(Path(args.dataset_root).resolve(),out)
         else:
-            command = [sys.executable, '-u', str(package / script)] + arguments
-            save(stages / (name + '_command.json'), dict(command=command))
-            with (stages / (name + '.log')).open('w') as log:
-                proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                        text=True, bufsize=1, cwd=str(package))
-                for line in proc.stdout:
-                    print(line, end='', flush=True)
-                    log.write(line)
-                    log.flush()
-                code = proc.wait()
-            if code:
-                raise RuntimeError('%s 執行失敗（exit %s），請查看 %s' % (name, code, stages / (name + '.log')))
-        save(marker, dict(complete=True))
+            cmd=[sys.executable,'-u',str(package/script)]+arguments
+            save(out/(name+'_command.json'),dict(command=cmd))
+            with (out/(name+'.log')).open('w') as log:
+                child=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,cwd=package)
+                for line in child.stdout:print(line,end='',flush=True);log.write(line);log.flush()
+                if child.wait():raise RuntimeError(name+'失敗，請查看對應log')
+        save(done,dict(complete=True))
+    stage('01_manifest')
+    stage('02_cache','prepare.py',['--manifest',str(out/'manifest.json'),'--checkpoint',str(checkpoint),'--output',str(out/'cache')])
+    tested=checkpoint
+    if not args.evaluate_only:
+        stage('03_train','train.py',['--data-dir',str(out/'cache'),'--checkpoint',str(checkpoint),'--output',str(out/'train')])
+        tested=out/'train/latest.pt'
+    stage('04_test','test.py',['--data-dir',str(out/'cache'),'--checkpoint',str(tested),'--output',str(out/'test')])
+    save(out/'finished.json',dict(complete=True,test_checkpoint=str(tested),Test=json.loads((out/'test/metrics.json').read_text())))
+    print('完整Test結果：'+str(out/'test/metrics.json'),flush=True)
 
-    try:
-        step('01_dataset')
-        step('02_initialize', 'initialize.py', ['--output', str(output / 'initial.pt')])
-        step('03_visual_training', 'finetune_backbone.py', ['--manifest', str(output / 'manifest.json'),
-             '--checkpoint', str(output / 'initial.pt'), '--output', str(output / 'visual.pt'), '--device', 'cuda'])
-        step('04_feature_cache', 'prepare.py', ['--manifest', str(output / 'manifest.json'),
-             '--checkpoint', str(output / 'visual.pt'), '--output', str(output / 'cache'), '--device', 'cuda'])
-        step('05_temporal_training', 'train.py', ['--data-dir', str(output / 'cache'),
-             '--checkpoint', str(output / 'visual.pt'), '--output', str(output / 'train'), '--device', 'cuda'])
-        for split, index in [('val', '06'), ('test', '07')]:
-            step(index + '_' + split, 'validate.py' if split == 'val' else 'test.py',
-                 ['--data-dir', str(output / 'cache'), '--checkpoint', str(output / 'train/best.pt'),
-                  '--output', str(output / split), '--device', 'cuda'])
-        val = json.loads((output / 'val/metrics.json').read_text())
-        test = json.loads((output / 'test/metrics.json').read_text())
-        expected = json.loads((output / 'dataset_check.json').read_text())['counts']
-        for row in [val, test]:
-            if row['N'] != expected[row['split']]['scored_observations']:
-                raise AssertionError('評估觀測數與附帶資料清單不一致')
-        with (output / 'results.md').open('w') as stream:
-            stream.write('| Split | N | LSR@3 (%) | LSR@15 (%) | MLE (m) |\n|---|---:|---:|---:|---:|\n')
-            for row in [val, test]:
-                stream.write('|%s|%d|%.2f|%.2f|%.4f|\n' % (row['split'], row['N'], row['LSR3_pct'], row['LSR15_pct'], row['MLE_m']))
-        save(output / 'status.json', dict(stage='complete', complete=True, elapsed_s=time.time() - started))
-        print('訓練／驗證／測試全部完成：' + str(output / 'results.md'), flush=True)
-    except BaseException as error:
-        save(output / 'failure.json', dict(error=str(error), elapsed_s=time.time() - started))
-        raise
-
-
-if __name__ == '__main__':
-    main()
+if __name__=='__main__':main()

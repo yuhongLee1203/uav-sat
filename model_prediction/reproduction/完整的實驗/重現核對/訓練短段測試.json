@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "smoke": true,
+  "seconds": 8.181612491607666,
+  "release_checkpoint": "latest.pt",
+  "best_Val_MLE_m": 5.324500477540201
+}

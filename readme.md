@@ -1,41 +1,28 @@
-# UAV–Satellite 定位：程式、使用方式與實驗結果
+# UAV–Satellite 定位：程式與完整實驗
 
-| 我想做什麼 | 直接點這裡 |
-|---|---|
-| 在新主機安裝、準備資料和權重 | [使用手冊](model_prediction/README.md#setup) |
-| 用保存模型測試完整資料 | [測試步驟](model_prediction/README.md#saved-test) |
-| 從頭跑完整訓練、驗證與測試 | [一個指令開始訓練](model_prediction/README.md#full-training) |
-| 調學習率、訓練輪數、loss或輸入資料 | [設定改哪裡](model_prediction/README.md#settings)／[加入新路線](model_prediction/README.md#change-data) |
-| 看目前兩份模型的成績與所有消融 | **[模型成績與消融合併比較](model_prediction/reproduction/完整的實驗/模型成績與消融比較.md)** |
-| 查四組保存權重與原始測試結果 | [完整重測結果](model_prediction/reproduction/20261201/RESULTS.md) |
+目前`model_prediction`已更新為5.09m模型的程式、實際訓練資料清單與消融結果。
+
+| Test資料 | LSR@3 (%) ↑ | LSR@15 (%) ↑ | MLE (m) ↓ |
+|---|---:|---:|---:|
+| 8條路徑、1,482筆 | 28.41 | 98.65 | 5.09 |
+
+Train與Test影像分開。此列使用原保存快取；從原圖重建FP16快取的完整重測為5.10m，見[重現核對](model_prediction/reproduction/完整的實驗/重現核對/README.md)。
 
 <a id="results"></a>
-## 成績與完整實驗
 
-**固定入口：[github.com/yuhongLee1203/uav-sat#results](https://github.com/yuhongLee1203/uav-sat#results)。** 查表格或執行方式都從這裡進入。
-
-| 你要找什麼 | 連結 |
+| 想做什麼 | 入口 |
 |---|---|
-| 兩份模型的成績與消融合併比較 | [模型成績與消融比較](model_prediction/reproduction/完整的實驗/模型成績與消融比較.md) |
-| 各個實驗怎麼執行 | [實驗對應與執行方式](model_prediction/reproduction/完整的實驗/實驗對應與執行方式.md) |
-| 表格、來源與執行紀錄目錄 | [完整的實驗](model_prediction/reproduction/完整的實驗/README.md) |
-| 安裝、訓練、測試及調參 | [使用手冊](model_prediction/README.md) |
+| 安裝、下載權重、測試、訓練、調整設定 | [完整使用手冊](model_prediction/README.md) |
+| 看完整測試與全部消融表 | [36組推論、14項分析表](model_prediction/reproduction/完整的實驗/完整消融實驗.md) |
+| 查逐幀結果與執行時間 | [原始實驗結果](model_prediction/reproduction/完整的實驗/原始結果/) |
+| 確認waypoint與Train／Val／Test數量 | [資料處理說明](model_prediction/README.md#data-protocol) |
 
-## 目前保存的模型成績
+[模型權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。本次新權重包名稱為`v43_90K_TrainOnly_MLE_5p0905.zip`，需另行放入下載位置；GitHub不保存大型權重。
 
-| 訓練條件 | MLE (m) ↓ | LSR@3 (%) ↑ | LSR@15 (%) ↑ |
-|---|---:|---:|---:|
-| Train／Test分開 | 6.28 | 21.46 | 95.34 |
-| Test曾參與訓練 | 3.19 | 58.77 | 99.53 |
-
-3.19m權重實際用過全部1,482筆Test訓練；兩份模型推論均使用影像、已知起點及固定waypoint，逐幀標註座標在輸出後計算誤差。兩份結果的差別與消融表都在上方同一份比較檔中。
-
-[模型權重下載（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。GitHub放程式、資料清單、waypoint及實驗紀錄；權重、原始影像與大型快取另外準備。測試使用 `model.pt`；重跑最後微調另需 `reproduction_start.pt`，檔名與放置位置見使用手冊。
-
-## 三個程式資料夾做什麼
-
-| 資料夾 | 用途 |
+| 資料夾 | 內容 |
 |---|---|
-| [model_prediction](model_prediction/README.md) | 由模型輸出定位結果的程式；包含Train／Test分開與Test參與訓練兩種資料條件，操作入口在此。 |
-| [v39_otherdata](v39_otherdata/README.md) | Bearing-UAV-90K歷史參考輔助版本。 |
-| [v39_DirectFinalMS](v39_DirectFinalMS/README.md) | 嘉義資料集歷史參考輔助版本。 |
+| [model_prediction](model_prediction/README.md) | 目前5.09m模型、實際資料清單、訓練與推論，以及完整消融實驗 |
+| [v39_otherdata](v39_otherdata/README.md) | Bearing-UAV-90K歷史參考輔助版本 |
+| [v39_DirectFinalMS](v39_DirectFinalMS/README.md) | 嘉義資料集歷史參考輔助版本 |
+
+歷史版本與舊表格仍可從Git提交紀錄查閱；本入口不將不同模型的結果混成同一張新表。

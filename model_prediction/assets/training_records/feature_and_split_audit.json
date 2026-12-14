@@ -1,0 +1,38 @@
+{
+  "image_and_feature_parity": {
+    "citya": {
+      "query_max_feature_difference": 0.0023663341999053955,
+      "gallery_max_feature_difference": 0.0032047033309936523
+    },
+    "cityb": {
+      "query_max_feature_difference": 0.0028017759323120117,
+      "gallery_max_feature_difference": 0.00231778621673584
+    },
+    "cityc": {
+      "query_max_feature_difference": 0.002023458480834961,
+      "gallery_max_feature_difference": 0.0023284554481506348
+    },
+    "cityd": {
+      "query_max_feature_difference": 0.0035983920097351074,
+      "gallery_max_feature_difference": 0.002405881881713867
+    }
+  },
+  "split_audit": {
+    "observations": {
+      "train": 58278,
+      "val": 1024,
+      "test": 1482
+    },
+    "unique_images": {
+      "train": 80273,
+      "val": 512,
+      "test": 1482
+    },
+    "SHA256_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "backbone_SHA256": "f7bf6ac54e2624423bcf1da13db5d83034368679b752d604c539cbbb6640d0a9"
+}

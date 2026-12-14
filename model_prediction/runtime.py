@@ -70,6 +70,7 @@ def load_models(checkpoint, data_dir, device):
     cfg = dict(payload['cfg'])
     memory = PaperMemory(cfg['initial_speed']).to(device)
     memory.load_state_dict(payload['memory'])
+    memory.frame_window = payload.get("frame_window", 3)
     memory.eval()
     visuals, galleries = {}, {}
     for city, weights in payload['visual'].items():

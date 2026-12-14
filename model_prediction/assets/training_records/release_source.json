@@ -1,0 +1,46 @@
+{
+  "source": "/yh/study/uav-sat/v43/experiments/continuous_optimization_20261212/continuous_joint_radial/latest.pt",
+  "source_SHA256": "87690ab5ad92b6fed909f5f3fa601da7e9814c8d17f2191e8ca2c6eb99aefab8",
+  "model_SHA256": "63d713b9f1abcbe4da48b1756ae096385d63e773367f029b8547ef3a674bfc31",
+  "reproduction_start_SHA256": "1f0cb70368a8d86dad721c59b984e59f2c5f81c942a4e8d2da6da357d6a3a271",
+  "manifest": {
+    "train": {
+      "routes": 229,
+      "observations": 58278,
+      "scored_observations": 58278
+    },
+    "val": {
+      "routes": 16,
+      "observations": 1920,
+      "scored_observations": 1024
+    },
+    "test": {
+      "routes": 8,
+      "observations": 1482,
+      "scored_observations": 1482
+    },
+    "visual_train_N": 80273,
+    "required_files_N": 82271,
+    "manifest_SHA256": "d7e2a307eee1b91211647cfcc5e0da96af4937c76400224692985e6a03818f6d",
+    "waypoint_points": 26583,
+    "candidate_centers": {
+      "citya": 47961,
+      "cityb": 47961,
+      "cityc": 47961,
+      "cityd": 47961
+    }
+  },
+  "metrics": {
+    "N": 1482,
+    "MLE_m": 5.090521765973421,
+    "LSR3_pct": 28.40755735492578,
+    "LSR15_pct": 98.65047233468286,
+    "checkpoint": "/yh/study/uav-sat/v43/experiments/continuous_optimization_20261212/continuous_joint_radial/latest.pt",
+    "checkpoint_SHA256": "87690ab5ad92b6fed909f5f3fa601da7e9814c8d17f2191e8ca2c6eb99aefab8",
+    "epoch": 6,
+    "GT_forbidden_in_forward": true,
+    "checkpoint_selection": "Fixed last epoch diagnostic; does not replace selected checkpoint",
+    "Train_Test_identity_overlap_N": 0
+  },
+  "checkpoint_policy": "fixed final epoch; chosen for this release after Test inspection"
+}

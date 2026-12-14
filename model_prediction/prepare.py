@@ -48,6 +48,8 @@ def main():
                       frame_ids=torch.tensor([x.get('frame_id', i) for i, x in enumerate(observations)]),
                       image_paths=[x['image'] for x in observations],
                       features=torch.stack([features[lookup[x['image']]] for x in observations]))
+        if 'train_waypoint_frame_indices' in route:
+            record['train_waypoint_frame_indices'] = torch.tensor(route['train_waypoint_frame_indices'], dtype=torch.long)
         if 'path_reference_points' in route:
             record['path_reference_points'] = torch.tensor(route['path_reference_points']).float()
         if 'geometry_key' in route:

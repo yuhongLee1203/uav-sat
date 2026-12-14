@@ -20,6 +20,9 @@ class PaperMemory(nn.Module):
   for h in [self.correction,self.motion,self.heading]:nn.init.normal_(h[-1].weight,std=.001);nn.init.zeros_(h[-1].bias)
   with torch.no_grad():self.motion[-1].bias[0]=initial_speed;self.variance[-1].bias.fill_(16.)
  def forward(self,u,u1,u2,sat_context,visual_xy,previous5,hidden):
+  window=getattr(self,'frame_window',3)
+  if window==1:u1=u2=u
+  elif window==2:u2=u1
   inputs=[(u+u1+u2)/3,u-u1,u-2*u1+u2,sat_context,visual_xy,previous5]
   e=torch.cat([p(x) for p,x in zip(self.projectors,inputs)],dim=-1);h=self.gru(e,hidden)
   delta=self.correction(h);var=F.softplus(self.variance(h))+1e-5;motion=self.motion(h);heading=self.heading(h)
@@ -40,7 +43,9 @@ class CovarianceKalman:
   xi=torch.cat([state[:2]+step,velocity])-self.F@state
   return self.F@state+xi,self.F@P@self.F.T+self.Q
  def update(self,predicted,P,measurement,variance):
-  R=torch.diag(variance);S=self.H@P@self.H.T+R;K=torch.linalg.solve(S,(P@self.H.T).T).T;post=predicted+K@(measurement-self.H@predicted);A=self.I-K@self.H;cov=A@P@A.T+K@R@K.T
+  R=torch.diag(variance);S=self.H@P@self.H.T+R;K=torch.linalg.solve(S,(P@self.H.T).T).T
+  if getattr(self,'fixed_position_gain',None) is not None:K=K.clone();K[:2]=torch.eye(2,device=K.device)*self.fixed_position_gain
+  post=predicted+K@(measurement-self.H@predicted);A=self.I-K@self.H;cov=A@P@A.T+K@R@K.T
   return post,(cov+cov.T)/2,K
 
 class FrozenBackbone(nn.Module):

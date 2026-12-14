@@ -1,0 +1,278 @@
+[
+  {
+    "epoch": 1,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.014292494656141,
+      "context": 10.723611416475407,
+      "combined": 7.868951955565774,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 8.531237104449975,
+        "corrected_measurement": 8.523899271898742,
+        "Kalman_posterior": 7.8988810878362,
+        "final_MS": 7.868951955565774
+      },
+      "above15_N": 91,
+      "city_MLE_m": {
+        "citya": 8.671725676308382,
+        "cityb": 4.163743909951562,
+        "cityc": 14.398646249955622,
+        "cityd": 4.241691986047528
+      },
+      "selection_score": 1.4388355480333646
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 452.0,
+    "optimizer_step_max": 1823.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "epoch": 2,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.208992869907123,
+      "context": 12.925582446594156,
+      "combined": 9.067287658250638,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 9.69329222247007,
+        "corrected_measurement": 9.689450938840219,
+        "Kalman_posterior": 9.194792355853078,
+        "final_MS": 9.067287658250638
+      },
+      "above15_N": 128,
+      "city_MLE_m": {
+        "citya": 13.081488270759436,
+        "cityb": 4.224500201178723,
+        "cityc": 14.269839942505266,
+        "cityd": 4.693322218559128
+      },
+      "selection_score": 1.6579508784149382
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 904.0,
+    "optimizer_step_max": 3646.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "epoch": 3,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.197262235807652,
+      "context": 12.953939592598104,
+      "combined": 9.075600914202878,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 9.68466573471697,
+        "corrected_measurement": 9.681034238127108,
+        "Kalman_posterior": 9.177107513748332,
+        "final_MS": 9.075600914202878
+      },
+      "above15_N": 129,
+      "city_MLE_m": {
+        "citya": 13.151329114260285,
+        "cityb": 4.208878092454217,
+        "cityc": 14.34044700103997,
+        "cityd": 4.6017494490570385
+      },
+      "selection_score": 1.6594709548179365
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 1356.0,
+    "optimizer_step_max": 5469.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "epoch": 4,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.194452332585759,
+      "context": 18.001251280584682,
+      "combined": 11.59785180658522,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 12.244342358274407,
+        "corrected_measurement": 12.238794885067094,
+        "Kalman_posterior": 11.77911701982353,
+        "final_MS": 11.59785180658522
+      },
+      "above15_N": 130,
+      "city_MLE_m": {
+        "citya": 23.381148551641843,
+        "cityb": 4.299642358586074,
+        "cityc": 14.107783684719255,
+        "cityd": 4.602832631393709
+      },
+      "selection_score": 2.120663787803998
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 1808.0,
+    "optimizer_step_max": 7292.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "epoch": 5,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.215277402495728,
+      "context": 16.452109459597317,
+      "combined": 10.833693431046523,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 11.44858728252633,
+        "corrected_measurement": 11.441653333871443,
+        "Kalman_posterior": 11.022932535110176,
+        "final_MS": 10.833693431046523
+      },
+      "above15_N": 122,
+      "city_MLE_m": {
+        "citya": 23.313411872043652,
+        "cityb": 4.188949069664613,
+        "cityc": 11.213985782070283,
+        "cityd": 4.618427000407541
+      },
+      "selection_score": 1.9809376538459909
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 2260.0,
+    "optimizer_step_max": 9115.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  },
+  {
+    "epoch": 6,
+    "where": "epoch_end",
+    "observations": 58278,
+    "current_Val": {
+      "short": 5.187759443953616,
+      "context": 14.069660489655153,
+      "combined": 9.628709966804385,
+      "counts": {
+        "short": 512,
+        "context": 512
+      },
+      "stage_MLE_m": {
+        "first_MS": 10.284218124514464,
+        "corrected_measurement": 10.277381044202667,
+        "Kalman_posterior": 9.93500766367633,
+        "final_MS": 9.628709966804385
+      },
+      "above15_N": 120,
+      "city_MLE_m": {
+        "citya": 18.424877549791333,
+        "cityb": 4.336904798682138,
+        "cityc": 11.107746934978557,
+        "cityd": 4.645310583765511
+      },
+      "selection_score": 1.7606067822211275
+    },
+    "best_Val_score": 1.0,
+    "saved_improvement": false,
+    "training_weights_restored": false,
+    "optimizer_restarted": false,
+    "optimizer_step_min": 2712.0,
+    "optimizer_step_max": 10938.0,
+    "learning_rates": [
+      3e-06,
+      3e-06,
+      3e-06,
+      3e-07,
+      3e-06,
+      3e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+    ]
+  }
+]

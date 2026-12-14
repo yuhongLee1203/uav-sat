@@ -1,117 +1,40 @@
-"""固定流程：接續共享視覺訓練後的權重，訓練完整時序模型。"""
+"""完整模型續訓：保留連續optimizer，以固定最後epoch與Val最佳各自存檔。"""
 from pathlib import Path
-import argparse
-import json
-import random
-import time
+import argparse,json,random,time
 import numpy as np
 import torch
+from runtime import load_models,evaluate,metrics,save_json,state_dict
+from engine import rollout
 from data import audit_cached_splits
-from engine import Gallery, rollout
-from model import PaperMemory, VisualHeads
-from runtime import evaluate, metrics, save_json, state_dict, state_hash
-
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data-dir', required=True)
-    parser.add_argument('--checkpoint', required=True)
-    parser.add_argument('--output', required=True)
-    parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
-    parser.add_argument('--smoke', action='store_true', help='僅檢查短段 Train/Val 執行，不產生正式結果')
-    args = parser.parse_args()
-    torch.set_num_threads(1)
-    torch.manual_seed(2401)
-    random.seed(2401)
-    np.random.seed(2401)
-    cfg = json.loads((Path(__file__).parent / 'config.json').read_text())
-    data_dir, output = Path(args.data_dir), Path(args.output)
-    output.mkdir(parents=True, exist_ok=True)
-    save_json(output / 'split_audit.json', audit_cached_splits(data_dir))
-    train = torch.load(data_dir / 'train.pt', map_location='cpu')
-    val = torch.load(data_dir / 'val.pt', map_location='cpu')
-    if not train or not val:
-        raise ValueError('Nonempty Train and Val splits are required')
-    source = torch.load(args.checkpoint, map_location='cpu')
-    backbone = source['backbone']
-    contract = json.loads((data_dir / 'feature_contract.json').read_text())
-    if state_hash(backbone) != contract['backbone_SHA256']:
-        raise ValueError('Checkpoint backbone and cached descriptors do not match')
-    cities = sorted({route['name'].split('/')[0] for route in train})
-    memory = PaperMemory(cfg['initial_speed']).to(args.device)
-    memory.load_state_dict(source['memory'])
-    visuals, galleries = {}, {}
-    for city in cities:
-        visual = VisualHeads().to(args.device)
-        visual.load_state_dict(source['visual'][city])
-        visual.requires_grad_(False)
-        visual.eval()
-        gallery = Gallery(city, args.device, data_dir)
-        gallery.embed(visual)
-        visuals[city], galleries[city] = visual, gallery
-    temperatures = cfg['temperatures']
-    history = []
-    started = time.time()
-    anchor = None
-
-    def validation():
-        nonlocal anchor
-        groups = {}
-        for route in (val[:1] if args.smoke else val):
-            group = 'context' if 'score_mask' in route else 'short'
-            rows = evaluate(memory, visuals, galleries, [route], cfg, temperatures, args.device,
-                            limit=12 if args.smoke else None)
-            groups.setdefault(group, []).extend(rows)
-        details = {key: metrics(rows)['MLE_m'] for key, rows in groups.items()}
-        combined = metrics([row for rows in groups.values() for row in rows])['MLE_m']
-        if anchor is None:
-            anchor = dict(details)
-        score = max(details[key] / max(anchor[key], 1e-12) for key in details)
-        return score, combined, details
-
-    best, best_mle, best_details = validation()
-    selected_epoch = 0
-
-    def payload():
-        return dict(memory=state_dict(memory), visual={c: state_dict(v) for c, v in visuals.items()},
-                    backbone=backbone, backbone_feature_contract=contract, cfg=cfg,
-                    temperatures=temperatures, Val_MLE_m=best_mle, Val_selection_score=best,
-                    Val_components=best_details, Val_baseline_components=anchor,
-                    selected_epoch=selected_epoch,
-                    architecture='shared_MobileNetV3Small_576_six128_GRU256_heads2_2_4_1_prev5',
-                    Train_Test_overlap_N=0, history=history)
-
-    torch.save(payload(), output / 'best.pt')
-    optimizer = torch.optim.AdamW(memory.parameters(), lr=cfg['temporal_lr'],
-                                 weight_decay=cfg['weight_decay'])
-    stale, progress_best = 0, best
-    for epoch in range(1 if args.smoke else cfg['temporal_epochs']):
-        routes = list(train[:1] if args.smoke else train)
-        random.shuffle(routes)
-        losses = []
-        for route in routes:
-            city = route['name'].split('/')[0]
-            result = rollout(memory, visuals[city], galleries[city], route,
-                             dict(cfg, temperature=temperatures[city]), args.device,
-                             optimizer, limit=36 if args.smoke else None)
-            losses.append(result['loss'])
-        score, mle, details = validation()
-        history.append(dict(phase='temporal', epoch=epoch + 1, loss=float(np.mean(losses)),
-                            Val_MLE_m=mle, Val_selection_score=score, Val_components=details))
-        if score < best:
-            best, best_mle, best_details, selected_epoch = score, mle, details, epoch + 1
-            torch.save(payload(), output / 'best.pt')
-        torch.save(dict(payload(), memory=state_dict(memory), optimizer=optimizer.state_dict(),
-                        latest_epoch=epoch + 1), output / 'latest.pt')
-        save_json(output / 'history.json', history)
-        print(history[-1], flush=True)
-        stale = stale + 1 if score >= progress_best else 0
-        progress_best = min(progress_best, score)
-        if epoch + 1 >= cfg['early_stop_min_epochs'] and stale >= cfg['early_stop_patience']:
-            break
-    save_json(output / 'finished.json', dict(complete=True, seconds=time.time() - started,
-                                            best_Val_MLE_m=best_mle, Test_used_for_selection=False))
-
-
-if __name__ == '__main__':
-    main()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data-dir',required=True);p.add_argument('--checkpoint',required=True);p.add_argument('--output',required=True);p.add_argument('--device',default='cuda');p.add_argument('--smoke',action='store_true');p.add_argument('--frame-window',type=int,choices=[1,2,3],default=3);a=p.parse_args()
+ torch.set_num_threads(1);torch.manual_seed(2401);random.seed(2401);np.random.seed(2401)
+ D=Path(a.output);D.mkdir(parents=True,exist_ok=True);data=Path(a.data_dir);save_json(D/'split_audit.json',audit_cached_splits(data))
+ source,_,m,vs,gs=load_models(a.checkpoint,data,a.device);cfg=json.loads((Path(__file__).parent/'config.json').read_text());temps=source['temperatures'];m.frame_window=a.frame_window
+ train=torch.load(data/'train.pt',map_location='cpu');val=torch.load(data/'val.pt',map_location='cpu');history=[]
+ groups=[dict(params=getattr(m,n).parameters(),lr=cfg['variance_lr'] if n=='variance' else cfg['temporal_lr']) for n in ['projectors','gru','correction','variance','motion','heading']]
+ for v in vs.values():
+  v.requires_grad_(bool(cfg.get('joint_visual_training',True)))
+  if cfg.get('joint_visual_training',True):groups.append(dict(params=v.parameters(),lr=cfg['joint_visual_lr']))
+ optimizer=torch.optim.AdamW(groups,weight_decay=cfg['weight_decay']);cfg['joint_visual_training']=bool(cfg.get('joint_visual_training',True))
+ def validate():
+  rows=evaluate(m,vs,gs,val[:1] if a.smoke else val,cfg,temps,a.device,limit=12 if a.smoke else None);return metrics(rows)
+ def payload(epoch,result):
+  return dict(backbone=source['backbone'],backbone_feature_contract=source.get('backbone_feature_contract',{}),memory=state_dict(m),visual={c:state_dict(v) for c,v in vs.items()},cfg=cfg,temperatures=temps,epoch=epoch,frame_window=a.frame_window,Val_MLE_m=result['MLE_m'],history=history,Train_Test_overlap_N=0)
+ result=validate();best=result['MLE_m'];torch.save(payload(0,result),D/'best.pt');started=time.time()
+ for epoch in range(1,2 if a.smoke else cfg['temporal_epochs']+1):
+  bycity={c:[r for r in train if r['name'].split('/')[0]==c] for c in temps};cities=list(temps);shift=(epoch-1)%len(cities);cities=cities[shift:]+cities[:shift];order=[]
+  while any(bycity.values()):
+   for c in cities:
+    if bycity[c]:order.append(bycity[c].pop(0))
+  save_json(D/('train_order_epoch_%02d.json'%epoch),[r['name'] for r in order]);losses=[]
+  for i,r in enumerate(order[:1] if a.smoke else order):
+   city=r['name'].split('/')[0];z=rollout(m,vs[city],gs[city],r,dict(cfg,temperature=temps[city]),a.device,optimizer,limit=36 if a.smoke else None);losses.append(z['loss'])
+   save_json(D/'status.json',dict(epoch=epoch,route=i+1,total_routes=len(order),seconds=time.time()-started))
+  for c in temps:gs[c].embed(vs[c])
+  result=validate();history.append(dict(epoch=epoch,loss=float(np.mean(losses)),Val=result));current=payload(epoch,result);torch.save(current,D/'latest.pt');torch.save(dict(current,optimizer=optimizer.state_dict()),D/'resume.pt')
+  if result['MLE_m']<best:best=result['MLE_m'];torch.save(current,D/'best.pt')
+  save_json(D/'history.json',history);print(history[-1],flush=True)
+ save_json(D/'finished.json',dict(complete=True,smoke=a.smoke,seconds=time.time()-started,release_checkpoint='latest.pt',best_Val_MLE_m=best))
+if __name__=='__main__':main()
