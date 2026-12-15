@@ -34,11 +34,12 @@ class Timer:
 def summary(rows):
  e=np.array([r['IT_ms'] for r in rows]);return dict(N=len(e),mean_ms=float(e.mean()),median_ms=float(np.median(e)),p90_ms=float(np.quantile(e,.9)),p95_ms=float(np.quantile(e,.95)),std_ms=float(e.std()),FPS=float(1000/e.mean()))
 def main():
- p=argparse.ArgumentParser();p.add_argument('--checkpoint',required=True);p.add_argument('--data-dir',required=True);p.add_argument('--mode',choices=['jpeg','gpu_tensor'],default='jpeg');p.add_argument('--output',required=True);p.add_argument('--profile',action='store_true');p.add_argument('--repeat',type=int,default=1);p.add_argument('--core',action='store_true');p.add_argument('--smoke',action='store_true');p.add_argument('--cpu',type=int);p.add_argument('--only-case',choices=list(cases()));a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--checkpoint',required=True);p.add_argument('--data-dir',required=True);p.add_argument('--mode',choices=['jpeg','gpu_tensor'],default='jpeg');p.add_argument('--output',required=True);p.add_argument('--profile',action='store_true');p.add_argument('--repeat',type=int,default=1);p.add_argument('--core',action='store_true');p.add_argument('--smoke',action='store_true');p.add_argument('--cpu',type=int);p.add_argument('--only-case',choices=list(cases()));p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=1);a=p.parse_args()
+ if not 0 <= a.shard < a.shards:p.error('Require 0 <= shard < shards')
  global WEIGHT,DATA
  WEIGHT=Path(a.checkpoint);DATA=Path(a.data_dir)
  if a.cpu is not None:os.sched_setaffinity(0,{a.cpu})
- torch.set_num_threads(1);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False;torch.manual_seed(2401)
+ torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=True;torch.manual_seed(2401)
  D=Path(a.output);D.mkdir(parents=True,exist_ok=True);started=time.time();s,cfg,m,vs,gs=load_models(WEIGHT,DATA,'cuda');net=FrozenBackbone().cuda();net.network.load_state_dict(s['backbone']);net.eval();routes=torch.load(DATA/'test.pt',map_location='cpu')
  if a.smoke:routes=routes[:1]
  prep=time.time()
@@ -56,10 +57,11 @@ def main():
  if a.core:names=['full']+[n for n in names if n.startswith('components_') or n.startswith('final')]
  if a.smoke:names=['full']
  if a.only_case:names=[a.only_case]
+ names=names[a.shard::a.shards]
  warm_route={k:v for k,v in routes[0].items() if k!='gt_xy'};warm_route['gt_xy']=ForbiddenGroundTruth();warm_timer=Timer(net,a.mode,False,images);city=routes[0]['name'].split('/')[0]
  with torch.no_grad():rollout(m,vs[city],gs[city],warm_route,dict(cfg,temperature=s['temperatures'][city],_benchmark=warm_timer),'cuda',limit=12 if a.smoke else 50)
  torch.cuda.synchronize()
- report=dict(mode=a.mode,profile=a.profile,GPU=torch.cuda.get_device_name(),physical_GPU=os.getenv('CUDA_VISIBLE_DEVICES'),torch=torch.__version__,CPU_threads=1,CPU_affinity=sorted(os.sched_getaffinity(0)),precision='FP32, TF32 off, cudnn benchmark off',preparation_s=time.time()-started,route_cache_preparation_s=time.time()-prep,network_warmup=50,full_pipeline_warmup=12 if a.smoke else 50,score_frames='all1482 including route start; no per-route warmup deletion',weights_SHA256=hashlib.sha256(WEIGHT.read_bytes()).hexdigest(),gallery_cache='backbone576 and visual512 precomputed offline; fresh queryCNN once per frame',timer='synchronized CPU wall time; after initial route setup; ends after recurrent feedback and CPU final XY; diagnostic row construction/metrics/CSV excluded; setup separately recorded')
+ report=dict(shard=a.shard,shards=a.shards,mode=a.mode,profile=a.profile,GPU=torch.cuda.get_device_name(),physical_GPU=os.getenv('CUDA_VISIBLE_DEVICES'),torch=torch.__version__,CPU_threads=2,CPU_affinity=sorted(os.sched_getaffinity(0)),precision='FP32, TF32 off, cudnn benchmark on',preparation_s=time.time()-started,route_cache_preparation_s=time.time()-prep,network_warmup=50,full_pipeline_warmup=12 if a.smoke else 50,score_frames='all1482 including route start; no per-route warmup deletion',weights_SHA256=hashlib.sha256(WEIGHT.read_bytes()).hexdigest(),gallery_cache='backbone576 and visual512 precomputed offline; fresh queryCNN once per frame',timer='synchronized CPU wall time; after initial route setup; ends after recurrent feedback and CPU final XY; diagnostic row construction/metrics/CSV excluded; setup separately recorded')
  save_json(D/'PROTOCOL.json',report);results={}
  for repeat in range(a.repeat):
   order=list(names);random.Random(1000+repeat).shuffle(order);save_json(D/('ORDER_%d.json'%repeat),order)

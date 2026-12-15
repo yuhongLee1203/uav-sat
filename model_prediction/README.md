@@ -1,6 +1,6 @@
-# 模型定位：安裝、測試、訓練與實驗結果
+# v43 模型定位：安裝、測試、訓練與實驗結果
 
-目前這個資料夾對應 **5.09m** 權重。模型使用影像、已知起點與固定參考路線預測位置，訓練影像與Test影像分開。資料清單、推論程式和下列表格都已更新為這次重測使用的設定。
+目前這個資料夾是 **v43**，對應 **5.09m** 權重。模型使用影像、已知起點與固定參考路線預測位置，訓練影像與Test影像分開。資料清單、推論程式和下列表格都已更新為這次重測使用的設定。
 
 **[查看全部實驗表格：主結果、消融與推論時間](../實驗結果.md)**
 
@@ -144,18 +144,18 @@ CUDA_VISIBLE_DEVICES=0 python model_prediction/ablation.py \
   --output /work/ablation_5p09
 ```
 
-總共36組完整路徑推論，整理成[完整實驗表格](../實驗結果.md)。精度消融保存`metrics.json`與`per_frame.csv`。完整IT請另外使用下列指令，避免沿用舊的GPUtensor計時範圍。
+總共36組完整路徑推論，整理成[完整實驗表格](../實驗結果.md)。精度消融保存`metrics.json`與`per_frame.csv`。推論時間使用下列指令測量。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python model_prediction/benchmark.py \
   --checkpoint /work/weights/model.pt \
   --data-dir /work/test_5p09/cache \
-  --output /work/timing_5p09 --mode jpeg --core --repeat 2 --cpu 12
+  --output /work/timing_5p09 --mode jpeg --repeat 2
 ```
 
-`--core`測12個主要IT設定；不加則測全部36組。CPU12是本次主機的GPU0本地NUMA核心；其他主機請改成可用且與GPU位於同一CPU節點的核心，或省略`--cpu`但需記錄排程差異。`--profile`會加入分段同步，只供各階段診斷，不與未profile的總時間混用。若測GPUtensor開始，改`--mode gpu_tensor`並另設output。此程式每幀新跑query backbone、同步並回傳CPU XY，排除CSV和診斷欄位整理；不使用快取query特徵代替CNN。
+預設測全部36組，每組完整1,482筆、重複兩輪；FP32、CPU兩執行緒。計時包含讀圖、前處理、空拍backbone、定位與狀態傳遞，直到CPU取得最終XY；衛星特徵離線建立，模型載入與CSV寫檔不計入。
 
-四張卡平行時，分別將`--shard`設為0、1、2、3，並共同使用`--shards 4`與同一output；每個程序設定各自的`CUDA_VISIBLE_DEVICES`。不重用其他權重的消融數字，也不為了讓完整模型最好而修改結果。
+四張卡平行時，使用不同的output目錄，分別設定`--shard 0 --shards 4`至`--shard 3 --shards 4`，每個程序設定各自的`CUDA_VISIBLE_DEVICES`。
 
 輸入1／2／3幀表是相同權重的推論視窗測試；沒有把它寫成三個分別重新訓練的模型。其他城市資料集與KoSim不混入本份90K表格。
 

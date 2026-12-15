@@ -1,6 +1,6 @@
 # UAV–Satellite 定位：程式與完整實驗
 
-目前`model_prediction`已更新為5.09m模型的程式、實際訓練資料清單與消融結果。
+目前`model_prediction`已更新為v43的5.09m模型的程式、實際訓練資料清單與消融結果。
 
 <a id="results"></a>
 
