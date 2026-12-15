@@ -1,0 +1,113 @@
+{
+  "full": {
+    "N": 1482,
+    "mean_ms": 64.64586091100888,
+    "median_ms": 65.25182723999023,
+    "p90_ms": 68.8042989000678,
+    "p95_ms": 69.81406062841415,
+    "std_ms": 3.3332340853721987,
+    "FPS": 15.46889446451327,
+    "whole_route_ms_per_frame": 64.66475020536045,
+    "inner_frame_mean_ms": 64.61660280778462,
+    "query_backbone_calls": 1482,
+    "counters": {
+      "backbone_calls": 4446,
+      "backbone_images": 65208,
+      "GRU_calls": 1482,
+      "Kalman_predict_calls": 1474,
+      "Kalman_update_calls": 1482,
+      "MS_calls": 2964
+    },
+    "satellite_backbone_batches": 2964,
+    "satellite_patch_images": 63726,
+    "route_wall": [
+      {
+        "route": "citya/test_01",
+        "N": 161,
+        "wall_ms": 10730.711976066232
+      },
+      {
+        "route": "citya/test_02",
+        "N": 219,
+        "wall_ms": 14923.346946015954
+      },
+      {
+        "route": "cityb/test_01",
+        "N": 146,
+        "wall_ms": 9859.40376110375
+      },
+      {
+        "route": "cityb/test_02",
+        "N": 171,
+        "wall_ms": 11322.110736742616
+      },
+      {
+        "route": "cityc/test_01",
+        "N": 148,
+        "wall_ms": 9614.888455718756
+      },
+      {
+        "route": "cityc/test_02",
+        "N": 226,
+        "wall_ms": 14286.404492333531
+      },
+      {
+        "route": "cityd/test_01",
+        "N": 150,
+        "wall_ms": 9064.328314736485
+      },
+      {
+        "route": "cityd/test_02",
+        "N": 261,
+        "wall_ms": 16031.965121626854
+      }
+    ],
+    "route_setup": [
+      {
+        "route": "citya/test_01",
+        "setup_ms": 1.4591217041015625
+      },
+      {
+        "route": "citya/test_02",
+        "setup_ms": 1.392187550663948
+      },
+      {
+        "route": "cityb/test_01",
+        "setup_ms": 1.4651119709014893
+      },
+      {
+        "route": "cityb/test_02",
+        "setup_ms": 1.5765763819217682
+      },
+      {
+        "route": "cityc/test_01",
+        "setup_ms": 1.2307297438383102
+      },
+      {
+        "route": "cityc/test_02",
+        "setup_ms": 1.316973939538002
+      },
+      {
+        "route": "cityd/test_01",
+        "setup_ms": 1.3363827019929886
+      },
+      {
+        "route": "cityd/test_02",
+        "setup_ms": 1.3322550803422928
+      }
+    ],
+    "configuration": {},
+    "stages_ms": {
+      "input_decode_H2D": 1.66094350765551,
+      "query_backbone": 5.9648984540429835,
+      "final_neighborhood": 0.3701553412294581,
+      "initial_neighborhood_matching_MS": 24.568549726867243,
+      "second_MS_or_decoder": 0.6056670690214264,
+      "feedback_and_CPU_XY": 0.09704643782534901,
+      "reference_and_motion_prior": 0.7778638772736838,
+      "Kalman_update": 0.46217723972039665,
+      "final_rescoring": 29.01999719124212,
+      "GRU_and_heads": 1.089303962906443
+    }
+  }
+}

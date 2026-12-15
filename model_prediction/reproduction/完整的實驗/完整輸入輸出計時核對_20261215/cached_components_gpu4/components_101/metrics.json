@@ -1,0 +1,103 @@
+{
+  "N": 1482,
+  "mean_ms": 10.644962703218425,
+  "median_ms": 10.62216330319643,
+  "p90_ms": 11.06928400695324,
+  "p95_ms": 11.295613273978233,
+  "std_ms": 0.368136569157969,
+  "FPS": 93.94114642577915,
+  "whole_route_ms_per_frame": 10.662059212925463,
+  "inner_frame_mean_ms": 10.623269226758989,
+  "query_backbone_calls": 1482,
+  "counters": {
+    "backbone_calls": 1482,
+    "backbone_images": 1482,
+    "GRU_calls": 1482,
+    "Kalman_predict_calls": 0,
+    "Kalman_update_calls": 0,
+    "MS_calls": 2964
+  },
+  "satellite_backbone_batches": 0,
+  "satellite_patch_images": 0,
+  "route_wall": [
+    {
+      "route": "citya/test_01",
+      "N": 161,
+      "wall_ms": 1714.7848550230265
+    },
+    {
+      "route": "citya/test_02",
+      "N": 219,
+      "wall_ms": 2343.281075358391
+    },
+    {
+      "route": "cityb/test_01",
+      "N": 146,
+      "wall_ms": 1555.1781728863716
+    },
+    {
+      "route": "cityb/test_02",
+      "N": 171,
+      "wall_ms": 1833.8291440159082
+    },
+    {
+      "route": "cityc/test_01",
+      "N": 148,
+      "wall_ms": 1592.9162073880434
+    },
+    {
+      "route": "cityc/test_02",
+      "N": 226,
+      "wall_ms": 2456.1343286186457
+    },
+    {
+      "route": "cityd/test_01",
+      "N": 150,
+      "wall_ms": 1583.4159683436155
+    },
+    {
+      "route": "cityd/test_02",
+      "N": 261,
+      "wall_ms": 2721.6320019215345
+    }
+  ],
+  "route_setup": [
+    {
+      "route": "citya/test_01",
+      "setup_ms": 1.2990441173315048
+    },
+    {
+      "route": "citya/test_02",
+      "setup_ms": 1.072486862540245
+    },
+    {
+      "route": "cityb/test_01",
+      "setup_ms": 1.0548736900091171
+    },
+    {
+      "route": "cityb/test_02",
+      "setup_ms": 1.0715089738368988
+    },
+    {
+      "route": "cityc/test_01",
+      "setup_ms": 1.097245141863823
+    },
+    {
+      "route": "cityc/test_02",
+      "setup_ms": 1.1612381786108017
+    },
+    {
+      "route": "cityd/test_01",
+      "setup_ms": 1.148248091340065
+    },
+    {
+      "route": "cityd/test_02",
+      "setup_ms": 1.132093369960785
+    }
+  ],
+  "configuration": {
+    "use_gru": true,
+    "use_kalman": false,
+    "use_refine": true
+  }
+}

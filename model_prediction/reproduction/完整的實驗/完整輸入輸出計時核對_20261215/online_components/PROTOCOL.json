@@ -1,0 +1,17 @@
+{
+  "scope": "online_satellite",
+  "checkpoint_sha256": "63d713b9f1abcbe4da48b1756ae096385d63e773367f029b8547ef3a674bfc31",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "physical_GPU": "4",
+  "cpu": 20,
+  "precision": "FP32, TF32 off",
+  "query_batch": 1,
+  "satellite_candidate_batch": "selected first and final candidate sets encoded separately in batches",
+  "satellite_images": "raw reference maps already open in RAM; each selected crop/preprocess/H2D/CNN/MLP inside frame timer",
+  "timer": "outer wall clock immediately before JPEG processing through CPU XY; also independent enclosing full-route wall clock including state initialization and loop overhead",
+  "initialization_and_warmup_ms": 11101.370580494404,
+  "profile": false,
+  "limit_per_route": null,
+  "expected_full_observations": 1482,
+  "scope_exclusions": "model load, static map acquisition, file CSV/metrics; static route geometry once prepared; no query feature cache"
+}

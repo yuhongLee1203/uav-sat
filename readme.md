@@ -14,6 +14,7 @@ Train與Test影像分開。此列使用原保存快取；從原圖重建FP16快�
 |---|---|
 | 安裝、下載權重、測試、訓練、調整設定 | [完整使用手冊](model_prediction/README.md) |
 | 看完整測試與全部消融表 | [36組推論、14項分析表](model_prediction/reproduction/完整的實驗/完整消融實驗.md) |
+| 看完整輸入到座標的時間與每步衛星編碼成本 | [完整輸入輸出時間核對](model_prediction/reproduction/完整的實驗/完整輸入輸出計時核對_20261215/完整輸入輸出時間核對.md) |
 | 看完整IT重測與新舊MS差別 | [完整推論時間重測](model_prediction/reproduction/完整的實驗/推論時間重測_20261215/完整推論時間重測.md) |
 | 查逐幀結果與執行時間 | [原始實驗結果](model_prediction/reproduction/完整的實驗/原始結果/) |
 | 確認waypoint與Train／Val／Test數量 | [資料處理說明](model_prediction/README.md#data-protocol) |
