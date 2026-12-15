@@ -11,7 +11,11 @@
   "seconds": 12.665447235107422,
   "current_GT_input": false,
   "checkpoint": "v43_90K_TrainOnly_MLE_5p0905/model.pt",
-  "IT_ms": 9.963857112610238,
-  "final_IT_ms": 0.012569287318294332,
-  "timing_N": 472
+  "IT_ms": 9.670045313534708,
+  "timing_N": 2964,
+  "IT_median_ms": 9.513916447758675,
+  "IT_p90_ms": 10.298613272607327,
+  "timing_protocol": "20261215_GPU0_CPU12_JPEG_to_CPU_XY_FP32_batch1_static_satellite_cache",
+  "final_IT_ms": 0.0,
+  "pure_final_MS_IT_ms": 0.0
 }

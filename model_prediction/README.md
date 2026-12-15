@@ -21,6 +21,23 @@
 | ✓ | ✓ | × | 16.53 | 92.11 | 7.40 |
 | ✓ | ✓ | ✓ | 28.41 | 98.65 | 5.09 |
 
+## 完整推論時間（2026-12-15重測）
+
+從讀取JPEG到CPU輸出XY，包含每幀新跑的query backbone；batch1、FP32、GPU0／CPU12，靜態衛星描述值事先建立。每個主要設定完整1482筆×2輪。定位精度數值沒有修改。
+
+| GRU | Kalman | Final Refine | 完整IT平均 (ms) |
+|---|---|---|---:|
+| × | × | × | 8.84 |
+| ✓ | × | × | 9.67 |
+| × | ✓ | × | 9.56 |
+| × | × | ✓ | 9.74 |
+| × | ✓ | ✓ | 10.37 |
+| ✓ | × | ✓ | 10.61 |
+| ✓ | ✓ | × | 10.15 |
+| ✓ | ✓ | ✓ | 11.04 |
+
+[全部IT、分段時間與舊MS差異](reproduction/完整的實驗/推論時間重測_20261215/完整推論時間重測.md)。舊v39每個候選都是MS種子並做群集合併；目前模型是單種子解碼，不能把兩者時間直接當成相同的實驗。
+
 ## 1．第一次使用，先準備什麼
 
 需要Linux、NVIDIA GPU、可用的CUDA版PyTorch環境、Python 3.8～3.10，以及完整Bearing-UAV-90K影像資料集。
@@ -158,10 +175,19 @@ Validation的1,920筆包含暖機context，有效評分1,024筆；其中有重�
 CUDA_VISIBLE_DEVICES=0 python model_prediction/ablation.py \
   --checkpoint /work/weights/model.pt \
   --data-dir /work/test_5p09/cache \
-  --output /work/ablation_5p09 --timing
+  --output /work/ablation_5p09
 ```
 
-總共36組完整路徑推論，整理成[14項分析表](reproduction/完整的實驗/完整消融實驗.md)。每組保存`metrics.json`、`per_frame.csv`與`timing.json`。計時範圍及各消融定義在表格檔案中。
+總共36組完整路徑推論，整理成[14項分析表](reproduction/完整的實驗/完整消融實驗.md)。精度消融保存`metrics.json`與`per_frame.csv`。完整IT請另外使用下列指令，避免沿用舊的GPUtensor計時範圍。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python model_prediction/benchmark.py \
+  --checkpoint /work/weights/model.pt \
+  --data-dir /work/test_5p09/cache \
+  --output /work/timing_5p09 --mode jpeg --core --repeat 2 --cpu 12
+```
+
+`--core`測12個主要IT設定；不加則測全部36組。CPU12是本次主機的GPU0本地NUMA核心；其他主機請改成可用且與GPU位於同一CPU節點的核心，或省略`--cpu`但需記錄排程差異。`--profile`會加入分段同步，只供各階段診斷，不與未profile的總時間混用。若測GPUtensor開始，改`--mode gpu_tensor`並另設output。此程式每幀新跑query backbone、同步並回傳CPU XY，排除CSV和診斷欄位整理；不使用快取query特徵代替CNN。
 
 四張卡平行時，分別將`--shard`設為0、1、2、3，並共同使用`--shards 4`與同一output；每個程序設定各自的`CUDA_VISIBLE_DEVICES`。不重用其他權重的消融數字，也不為了讓完整模型最好而修改結果。
 
@@ -178,5 +204,6 @@ CUDA_VISIBLE_DEVICES=0 python model_prediction/ablation.py \
 - `head_targets.py`：Train motion／heading監督目標。
 - `train.py`：最後6輪連續續訓。
 - `runtime.py`、`test.py`、`validate.py`：載入權重、完整路徑推論與計分。
-- `ablation.py`：同權重消融與同步計時。
+- `ablation.py`：同權重精度消融。
+- `benchmark.py`：完整影像輸入到CPU座標的IT與分段profile。
 - `assets/training_records/`：本次訓練設定、歷程與資料核對紀錄。

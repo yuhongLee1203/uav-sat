@@ -1,0 +1,11 @@
+{
+  "same_gpu": 0,
+  "same_images": 1482,
+  "same_weight": true,
+  "local_CPU": 12,
+  "remote_CPU": 28,
+  "local_mean_ms": 11.665718485419005,
+  "remote_mean_ms": 11.219516763521431,
+  "difference_ms": -0.4462017218975731,
+  "note": "Sequential full pipeline comparison; not a claim that NUMA is the only source of host variability. Main benchmark pins every process to its GPU-local NUMA node."
+}

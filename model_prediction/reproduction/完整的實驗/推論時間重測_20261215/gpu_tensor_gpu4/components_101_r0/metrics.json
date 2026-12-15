@@ -1,0 +1,51 @@
+{
+  "N": 1482,
+  "mean_ms": 8.971686557930733,
+  "median_ms": 8.923214860260487,
+  "p90_ms": 9.202851913869381,
+  "p95_ms": 9.373181592673063,
+  "std_ms": 0.23118058833913493,
+  "FPS": 111.46176290744648,
+  "configuration": {
+    "use_gru": true,
+    "use_kalman": false,
+    "use_refine": true
+  },
+  "repeat": 0,
+  "query_backbone_calls": 1482,
+  "route_setup": [
+    {
+      "route": "citya/test_01",
+      "setup_ms": 1.1274218559265137
+    },
+    {
+      "route": "citya/test_02",
+      "setup_ms": 1.0633151978254318
+    },
+    {
+      "route": "cityb/test_01",
+      "setup_ms": 1.0627899318933487
+    },
+    {
+      "route": "cityb/test_02",
+      "setup_ms": 1.0789427906274796
+    },
+    {
+      "route": "cityc/test_01",
+      "setup_ms": 1.0721608996391296
+    },
+    {
+      "route": "cityc/test_02",
+      "setup_ms": 1.0803639888763428
+    },
+    {
+      "route": "cityd/test_01",
+      "setup_ms": 1.1585503816604614
+    },
+    {
+      "route": "cityd/test_02",
+      "setup_ms": 1.1905226856470108
+    }
+  ],
+  "first_frame_plus_setup_mean_ms": 9.964156197384
+}

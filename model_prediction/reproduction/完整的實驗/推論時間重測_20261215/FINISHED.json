@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "variants": 36,
+  "primary_core_per_variant_N": 2964,
+  "primary_other_per_variant_N": 1482,
+  "primary_total_records": 71136,
+  "legacy_native_N": 1482,
+  "all36_prediction_parity": true
+}

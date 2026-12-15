@@ -23,6 +23,7 @@ def cases():
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--checkpoint',required=True);p.add_argument('--data-dir',required=True);p.add_argument('--output',required=True);p.add_argument('--case',choices=list(cases())+['all'],default='all');p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=1);p.add_argument('--limit',type=int);p.add_argument('--device',default='cuda');p.add_argument('--timing',action='store_true');a=p.parse_args()
+ if a.timing:p.error('IT請使用benchmark.py；ablation.py只負責精度消融，避免沿用舊的GPUtensor計時範圍。')
  torch.set_num_threads(1);d=Path(a.output);d.mkdir(parents=True,exist_ok=True);s,cfg,m,vs,gs=load_models(a.checkpoint,a.data_dir,a.device);routes=torch.load(Path(a.data_dir)/'test.pt',map_location='cpu');backbone=None
  if a.timing:backbone=FrozenBackbone().to(a.device);backbone.network.load_state_dict(s['backbone']);backbone.eval()
  selected=list(cases().items()) if a.case=='all' else [(a.case,cases()[a.case])];selected=selected[a.shard::a.shards]

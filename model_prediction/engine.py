@@ -82,6 +82,8 @@ def motion_step(motion,angle):
  m=motion.reshape(4);v=m[0]+m[2];acc=m[1]+m[3];direction=torch.stack([angle.cos(),angle.sin()]);return (v+.5*acc)*direction,(v+acc)*direction
 
 def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
+ bench=cfg.get('_benchmark')
+ if bench is not None:bench.route_enter(route)
  gallery.first_lattice_centering=cfg.get('first_lattice_centering','legacy');gallery.initial_grid=cfg.get('initial_grid',6)
  training=optimizer is not None;joint_visual=training and cfg.get('joint_visual_training',False);teacher=getattr(memory,'_retention_teacher',None) if training else None;teacher_hidden=None;teacher_losses=[];weight_penalties=[];memory.train(training);visual.eval();features=route['features'].to(device).float();points=route['waypoints'].to(device).float();start=route['known_start'].to(device).float();allowed=gallery.corridor(route,cfg['corridor_m']);kalman=CovarianceKalman(device,cfg['qscale']);speed=cfg['initial_speed'];guide=(OrderedReference(points,cfg.get('route_lookahead_m',0.),mode=cfg.get('route_heading_mode','lookahead')) if cfg.get('route_progress_tracking',False) else lambda p:route_heading(p,points,cfg.get('route_lookahead_m',0.)));heading=guide(start);initial_v=speed*torch.stack([heading.cos(),heading.sin()]);state=torch.cat([start,initial_v]);P=torch.diag(start.new_tensor([16.,9.,16.,16.]));hidden=None;previous5=start.new_tensor([[speed,0.,0.,0.,0.]]);previous_refined=start;previous_motion=previous5[0,:4];previous_heading=head_angle=start.new_tensor(0.);u1=u2=None;rows=[];losses=[];components=[];chunk_steps=[];chunk_actual=[];noise_events=0;chunk=None;calibration_chunk=None;kinematic_chunk=None;count=0;capture_count=0;active_counts=dict(GRU=0,Kalman=0,FinalMS=0);N=min(len(features),limit) if limit else len(features)
  # Train-only metric-origin augmentation, not a position/state reset.
@@ -89,6 +91,8 @@ def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
  if training:optimizer.zero_grad(set_to_none=True)
  train_reanchors=0
  for i in range(N):
+  if bench is not None:
+   bench.begin(i);features[i]=bench.encode_query(i) if bench.mode!="features" else features[i];bench.mark("query_backbone")
   if cfg.get("hidden_reset_interval",0) and i and i%cfg["hidden_reset_interval"]==0:hidden=None
   if cfg.get("measure_time",False):
    import time
@@ -109,8 +113,10 @@ def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
   if i:
    angle=guide(state[:2] if reference_mode=='posterior_all' else previous_refined)+previous_heading;step,velocity=motion_step(previous_motion,angle);pred,priorP=kalman.predict(state,P,step,velocity) if cfg.get('use_kalman',True) else (torch.cat([state[:2]+step,velocity]),P);search=previous_refined
   else:pred,priorP=state,P;search=start
+  if bench is not None:bench.mark('reference_and_motion_prior')
   heading=guide(state[:2] if reference_mode=='posterior_all' else search)+previous_heading;ix=gallery.forward18(search,heading,allowed);centers=gallery.xy[ix]-start
   u=visual.encode_uav(features[i:i+1]);zsat=visual.encode_sat(gallery.features[ix]) if joint_visual else gallery.embedding[ix];scores=(u*zsat).sum(-1)/cfg.get('temperature',1.);prob=scores.softmax(-1);visual_xy=mean_shift(centers[None],prob[None],(search-start)[None],cfg['bandwidth'],cfg.get('initial_ms_iterations',3));context=(prob[:,None]*zsat).sum(0,keepdim=True)
+  if bench is not None:bench.mark('initial_neighborhood_matching_MS')
   if u1 is None:u1=u2=u
   target=None
   if teacher is not None:
@@ -121,17 +127,23 @@ def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
    motion=visual_xy.new_tensor([[speed,0.,0.,0.]]);heading0=visual_xy.new_zeros(1,1)
    out=dict(measurement=visual_xy+origin_offset,variance=visual_xy.new_full((1,2),16.),hidden=visual_xy.new_zeros(1,256),motion=motion,heading=heading0,previous5=torch.cat([motion,heading0],-1),correction=visual_xy.new_zeros(1,2))
   out['variance']=out['variance']*out['variance'].new_tensor(cfg.get('variance_scale',1.));measurement=out['measurement'][0]+start-origin_offset[0]
+  if bench is not None:bench.mark('GRU_and_heads')
   kalman.fixed_position_gain=cfg.get('fixed_position_gain')
   if use_kalman:post,cov,gain=kalman.update(pred,priorP,measurement,out['variance'][0])
   else:post=torch.cat([measurement,pred[2:]]);cov=priorP;gain=pred.new_zeros(4,2)
+  if bench is not None:bench.mark('Kalman_update')
   center_mode=cfg.get('final_search_center','kalman');final_center=post[:2] if center_mode=='kalman' else (visual_xy[0]+start if center_mode=='visual_anchor' else .5*(visual_xy[0]+start+post[:2]))
   if cfg.get('measure_time',False):torch.cuda.synchronize();refine_started=time.perf_counter()
   if use_refine:
-   fi=gallery.indices(final_center,cfg.get('final_grid',5),allowed);final_centers=gallery.xy[fi]-start;final_embedding=visual.encode_sat(gallery.features[fi]) if joint_visual else gallery.embedding[fi];final_scores=(u*final_embedding).sum(-1)/cfg.get('final_temperature',cfg.get('temperature',1.));fprob=final_scores.softmax(-1)
+   fi=gallery.indices(final_center,cfg.get('final_grid',5),allowed);final_centers=gallery.xy[fi]-start
+   if bench is not None:bench.mark('final_neighborhood')
+   final_embedding=visual.encode_sat(gallery.features[fi]) if joint_visual else gallery.embedding[fi];final_scores=(u*final_embedding).sum(-1)/cfg.get('final_temperature',cfg.get('temperature',1.));fprob=final_scores.softmax(-1)
+   if bench is not None:bench.mark('final_rescoring')
    decoder=cfg.get('final_decoder','mean_shift')
    if decoder=='argmax':refined=final_centers[fprob.argmax()]+start
    elif decoder=='weighted_average':refined=(fprob[:,None]*final_centers).sum(0)+start
    else:refined=mean_shift(final_centers[None],fprob[None],(post[:2]-start)[None],cfg.get('final_bandwidth',cfg['bandwidth']),cfg.get('final_ms_iterations',3))[0]+start
+   if bench is not None:bench.mark('second_MS_or_decoder')
   else:fi=ix;final_centers=centers;refined=post[:2]
   if cfg.get('measure_time',False):torch.cuda.synchronize();refine_ms=(time.perf_counter()-refine_started)*1000
 
@@ -203,12 +215,14 @@ def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
    components.append(dict(posterior=float(posterior_loss.detach()),final_MS=float(final_loss.detach()),capture=int(capture),nll_supervised=int(nll_is_supervised),variance_mean=float(out['variance'][0].detach().mean()),recovery=float(recovery_loss.detach()),final_capture=int(final_capture),heading=float(heading_loss.detach()),motion=float(motion_loss.detach()),motion_components_direct=float(direct_motion_loss.detach()),effective_speed_abs_error=float(head_errors[0].detach()),effective_acceleration_abs_error=float(head_errors[1].detach()),motion_base_velocity_error=float(head_errors[2].detach()),motion_base_acceleration_error=float(head_errors[3].detach()),motion_residual_velocity_error=float(head_errors[4].detach()),motion_residual_acceleration_error=float(head_errors[5].detach())))
    if not torch.isfinite(loss):raise FloatingPointError('nonfinite temporal loss '+route['name'])
    chunk=loss if chunk is None else chunk+loss;count+=1;losses.append(float(loss.detach()))
-  else:
+  elif bench is None:
    expected=np.full(2,np.nan);predicted=refined.detach().cpu().numpy();rows.append(dict(route=route['name'],frame_id=int(route['frame_ids'][i]),search_center_x=float(search[0]),search_center_y=float(search[1]),pred_x=float(predicted[0]),pred_y=float(predicted[1]),gt_x=float(expected[0]),gt_y=float(expected[1]),error_m=float(np.linalg.norm(predicted-expected)),first_ms_x=float(visual_xy[0,0]+start[0]),first_ms_y=float(visual_xy[0,1]+start[1]),measurement_x=float(measurement[0]),measurement_y=float(measurement[1]),kalman_x=float(post[0]),kalman_y=float(post[1]),final_center_x=float(final_center[0]),final_center_y=float(final_center[1]),variance_x=float(out['variance'][0,0]),variance_y=float(out['variance'][0,1]),gain_norm=float(gain.norm()),first_candidate_ids=ix.detach().cpu().tolist() if cfg.get('record_candidate_ids',False) else [],final_candidate_ids=fi.detach().cpu().tolist() if cfg.get('record_candidate_ids',False) else [],first_candidate_count=int(ix.numel()),variance_source='GRU_variance_head_positive_global_calibration',previous_feedback_dim=int(previous5.shape[-1]),reference_segment_cursor=int(guide.cursor) if cfg.get('route_progress_tracking',False) else -1,motion_base_v=float(out['motion'][0,0]),motion_base_a=float(out['motion'][0,1]),motion_delta_v=float(out['motion'][0,2]),motion_delta_a=float(out['motion'][0,3]),heading_relative_rad=float(out['heading'][0,0]),reference_heading_rad=float(guide(refined)),inertial_prior_x=float(pred[0]),inertial_prior_y=float(pred[1]),correction_norm=float(out['correction'].norm()),final_ms_shift_m=float((refined-post[:2]).norm()),final_grid=cfg.get('final_grid',5),final_regular_5x5=bool(torch.unique(gallery.xy[fi][:,0]).numel()==5 and torch.unique(gallery.xy[fi][:,1]).numel()==5)))
-  active_counts['GRU']+=int(float(out['correction'].detach().norm())>1e-9);active_counts['Kalman']+=int(float(gain.detach().norm())>1e-9);active_counts['FinalMS']+=int(float((refined-post[:2]).detach().norm())>1e-9)
+  if bench is None:
+   active_counts['GRU']+=int(float(out['correction'].detach().norm())>1e-9);active_counts['Kalman']+=int(float(gain.detach().norm())>1e-9);active_counts['FinalMS']+=int(float((refined-post[:2]).detach().norm())>1e-9)
   if cfg.get('measure_time',False):
    torch.cuda.synchronize();rows[-1]['IT_ms']=(time.perf_counter()-frame_started)*1000;rows[-1]['final_IT_ms']=refine_ms
   state,P,hidden,previous5=post,cov,out['hidden'],out['previous5'];previous_motion=out['motion'][0];previous_heading=out['heading'][0,0];previous_refined=refined;u2,u1=u1,u
+  if bench is not None:rows.append(bench.end(i,refined))
   if training and (count==cfg['tbptt'] or i+1==N):
    block=F.smooth_l1_loss(torch.stack(chunk_steps).mean(0),torch.stack(chunk_actual).mean(0)) if chunk_steps else chunk.new_zeros(());penalty=chunk.new_zeros(())
    if cfg.get('weight_retention',0)>0:

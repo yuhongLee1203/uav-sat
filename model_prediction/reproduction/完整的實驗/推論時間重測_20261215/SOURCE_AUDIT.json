@@ -1,0 +1,6 @@
+{
+  "production_engine": "/yh/study/uav-sat/model_prediction/engine.py",
+  "production_SHA256": "ffc7e524424b8ed62733b98d9f9ef72f64e8d0610a590e2e332dc32cf438aa04",
+  "benchmark_engine_SHA256": "25d20fc831d39148392ae9c2c89207eb6c2fc090018b1dbc7445bb1def49ee96",
+  "changes": "Benchmark hooks only; timer stops after state feedback and CPU XY. Normal diagnostic rows skipped while benchmarking. No position formula, weights, inputs or candidate rules changed."
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "features",
+  "profile": false,
+  "GPU": "NVIDIA GeForce RTX 3090",
+  "physical_GPU": "6",
+  "torch": "1.13.1+cu117",
+  "CPU_threads": 1,
+  "precision": "FP32, TF32 off, cudnn benchmark off",
+  "preparation_s": 4.547809839248657,
+  "route_cache_preparation_s": 1.4591178894042969,
+  "network_warmup": 50,
+  "full_pipeline_warmup": 50,
+  "score_frames": "all1482 including route start; no per-route warmup deletion",
+  "weights_SHA256": "63d713b9f1abcbe4da48b1756ae096385d63e773367f029b8547ef3a674bfc31",
+  "gallery_cache": "backbone576 and visual512 precomputed offline; fresh queryCNN once per frame",
+  "timer": "synchronized CPU wall time; after initial route setup; ends after recurrent feedback and CPU final XY; diagnostic row construction/metrics/CSV excluded; setup separately recorded"
+}

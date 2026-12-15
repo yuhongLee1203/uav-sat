@@ -1,0 +1,38 @@
+{
+  "variant": "full",
+  "city": "cityb",
+  "N": 317,
+  "gpu_physical_index": "6",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "mean_ms": 29.541217096220432,
+  "median_ms": 26.074666529893875,
+  "FPS": 33.85100880382962,
+  "MLE_m": 3.7218569812776368,
+  "LSR3_pct": 40.37854889589905,
+  "LSR15_pct": 100.0,
+  "parity": [
+    {
+      "route": "route_B",
+      "N": 146,
+      "max_xy_difference_from_original_m": 3.690307861481558,
+      "actual_GRU_calls": 146,
+      "fresh_image_encodes": 146
+    },
+    {
+      "route": "route_C",
+      "N": 171,
+      "max_xy_difference_from_original_m": 0.07603097379417124,
+      "actual_GRU_calls": 171,
+      "fresh_image_encodes": 171
+    }
+  ],
+  "precision": "FP32; TF32 disabled; batch1",
+  "warmup_frames_separate": 50,
+  "timer": "synchronize; JPEG read/decode/transform/H2D/fresh UAV backbone/full native component chain including final neighborhood, rescoring and MeanShift; CPU final XY; synchronize",
+  "excluded": "model loading, static satellite CNN gallery build, route setup, report/metric calculations after final XY",
+  "reference_protocol": "original controlled_gt_jitter, current-GT-assisted; NOT GT-free",
+  "source_runtime_sha256": "24899b19cdc6612af3e44efa2ebdb30bf4c99e351ef853d63ebf4fbf84fc3d84",
+  "instrumented_runtime_sha256": "f619170d9bafdbdd990dc347be0d7ab599ec8ef8a14102d33f0a942152043f59",
+  "parameters_unchanged": true,
+  "satellite_backbone": "precomputed static gallery as original implementation; UAV CNN freshly run every frame"
+}
