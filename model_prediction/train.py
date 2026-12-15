@@ -11,7 +11,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data-dir',required=True);p.add_argument('--checkpoint',required=True);p.add_argument('--output',required=True);p.add_argument('--device',default='cuda');p.add_argument('--smoke',action='store_true');p.add_argument('--frame-window',type=int,choices=[1,2,3],default=3);a=p.parse_args()
  torch.set_num_threads(1);torch.manual_seed(2401);random.seed(2401);np.random.seed(2401)
  D=Path(a.output);D.mkdir(parents=True,exist_ok=True);data=Path(a.data_dir);save_json(D/'split_audit.json',audit_cached_splits(data))
- source,_,m,vs,gs=load_models(a.checkpoint,data,a.device);cfg=json.loads((Path(__file__).parent/'config.json').read_text());temps=source['temperatures'];m.frame_window=a.frame_window
+ source,_,m,vs,gs=load_models(a.checkpoint,data,a.device);cfg=json.loads((Path(__file__).parent/'config.json').read_text());temps=cfg.get('temperatures',source['temperatures']);m.frame_window=a.frame_window
  train=torch.load(data/'train.pt',map_location='cpu');val=torch.load(data/'val.pt',map_location='cpu');history=[]
  groups=[dict(params=getattr(m,n).parameters(),lr=cfg['variance_lr'] if n=='variance' else cfg['temporal_lr']) for n in ['projectors','gru','correction','variance','motion','heading']]
  for v in vs.values():

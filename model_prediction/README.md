@@ -18,16 +18,9 @@ pip install -r model_prediction/requirements.txt
 
 資料集根目錄應包含 `citya/`、`cityb/`、`cityc/`、`cityd/` 和 `city_rsi/`。程式會核對清單要求的影像內容，缺檔或內容不符就停止，不會默默跳過。
 
-[權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。本次新增權重包名稱是 **`v43_90K_TrainOnly_MLE_5p0905.zip`**，需由維護者放到該下載位置；GitHub不包含權重。不要使用舊的6.28m或3.19m權重代替此包來重現本表。
+[權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。GitHub不包含權重。
 
-解壓後應看到：
-
-```text
-v43_90K_TrainOnly_MLE_5p0905/
-├── model.pt                 # 測試、消融使用
-├── reproduction_start.pt    # 重跑最後6輪訓練的起始權重
-└── WEIGHT_INFO.json         # SHA256、來源與測試紀錄
-```
+測試、消融和測速使用目前v43的 **`model.pt`**，放到`/work/weights/model.pt`即可。若要重跑第3節的6輪訓練，另外準備`reproduction_start.pt`，放在同一資料夾。
 
 以下指令中的 `/data/Bearing_UAV_90K` 與 `/work/weights` 請換成你主機實際位置。`--output` 請放資料集外；不同權重／程式／清單使用不同輸出目錄。
 
@@ -127,7 +120,7 @@ Validation的1,920筆包含暖機context，有效評分1,024筆；其中有重�
 | motion／heading直接監督 | `motion_head_loss_weight`、`heading_loss_weight`、`identifiable_motion_weight` |
 | 第一次／第二次MS頻寬 | `bandwidth=1.4`、`final_bandwidth=1.1` |
 | 第二次cosine softmax溫度 | `final_temperature=0.07` |
-| 各城市第一次溫度 | `temperatures` |
+| 各城市第一次溫度 | `temperatures`，訓練時讀取；測試使用權重中保存的值 |
 | 傳統Kalman Q尺度 | `qscale`，本次1 |
 | 路線前視距離 | `route_lookahead_m=8` |
 
