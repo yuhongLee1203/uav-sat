@@ -84,5 +84,6 @@ def main():
   with (dest/'per_frame.csv').open('w') as f:
    keys=list(dict.fromkeys(k for r in rows for k in r));writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');writer.writeheader();writer.writerows(rows)
   save_json(dest/'metrics.json',value);results[name]=value;save_json(out/'RESULTS.json',results);print(name,json.dumps(value),flush=True)
+ save_json(out/'STATUS.json',dict(state='complete',completed=len(results),total=len(names)))
  save_json(out/'FINISHED.json',dict(complete=True,variants=len(results),elapsed_s=time.perf_counter()-started))
 if __name__=='__main__':main()
