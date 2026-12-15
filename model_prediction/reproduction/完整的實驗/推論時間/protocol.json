@@ -437,5 +437,14 @@
     "engine.py": "f1544544e0b23813cf7aa06439e34bfbda91676c3cfece6747ec728f48ad853e",
     "runtime.py": "1a6b76c2245e5dde6cf8c602cf19fa9c55dcacfc6097d7314857c44b14b4decd",
     "model.py": "53500c5f346ba325375b6b54282101b1e91ef39ab63e8c8d965ad028a9cf9b8a"
-  }
+  },
+  "published_source_SHA256": {
+    "benchmark.py": "e9ab466965e46217048be56afb64c2ddcf5ce16d35f4db935e39e6c2c17c75b0",
+    "engine.py": "ce4d7535e092d448d32bcca6b75ddf6e217fa100d55d425514c4a40cc7425b9e",
+    "runtime.py": "1ddc713468ccae8d0f3e670d1be1955fe4349cec1121a70f5d7df8e8ec102d73",
+    "model.py": "53500c5f346ba325375b6b54282101b1e91ef39ab63e8c8d965ad028a9cf9b8a"
+  },
+  "release_manifest_SHA256": "d7e2a307eee1b91211647cfcc5e0da96af4937c76400224692985e6a03818f6d",
+  "timed_model_and_rollout_unchanged": true,
+  "post_measurement_changes": "Preflight version checks outside timed inference; removed uncalled visual_epoch helper."
 }

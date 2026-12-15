@@ -43,6 +43,7 @@ def load_manifest(path):
             raise ValueError('A route needs at least two supplied waypoints')
     for item in manifest['visual_train']:
         item['image'] = resolve(item['image'])
+    audit_reference_geometry(manifest)
     return manifest
 
 
@@ -131,3 +132,96 @@ class QueryImages(Dataset):
     def __getitem__(self, index):
         with Image.open(self.paths[index]) as image:
             return image_tensor(image)
+
+
+def rdp3_indices(points):
+    """目前發布版本使用的3m RDP；保留點順序與原訓練資料一致。"""
+    points = np.asarray(points, dtype=np.float32)
+    if len(points) < 2:
+        raise ValueError('路徑至少需要兩個位置')
+    keep = {0, len(points) - 1}
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2:
+            continue
+        delta = points[b] - points[a]
+        relative = points[a + 1:b] - points[a]
+        fraction = np.clip((relative * delta).sum(-1) /
+                           max(float(delta @ delta), 1e-12), 0, 1)
+        distance = np.linalg.norm(relative - fraction[:, None] * delta, axis=-1)
+        index = int(distance.argmax())
+        if distance[index] > 3.:
+            middle = a + 1 + index
+            keep.add(middle)
+            stack.extend([(a, middle), (middle, b)])
+    return sorted(keep)
+
+
+def audit_reference_geometry(manifest):
+    """逐條確認Train／Val保留的waypoint確實是3m簡化結果。"""
+    report = {}
+    for split in ['train', 'val']:
+        routes = [r for r in manifest['routes'] if r['split'] == split]
+        observations = waypoints = 0
+        for route in routes:
+            points = np.asarray([x['xy'] for x in route['observations']], dtype=np.float32)
+            indices = rdp3_indices(points)
+            expected = points[indices]
+            actual = np.asarray(route['waypoints'], dtype=np.float32)
+            if actual.shape != expected.shape or not np.array_equal(actual, expected):
+                raise ValueError('waypoint不是目前3m簡化版本：' + route['name'])
+            if split == 'train' and route.get('train_waypoint_frame_indices') != indices:
+                raise ValueError('Train waypoint索引與3m簡化不一致：' + route['name'])
+            observations += len(points)
+            waypoints += len(actual)
+        report[split] = dict(routes=len(routes), observations=observations,
+                             waypoints=waypoints, RDP3_matched=len(routes))
+    return report
+
+
+def release_manifest():
+    """只讀取套件附帶且通過SHA256核對的目前資料清單。"""
+    import gzip
+    package = Path(__file__).resolve().parent
+    source = package / 'assets/dataset_manifest.json.gz'
+    summary = json.loads((package / 'assets/dataset_summary.json').read_text())
+    if file_hash(source) != summary['manifest_SHA256']:
+        raise ValueError('資料清單與目前發布版本不一致，請重新下載完整model_prediction')
+    manifest = json.loads(gzip.decompress(source.read_bytes()))
+    audit_reference_geometry(manifest)
+    return manifest
+
+
+def audit_release_cache(data_dir):
+    """阻止訓練／測試誤用舊路線、未簡化waypoint或其他版本的快取。"""
+    manifest = release_manifest()
+    for split in ['train', 'val', 'test']:
+        expected = {r['name']: r for r in manifest['routes'] if r['split'] == split}
+        actual = torch.load(Path(data_dir) / (split + '.pt'), map_location='cpu')
+        if len(actual) != len(expected) or {r['name'] for r in actual} != set(expected):
+            raise ValueError('快取路徑清單不屬於目前v43版本，請使用新output重新建立：' + split)
+        for route in actual:
+            target = expected[route['name']]
+            def check(field, value):
+                actual_value = route.get(field)
+                if isinstance(actual_value, torch.Tensor):
+                    actual_value = actual_value.tolist()
+                if actual_value != value:
+                    raise ValueError('快取與目前資料清單不一致：%s / %s；請重新建立快取' %
+                                     (route['name'], field))
+            for field in ['known_start', 'waypoints', 'path_reference_points',
+                          'train_waypoint_frame_indices', 'geometry_key']:
+                check(field, target.get(field))
+            observations = target['observations']
+            check('frame_ids', [x['frame_id'] for x in observations])
+            check('gt_xy', [x['xy'] for x in observations])
+            mask = route.get('score_mask', torch.ones(len(observations), dtype=torch.bool))
+            if mask.tolist() != target.get('score_mask', [True] * len(observations)):
+                raise ValueError('快取評分範圍不一致：' + route['name'])
+            paths = route['image_paths']
+            if len(paths) != len(observations) or any(
+                    Path(path).parts[-len(Path(item['image']).parts):] != Path(item['image']).parts
+                    for path, item in zip(paths, observations)):
+                raise ValueError('快取影像或順序不一致：' + route['name'])
+    return audit_reference_geometry(manifest)

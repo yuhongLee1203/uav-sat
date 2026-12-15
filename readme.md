@@ -11,12 +11,6 @@
 | 查逐幀定位結果 | [原始實驗結果](model_prediction/reproduction/完整的實驗/原始結果/) |
 | 確認waypoint與Train／Val／Test數量 | [資料處理說明](model_prediction/README.md#data-protocol) |
 
-[模型權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。本次新權重包名稱為`v43_90K_TrainOnly_MLE_5p0905.zip`，需另行放入下載位置；GitHub不保存大型權重。
+[模型權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。測試與測速使用目前v43的`model.pt`；重新訓練另需`reproduction_start.pt`，詳見[使用手冊](model_prediction/README.md)。
 
-| 資料夾 | 內容 |
-|---|---|
-| [model_prediction](model_prediction/README.md) | 目前5.09m模型、實際資料清單、訓練與推論，以及完整消融實驗 |
-| [v39_otherdata](v39_otherdata/README.md) | Bearing-UAV-90K歷史參考輔助版本 |
-| [v39_DirectFinalMS](v39_DirectFinalMS/README.md) | 嘉義資料集歷史參考輔助版本 |
-
-歷史版本與舊表格仍可從Git提交紀錄查閱；本入口不將不同模型的結果混成同一張新表。
+GitHub main僅保留目前v43的5.09m發布版本。程式、資料清單、Train／Val的3m簡化與實驗結果使用同一套設定。

@@ -279,13 +279,3 @@ def rollout(memory,visual,gallery,route,cfg,device,optimizer=None,limit=None):
    if len(ca['first_blocks'])<40:ca['first_blocks'].append(norms)
    optimizer.step();optimizer.zero_grad(set_to_none=True);state=state.detach();P=P.detach();hidden=hidden.detach();previous5=previous5.detach();previous_motion=previous_motion.detach();previous_heading=previous_heading.detach();previous_refined=previous_refined.detach();u1=u1.detach();u2=u2.detach();chunk=None;calibration_chunk=None;kinematic_chunk=None;count=0;chunk_steps=[];chunk_actual=[]
  return dict(train_reanchors=train_reanchors,teacher_consistency_loss=float(np.mean(teacher_losses)) if teacher_losses else 0.,weight_retention_penalty=float(np.mean(weight_penalties)) if weight_penalties else 0.,rows=rows,loss=float(np.mean(losses)) if losses else None,N=N,capture_count=capture_count,active_counts=active_counts,noise_events=noise_events,loss_components={k:float(np.mean([z[k] for z in components])) for k in ['posterior','final_MS','heading','motion','capture','final_capture','nll_supervised','variance_mean','recovery','motion_components_direct','effective_speed_abs_error','effective_acceleration_abs_error','motion_base_velocity_error','motion_base_acceleration_error','motion_residual_velocity_error','motion_residual_acceleration_error']} if components else {})
-
-def visual_epoch(visual,gallery,routes,optimizer,cfg,device,seed):
- visual.train();tasks=[(r,i) for r in routes for i in range(len(r['features']))];rng=np.random.RandomState(seed);rng.shuffle(tasks);totals=[]
- for off in range(0,len(tasks),cfg['visual_batch']):
-  batch=tasks[off:off+cfg['visual_batch']];uf=[];indices=[];gts=[]
-  for route,i in batch:
-   # Supervised Train-only candidate construction, never used by inference.
-   gt=route['gt_xy'][i].to(device);jitter=torch.tensor(rng.uniform(-8,8,size=2),device=device,dtype=torch.float32);ix=gallery.forward18(gt+jitter,route_heading(gt+jitter,route['waypoints'].to(device).float()),gallery.corridor(route,cfg['corridor_m']));uf.append(route['features'][i]);indices.append(ix);gts.append(gt)
-  ix=torch.stack(indices);centers=gallery.xy[ix];gt=torch.stack(gts);zu=visual.encode_uav(torch.stack(uf).to(device).float());sf=gallery.features[ix];zs=visual.encode_sat(sf.reshape(-1,576)).reshape(len(batch),18,512);scores=(zu[:,None]*zs).sum(-1);target=(centers-gt[:,None]).square().sum(-1).argmin(-1);prob=scores.softmax(-1);weighted=(prob[:,:,None]*centers).sum(1);loss=F.cross_entropy(scores,target,label_smoothing=.05)+F.smooth_l1_loss(weighted,gt);optimizer.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(visual.parameters(),5.);optimizer.step();totals.append(float(loss.detach()))
- return float(np.mean(totals))

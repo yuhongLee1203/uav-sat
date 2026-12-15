@@ -2,7 +2,6 @@
 from pathlib import Path
 import argparse
 import fcntl
-import gzip
 import hashlib
 import json
 import os
@@ -18,12 +17,9 @@ def save(path, obj):
     tmp.replace(path)
 
 
-def build_manifest(dataset, output, manifest_file=None):
-    package = Path(__file__).resolve().parent
-    source = Path(manifest_file) if manifest_file else package / 'assets/dataset_manifest.json.gz'
-    opener = gzip.open if source.suffix == '.gz' else open
-    with opener(source, 'rt', encoding='utf-8') as stream:
-        manifest = json.load(stream)
+def build_manifest(dataset, output):
+    from data import release_manifest
+    manifest = release_manifest()
     counts = {}
     for split in ['train', 'val', 'test']:
         routes = [r for r in manifest['routes'] if r['split'] == split]

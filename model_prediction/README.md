@@ -4,6 +4,8 @@
 
 **[查看全部實驗表格：主結果、消融與推論時間](../實驗結果.md)**
 
+已下載過repo的主機，先在repo根目錄執行`git pull --ff-only`。更新後使用新的`--output`建立快取。程式會核對目前資料清單、3m waypoint、快取內容及權重版本；遇到舊資料會停止提示，不會繼續混用。
+
 ## 1．第一次使用，先準備什麼
 
 需要Linux、NVIDIA GPU、可用的CUDA版PyTorch環境、Python 3.8～3.10，以及完整Bearing-UAV-90K影像資料集。
@@ -99,7 +101,7 @@ CUDA_VISIBLE_DEVICES=0 python model_prediction/train.py \
 
 每城原本一條重組長路徑，依序切成最多256幀的連續、不重疊訓練片段；片段內不打亂，城市之間輪流處理，每輪輪換開始城市。每段開始重設GRU hidden、Kalman、5維previous information與位置原點。
 
-**Train片段的`waypoints`已做3m RDP簡化**，不是把每張圖片的位置直接當waypoint。`train_waypoint_frame_indices`記錄保留點對應的原片段索引。`path_reference_points`另外保存原長路線幾何，供建立衛星候選走廊；它不是片段的有序waypoint清單。Validation也使用3m簡化；Test保留當次實測的原靜態參考點，不重新從Test逐幀位置生成參考。
+**229段Train的`waypoints`全部已做3m RDP簡化，共25,723個waypoint；16段Validation共765個waypoint**，不是把每張圖片的位置直接當waypoint。`train_waypoint_frame_indices`記錄保留點對應的原片段索引。`path_reference_points`另外保存原長路線幾何，供建立衛星候選走廊；它不是片段的有序waypoint清單。Validation也使用3m簡化；Test保留當次實測的原靜態參考點，不重新從Test逐幀位置生成參考。
 
 Validation的1,920筆包含暖機context，有效評分1,024筆；其中有重複評估的相同影像，所以不是1,024張獨立影像。Train／有效Validation／Test影像內容SHA256交集均為0。完整Test共1,482張影像。
 
@@ -156,7 +158,7 @@ CUDA_VISIBLE_DEVICES=0 python model_prediction/benchmark.py \
 
 - `pipeline.py`、`run_all.sh`：一個指令串接資料、續訓與測試。
 - `assets/dataset_manifest.json.gz`：實際影像、片段順序、座標與參考清單。
-- `manifest.py`：解壓／對應清單與加入自訂Train資料。
+- `manifest.py`：匯出目前資料清單、核對影像並對應資料集路徑。
 - `data.py`、`prepare.py`：圖像前處理與一次性特徵快取。
 - `model.py`：backbone、視覺投影、時序模型、傳統Kalman與MS。
 - `engine.py`、`ordered_reference.py`：逐步定位與靜態參考路線推進。

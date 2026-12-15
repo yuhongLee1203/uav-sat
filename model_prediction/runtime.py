@@ -65,8 +65,26 @@ def predict_route(memory, visual, gallery, route, cfg, device, limit=None):
     return rows
 
 
+def validate_release_checkpoint(checkpoint, payload):
+    package = Path(__file__).resolve().parent
+    source = json.loads((package / 'assets/training_records/release_source.json').read_text())
+    summary = json.loads((package / 'assets/dataset_summary.json').read_text())
+    approved = {source['model_SHA256'], source['reproduction_start_SHA256'], source['source_SHA256']}
+    digest = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
+    if digest not in approved:
+        lineage = payload.get('release', {})
+        if (lineage.get('model') != 'v43_5p0905' or
+                lineage.get('manifest_SHA256') != summary['manifest_SHA256'] or
+                lineage.get('reproduction_source_SHA256') not in approved):
+            raise ValueError('權重不是目前v43發布版本或由本套件續訓的權重，請使用目前model.pt或reproduction_start.pt')
+    return digest
+
+
 def load_models(checkpoint, data_dir, device):
+    from data import audit_release_cache
+    audit_release_cache(data_dir)
     payload = torch.load(checkpoint, map_location='cpu')
+    validate_release_checkpoint(checkpoint, payload)
     cfg = dict(payload['cfg'])
     memory = PaperMemory(cfg['initial_speed']).to(device)
     memory.load_state_dict(payload['memory'])
@@ -81,10 +99,11 @@ def load_models(checkpoint, data_dir, device):
         gallery.embed(visual)
         visuals[city], galleries[city] = visual, gallery
     contract = Path(data_dir) / 'feature_contract.json'
-    if contract.exists() and 'backbone' in payload:
-        expected = json.loads(contract.read_text())['backbone_SHA256']
-        if state_hash(payload['backbone']) != expected:
-            raise ValueError('Checkpoint backbone and cached descriptors do not match')
+    if not contract.is_file():
+        raise ValueError('快取缺少backbone版本紀錄，請使用新output重新建立')
+    expected = json.loads(contract.read_text())['backbone_SHA256']
+    if state_hash(payload['backbone']) != expected:
+        raise ValueError('Checkpoint backbone and cached descriptors do not match')
     return payload, cfg, memory, visuals, galleries
 
 
