@@ -2,19 +2,12 @@
 
 目前`model_prediction`已更新為5.09m模型的程式、實際訓練資料清單與消融結果。
 
-| Test資料 | LSR@3 (%) ↑ | LSR@15 (%) ↑ | MLE (m) ↓ |
-|---|---:|---:|---:|
-| 8條路徑、1,482筆 | 28.41 | 98.65 | 5.09 |
-
-Train與Test影像分開。此列使用原保存快取；從原圖重建FP16快取的完整重測為5.10m，見[重現核對](model_prediction/reproduction/完整的實驗/重現核對/README.md)。
-
 <a id="results"></a>
 
 | 想做什麼 | 入口 |
 |---|---|
 | 安裝、下載權重、測試、訓練、調整設定 | [完整使用手冊](model_prediction/README.md) |
-| 看完整測試與全部消融表 | [36組推論、14項分析表](model_prediction/reproduction/完整的實驗/完整消融實驗.md) |
-| 看推論時間表格 | [8組設定的IT數據](v39_otherdata/reproduction/原論文推論時間_20261215/v39原論文完整推論時間.md) |
+| 看全部實驗表格（精度、消融、推論時間） | [完整實驗結果](實驗結果.md) |
 | 查逐幀定位結果 | [原始實驗結果](model_prediction/reproduction/完整的實驗/原始結果/) |
 | 確認waypoint與Train／Val／Test數量 | [資料處理說明](model_prediction/README.md#data-protocol) |
 

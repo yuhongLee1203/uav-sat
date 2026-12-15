@@ -2,28 +2,7 @@
 
 目前這個資料夾對應 **5.09m** 權重。模型使用影像、已知起點與固定參考路線預測位置，訓練影像與Test影像分開。資料清單、推論程式和下列表格都已更新為這次重測使用的設定。
 
-| Test觀測數 | LSR@3 (%) ↑ | LSR@15 (%) ↑ | MLE (m) ↓ |
-|---:|---:|---:|---:|
-| 1,482 | 28.41 | 98.65 | 5.09 |
-
-[原圖重建核對](reproduction/完整的實驗/重現核對/README.md)：同權重重新建立FP16快取後實測5.10m，與原保存快取5.09m相差0.00533m。
-
-**[直接看完整消融實驗與逐路徑表格](reproduction/完整的實驗/完整消融實驗.md)** · [原始逐幀結果](reproduction/完整的實驗/原始結果/) · [資料數量](assets/dataset_summary.json)
-
-## 主要模組消融
-
-同一權重、相同完整Test；全部36組推論與逐幀資料見上方完整實驗連結。
-
-| GRU | Kalman | Final Refine | LSR@3 (%) ↑ | LSR@15 (%) ↑ | MLE (m) ↓ |
-|---|---|---|---:|---:|---:|
-| × | ✓ | ✓ | 25.37 | 98.58 | 5.38 |
-| ✓ | × | ✓ | 23.48 | 95.88 | 5.96 |
-| ✓ | ✓ | × | 16.53 | 92.11 | 7.40 |
-| ✓ | ✓ | ✓ | 28.41 | 98.65 | 5.09 |
-
-## 推論時間
-
-[IT表格與原始計時數據](../v39_otherdata/reproduction/原論文推論時間_20261215/v39原論文完整推論時間.md)
+**[查看全部實驗表格：主結果、消融與推論時間](../實驗結果.md)**
 
 ## 1．第一次使用，先準備什麼
 
@@ -165,7 +144,7 @@ CUDA_VISIBLE_DEVICES=0 python model_prediction/ablation.py \
   --output /work/ablation_5p09
 ```
 
-總共36組完整路徑推論，整理成[14項分析表](reproduction/完整的實驗/完整消融實驗.md)。精度消融保存`metrics.json`與`per_frame.csv`。完整IT請另外使用下列指令，避免沿用舊的GPUtensor計時範圍。
+總共36組完整路徑推論，整理成[完整實驗表格](../實驗結果.md)。精度消融保存`metrics.json`與`per_frame.csv`。完整IT請另外使用下列指令，避免沿用舊的GPUtensor計時範圍。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python model_prediction/benchmark.py \

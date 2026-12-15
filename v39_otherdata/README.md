@@ -45,4 +45,4 @@ python v39_otherdata/run.py \
 
 ## 推論時間
 
-[IT表格與原始計時數據](reproduction/原論文推論時間_20261215/v39原論文完整推論時間.md)
+[完整實驗結果：推論時間](../實驗結果.md#inference-time)
