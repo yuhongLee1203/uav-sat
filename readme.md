@@ -13,4 +13,10 @@
 
 [模型權重下載位置（Dropbox）](https://www.dropbox.com/scl/fo/u9d7p8ckjpfq2my32jyp1/AOL_uLSuXPanwDsnKhRUBFo?rlkey=g0hmf3sik5tkpimzplkffobby&st=mp43btt9&dl=0)。測試與測速使用目前v43的`model.pt`；重新訓練另需`reproduction_start.pt`，詳見[使用手冊](model_prediction/README.md)。
 
-GitHub main僅保留目前v43的5.09m發布版本。程式、資料清單、Train／Val的3m簡化與實驗結果使用同一套設定。
+`model_prediction`僅保留目前v43的5.09m發布版本。程式、資料清單、Train／Val的3m簡化與實驗結果使用同一套設定。
+
+| 資料夾 | 內容 |
+|---|---|
+| [model_prediction](model_prediction/README.md) | 目前v43的5.09m版本 |
+| [v39_otherdata](v39_otherdata/README.md) | Bearing-UAV-90K的v39程式 |
+| [v39_DirectFinalMS](v39_DirectFinalMS/README.md) | 嘉義資料集的v39程式 |
