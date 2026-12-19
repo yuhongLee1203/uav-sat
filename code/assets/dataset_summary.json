@@ -1,0 +1,27 @@
+{
+  "train": {
+    "routes": 229,
+    "observations": 58278,
+    "scored_observations": 58278
+  },
+  "val": {
+    "routes": 16,
+    "observations": 1920,
+    "scored_observations": 1024
+  },
+  "test": {
+    "routes": 8,
+    "observations": 1482,
+    "scored_observations": 1482
+  },
+  "visual_train_N": 80273,
+  "required_files_N": 82271,
+  "manifest_SHA256": "d7e2a307eee1b91211647cfcc5e0da96af4937c76400224692985e6a03818f6d",
+  "waypoint_points": 26583,
+  "candidate_centers": {
+    "citya": 47961,
+    "cityb": 47961,
+    "cityc": 47961,
+    "cityd": 47961
+  }
+}
